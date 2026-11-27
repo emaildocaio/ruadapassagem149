@@ -22,10 +22,15 @@
   "azul3d": {
    "color": "#8fa2ad",
    "roughness": 0.35
+  },
+  "redeVerde": {
+   "color": "#1e4f43",
+   "roughness": 0.95
   }
  },
  "texturas": {
-  "dunas": "data/texturas_foto/dunas.jpg"
+  "dunas": "data/texturas_foto/dunas.jpg",
+  "extra5": "data/texturas_foto/vista_norte.jpg"
  },
  "remover": [
   {
@@ -92,6 +97,12 @@
     1007
    ],
    "motivo": "troca das suítes (confirmada pelo Caio em 27/11): no quarto de 3,78 m sai o painel de carvalho do chão ao teto colado na parede da cabeceira"
+  },
+  {
+   "fn": "buildKitchen",
+   "via": "plant",
+   "ymin_lt": 2.2,
+   "motivo": "cozinha: a samambaia facetada dá lugar a um modelo real de planta pendente"
   }
  ],
  "mover": [
@@ -351,6 +362,12 @@
    "mat": "oak",
    "para": "gray",
    "motivo": "troca das suítes (confirmada pelo Caio em 27/11): banho da suíte master: gabinete cinza-claro"
+  },
+  {
+   "fn": "buildLiving",
+   "mat": "hammock",
+   "para": "redeVerde",
+   "motivo": "living: a rede é verde-escura; no render saía verde-água estourado"
   }
  ],
  "aproximar": [
@@ -547,5 +564,59 @@
    ]
   }
  ],
- "_nomes": "Depois da troca: o quarto de 3,21 m (sudeste, funções buildSuite1/buildBath1 e objetos 'Suite01.*'/'Banho01.*') é a SUÍTE MASTER (cama azul) com o BANHO MASTER; o de 3,78 m (nordeste, buildMaster/buildMasterBath, objetos 'SuiteMaster.*'/'BanhoMaster.*') é a SUÍTE 02 (cama menta) com o BANHO 02. Os nomes dos objetos seguem o index.html; as legendas do vídeo seguem as fotos."
+ "_nomes": "Depois da troca: o quarto de 3,21 m (sudeste, funções buildSuite1/buildBath1 e objetos 'Suite01.*'/'Banho01.*') é a SUÍTE MASTER (cama azul) com o BANHO MASTER; o de 3,78 m (nordeste, buildMaster/buildMasterBath, objetos 'SuiteMaster.*'/'BanhoMaster.*') é a SUÍTE 02 (cama menta) com o BANHO 02. Os nomes dos objetos seguem o index.html; as legendas do vídeo seguem as fotos.",
+ "_vista": "Vista norte (living/office): o index.html repetia o recorte da foto em espelho, o que criava prédios gêmeos. Agora o recorte aparece uma vez só, no eixo do pano de vidro do living, com céu no resto.",
+ "copiar": [
+  {
+   "ids": [
+    597
+   ],
+   "ds": [
+    [
+     -0.75,
+     0,
+     0
+    ],
+    [
+     -1.5,
+     0,
+     0
+    ],
+    [
+     -2.25,
+     0,
+     0
+    ]
+   ],
+   "motivo": "living: voil fechado em todo o pano de vidro, como nas fotos 49 a 52 (luz suave em vez de sol direto)"
+  },
+  {
+   "ids": [
+    991
+   ],
+   "ds": [
+    [
+     0.59,
+     0,
+     0
+    ],
+    [
+     1.18,
+     0,
+     0
+    ],
+    [
+     1.77,
+     0,
+     0
+    ],
+    [
+     2.36,
+     0,
+     0
+    ]
+   ],
+   "motivo": "home office: voil fechado, como nas fotos 65 a 77"
+  }
+ ]
 }

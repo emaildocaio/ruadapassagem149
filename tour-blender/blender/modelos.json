@@ -20,12 +20,12 @@
   "substitui": [
    "CorredorOffice.officeChair0."
   ],
-  "giro_z": 90,
   "ajuste": "altura",
   "altura": 1.25,
   "tingir": {
    "*": "#1c1c1e"
-  }
+  },
+  "costas": "oeste"
  },
  {
   "nome": "poltrona_office_1",
@@ -33,12 +33,12 @@
   "substitui": [
    "CorredorOffice.officeChair1."
   ],
-  "giro_z": 90,
   "ajuste": "altura",
   "altura": 1.25,
   "tingir": {
    "*": "#1c1c1e"
-  }
+  },
+  "costas": "oeste"
  },
  {
   "nome": "sofa_living_b",
@@ -46,10 +46,50 @@
   "substitui": [
    "Living.sofa"
   ],
-  "giro_z": -90,
   "ajuste": "comprimento",
   "tingir": {
    "*": "#e9e4da"
+  },
+  "remove": [
+   "Living.palha",
+   "Living.chevron"
+  ],
+  "_nota": "almofadas e manta do sofá antigo removidas: atravessavam o modelo novo",
+  "costas": "oeste",
+  "desligado": true,
+  "_motivo": "baixo demais (0,59 m) e sem almofadas"
+ },
+ {
+  "nome": "sofa_living_c",
+  "modelo": "sofa_com_almofadas",
+  "substitui": [
+   "Living.sofa"
+  ],
+  "remove": [
+   "Living.palha",
+   "Living.chevron",
+   "Living.linen"
+  ],
+  "costas": "oeste",
+  "ajuste": "comprimento",
+  "saturar": {
+   "Couch": [
+    0.18,
+    1.12
+   ]
   }
+ },
+ {
+  "nome": "planta_cozinha",
+  "modelo": "planta_pendente",
+  "substitui": [],
+  "caixa": [
+   1.38,
+   2.24,
+   2.98,
+   3.83
+  ],
+  "piso": 1.45,
+  "ajuste": "comprimento"
  }
 ]

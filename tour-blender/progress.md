@@ -256,6 +256,22 @@ Resultado medido (pod `4y74vikdl67c4o`):
 - Para o vídeo, o caminho é baixar para cerca de 128–192 amostras com limite de ruído 0,03–0,05 e medir de novo (itens 6 e 7 de `<render_na_runpod>`); a estimativa sem medir é de 8 a 12 s por quadro, 6 a 9 h.
 - As imagens ficaram em `/workspace/teste` no pod; ainda não as vi. Custo do teste: a confirmar com o Caio (pod encerrado?).
 
+### Rodada pós-teste da RunPod (27/11)
+
+O Caio viu os 5 quadros em qualidade final e aprovou seguir nesta ordem: madeira, plantas e sofá, vista e rede, camas e jantar. O pod do teste ficou de ser encerrado por ele; custo ainda não informado.
+
+Feito:
+
+- **Madeira:** `oak_veneer_01` (veio grande e ondulado, cara de compensado) trocada por `Wood058` do ambientCG (veio fino e reto), em 2k, lado de 0,80 m.
+- **Voil fechado** no living e no home office, como na maioria das fotos (`copiar` em `data/ajustes.json`, novo): a luz ficou suave e o sol direto saiu. Voil menos transparente (`sheer` 0,12). Exposições refeitas.
+- **Vista norte:** o recorte da foto aparece uma vez só, sem espelhamento (`data/texturas_foto/vista_norte.jpg`). Com o voil fechado ela quase não aparece.
+- **Rede:** material verde-escuro (`redeVerde`). Contra o voil claro ainda lê como verde médio.
+- **Sofá (o Caio pediu atenção):** estava virado ao contrário (encosto para a TV) e com 0,59 m de altura. Agora `aplicar_modelos` aceita `"costas": "oeste"` e escolhe sozinho o giro que põe o encosto do lado certo. Modelo trocado por "Couch" (SpatialNeglect, CC-BY): 2,28 × 0,90 × 0,85 m, com almofada; tom rosado retirado com `"saturar"` (mantém a textura). Faltam a almofada de palha e a manta cinza.
+- **Planta da cozinha:** modelo real de planta pendente ("Snail Vine", Laurie Annis, CC-BY) no lugar da samambaia facetada.
+- Poltronas do office também passaram a usar `"costas"`.
+
+Falta desta rodada: demais plantas e capim (modelo `plantas_vaso` baixado, 164 MB, pesado), camas, cadeiras e mesa do jantar, quadro dos Lençóis sem o borrão, enquadramento dos planos de office e cozinha. O pacote `runpod/assets_teste.tar.gz` está desatualizado (não tem Wood058 nem os modelos novos).
+
 ## Próximo passo
 
 Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_overlay.py`) e medição de tempo.

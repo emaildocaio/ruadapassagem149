@@ -348,11 +348,17 @@ def montar(cena, ajustes, incluir_hall=True):
             for i in u["ids"]:
                 aprox[i] = v
 
+    copias = []                                  # peças repetidas com deslocamento (ex.: fechar o voil em todo o vão)
+    for f in aj.get("copiar", []):
+        for p in cena["pecas"]:
+            if p["i"] in f["ids"]:
+                for d in f["ds"]:
+                    copias.append({**p, "i": 100000 + len(copias), "_d": d})
     grupos, instancias, geo = {}, {}, {}
-    for p in cena["pecas"]:
+    for p in cena["pecas"] + copias:
         if p["mat"] == "blob":          # "sombra de contato" pintada do original: o Cycles calcula a sombra de verdade
             continue
-        P = fatia(p["pos"], 3)
+        P = fatia(p["pos"], 3) + np.array(p.get("_d", [0, 0, 0]), dtype=np.float32)
         if any(casa(p, P, f) for f in aj.get("remover", [])):
             continue
         for f in aj.get("mover", []):
@@ -408,7 +414,8 @@ def montar(cena, ajustes, incluir_hall=True):
             sai = nt.nodes.new("ShaderNodeOutputMaterial")
             em = nt.nodes.new("ShaderNodeEmission")
             tx = nt.nodes.new("ShaderNodeTexImage")
-            tx.image = imagem("data/" + cena["texturas"][e["material"]["map"]["tex"]]["arquivo"])
+            chave_tx = e["material"]["map"]["tex"]
+            tx.image = imagem(aj["texturas"][chave_tx] if chave_tx in aj.get("texturas", {}) else "data/" + cena["texturas"][chave_tx]["arquivo"])
             tx.extension = "EXTEND"
             em.inputs["Strength"].default_value = ler_json("blender/luz.json").get("vista_forca", 3.0)
             nt.links.new(tx.outputs["Color"], em.inputs["Color"])
@@ -472,9 +479,23 @@ def aplicar_modelos(lista):
             col.objects.link(o)
             if o.parent is None:
                 o.parent = raiz
-        raiz.rotation_euler = (0, 0, math.radians(m.get("giro_z", 0)))
-        bpy.context.view_layer.update()
         malhas = [o for o in novos if o.type == "MESH"]
+        giro = m.get("giro_z", 0)
+        if "costas" in m:          # escolhe sozinho o giro (0/90/180/270) que põe o encosto (parte mais alta) do lado pedido
+            alvo = {"oeste": (-1, 0), "leste": (1, 0), "norte": (0, 1), "sul": (0, -1)}[m["costas"]]
+            melhor = None
+            for g_ in (0, 90, 180, 270):
+                raiz.rotation_euler = (0, 0, math.radians(g_))
+                bpy.context.view_layer.update()
+                P = np.array([o.matrix_world @ v.co for o in malhas for v in o.data.vertices])
+                alto = P[P[:, 2] > P[:, 2].min() + 0.8 * (P[:, 2].max() - P[:, 2].min())]
+                c = (P.min(0) + P.max(0)) / 2
+                nota = float((alto[:, 0].mean() - c[0]) * alvo[0] + (alto[:, 1].mean() - c[1]) * alvo[1])
+                if melhor is None or nota > melhor[0]:
+                    melhor = (nota, g_)
+            giro = melhor[1]
+        raiz.rotation_euler = (0, 0, math.radians(giro))
+        bpy.context.view_layer.update()
         a0, a1 = caixa_mundo(malhas)
         if m.get("ajuste", "comprimento") == "altura":
             k = (m.get("altura") or (hi[2] - lo[2])) / (a1[2] - a0[2])
@@ -497,7 +518,20 @@ def aplicar_modelos(lista):
                         for lk in list(bs.inputs["Base Color"].links):
                             mt.node_tree.links.remove(lk)
                         bs.inputs["Base Color"].default_value = srgb_para_linear(cor)
-        print(f"[modelos] {m['nome']}: escala {k:.3f}, {len(malhas)} malhas, materiais {nomes}")
+        for o in malhas:           # "saturar": {trecho do nome do material: [saturação, brilho]} mantém a textura e muda só a cor
+            for sl in o.material_slots:
+                mt = sl.material
+                par = next((v for kk, v in m.get("saturar", {}).items() if mt and (kk == "*" or kk.lower() in mt.name.lower())), None)
+                if par and mt.use_nodes and not mt.get("_saturado"):
+                    bs = next((n for n in mt.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+                    if bs and bs.inputs["Base Color"].links:
+                        origem = bs.inputs["Base Color"].links[0].from_socket
+                        hs = mt.node_tree.nodes.new("ShaderNodeHueSaturation")
+                        hs.inputs["Saturation"].default_value, hs.inputs["Value"].default_value = par
+                        mt.node_tree.links.new(origem, hs.inputs["Color"])
+                        mt.node_tree.links.new(hs.outputs["Color"], bs.inputs["Base Color"])
+                        mt["_saturado"] = True
+        print(f"[modelos] {m['nome']}: giro {giro}, escala {k:.3f}, {len(malhas)} malhas, materiais {nomes}")
 
 
 # ----------------------------------------------------------------------------- luz, câmera, render
