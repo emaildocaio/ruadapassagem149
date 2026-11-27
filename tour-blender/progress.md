@@ -99,9 +99,24 @@ Problemas encontrados que mudam o plano (precisam de decisão do Caio):
 
 Erro conhecido no extrator: o campo `linha` de cada peça em `cena.json` saiu sempre 379 (pega a linha do remendo, não a do original). Não afeta a geometria; corrigir antes de usar a linha como referência.
 
+### Atualização (27/11, mais tarde)
+
+- **Autorização do Caio:** seguir com o ambientCG e usar modelos/texturas gratuitos com outras licenças (CC-BY etc.), nada pago.
+- **ambientCG (CC0) aplicado:** `Concrete034` (teto de cimento queimado), `Fabric082A` (sofá, roupa de cama), `Fabric036` (cama e sofá cinza), `Fabric030` (sofá do office, pufe), `Leather038` (assentos caramelo), `Tiles135A` (box do banho 01), `Carpet016` (tapete). Rede: liberados também `acg-media` e `acg-download.struffelproductions.com`.
+- **Sketchfab:** a busca pública achou candidatos gratuitos (sofá "Scandinavian Corner Sofa", CC0, uid e10681…; poltrona "Ergonomic mesh office chair", CC-BY, uid cd5ef0…; camas CC-BY). **O download exige token de API de uma conta gratuita, e esta sessão não consegue abrir o formulário seguro para recebê-lo.** O Caio precisa cadastrar o token nas configurações do ambiente `ruadapassagem149-tour` (Network secrets, host `api.sketchfab.com`, cabeçalho `Authorization`, prefixo `Token`); uma sessão nova passa a usá-lo. Não achei no Sketchfab mesa redonda de base cônica nem cadeira de arame com couro parecidas.
+- **`alinhar_camera.py`:** agora recusa posição inicial dentro de móvel e limita o quanto pode se afastar do palpite. Mesmo assim só deu resultado aproveitável em living (51), cozinha (43) e home office (77), e os três ainda estão visivelmente fora (ver abaixo). Em jantar (57), suíte master (120), banho master (84) e suíte 01 (40) o palpite inicial estava errado e o resultado não serve.
+- **Folhas existentes:** `comparacao/living.jpg`, `cozinha.jpg`, `home_office.jpg`.
+
+O que difere hoje, por ambiente com folha:
+
+- **Living (51):** carvalho e teto já próximos. Câmera baixa e larga demais (aparece a cadeira de jantar); voil fechado na foto e aberto na cena; sem mancha de sol; mesas laterais com cor trocada; sem vista.
+- **Cozinha (43):** câmera perto e baixa demais (o sofá tapa a bancada; na foto a bancada e os armários inferiores aparecem); render ~0,6 ponto mais escuro; almofadas laranja lisas em vez da palha trançada e da manta; armários superiores sem as divisões de porta; faltam os objetos da bancada.
+- **Home office (77):** câmera perto demais (as cadeiras tapam a mesa); render ~1,2 ponto mais escuro que a foto; cadeiras são blocos pretos, sem a forma das poltronas de tela; falta a cortina de voil à esquerda e o vidro canelado à direita aparece escuro.
+
 ## Próximo passo
 
-1. Depurar `alinhar_camera.py` (pontos visíveis zerados em alguns cômodos) e alinhar as câmeras das fotos 43, 57, 77, 120, 84, 40, 9 e 81.
+1. Alinhar as câmeras à mão, com render de conferência a cada tentativa (43, 77, 57, 120, 84, 40, 9, 81), e fixar a exposição por ambiente em `blender/luz.json`.
+1b. Com o token do Sketchfab: trocar sofá, poltronas do office e camas por modelos reais.
 2. Voil fechado ou aberto por ambiente, vista com profundidade atrás do vidro, mancha de sol.
 3. Luzes da casa na temperatura de cor das fotos; exposição fixa por ambiente.
 4. Folhas dos demais ambientes e `data/shots.json`. Só então o ponto de aprovação.

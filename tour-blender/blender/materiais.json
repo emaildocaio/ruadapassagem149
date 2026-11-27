@@ -8,19 +8,17 @@
   "relevo": 0.4
  },
  "ceilCem": {
-  "pbr": "concrete_wall_008",
-  "tamanho_m": 2.71,
-  "tinta": "#ffffff",
-  "saturacao": 0.6,
-  "brilho": 1.7,
+  "pbr": "Concrete034",
+  "tamanho_m": 2.0,
+  "tinta": "#e9e6e1",
+  "saturacao": 0.5,
   "relevo": 0.4
  },
  "concrete": {
-  "pbr": "concrete_wall_008",
-  "tamanho_m": 2.71,
-  "tinta": "#ffffff",
-  "saturacao": 0.6,
-  "brilho": 1.7,
+  "pbr": "Concrete034",
+  "tamanho_m": 2.0,
+  "tinta": "#e9e6e1",
+  "saturacao": 0.5,
   "relevo": 0.4
  },
  "floor": {
@@ -36,37 +34,31 @@
   "rugosidade": 0.4
  },
  "sofa": {
-  "pbr": "rough_linen",
-  "tamanho_m": 0.27,
-  "tinta": "#f1ede4",
-  "saturacao": 0.25,
-  "brilho": 1.5
+  "pbr": "Fabric082A",
+  "tamanho_m": 0.5,
+  "tinta": "#f3efe7"
  },
  "sofaGray": {
-  "pbr": "rough_linen",
-  "tamanho_m": 0.27,
-  "tinta": "#b9b6b0",
-  "saturacao": 0.3
+  "pbr": "Fabric036",
+  "tamanho_m": 0.5,
+  "tinta": "#dcdcdc"
  },
  "sofaBeige": {
-  "pbr": "rough_linen",
-  "tamanho_m": 0.27,
-  "tinta": "#c9bfb0",
-  "saturacao": 0.5
+  "pbr": "Fabric030",
+  "tamanho_m": 0.5,
+  "tinta": "#fff2e0",
+  "brilho": 1.6,
+  "saturacao": 0.6
  },
  "linen": {
-  "pbr": "rough_linen",
-  "tamanho_m": 0.27,
-  "tinta": "#f4f2ec",
-  "saturacao": 0.2,
-  "brilho": 1.4
+  "pbr": "Fabric082A",
+  "tamanho_m": 0.5,
+  "tinta": "#ffffff"
  },
  "grayBed": {
-  "pbr": "rough_linen",
-  "tamanho_m": 0.27,
-  "tinta": "#c4c4c2",
-  "saturacao": 0.2,
-  "brilho": 1.2
+  "pbr": "Fabric036",
+  "tamanho_m": 0.5,
+  "tinta": "#e6e6e6"
  },
  "gray": {
   "cor": "#b9b9b6",
@@ -79,5 +71,28 @@
  "wall": {
   "cor": "#efede8",
   "rugosidade": 0.9
+ },
+ "pouf": {
+  "pbr": "Fabric030",
+  "tamanho_m": 0.5,
+  "brilho": 1.4
+ },
+ "caramel": {
+  "pbr": "Leather038",
+  "tamanho_m": 0.6,
+  "tinta": "#d9a06a",
+  "saturacao": 0.8,
+  "brilho": 0.85
+ },
+ "petrol": {
+  "pbr": "Tiles135A",
+  "tamanho_m": 1.2,
+  "tinta": "#9db4bd",
+  "saturacao": 0.7
+ },
+ "rug": {
+  "pbr": "Carpet016",
+  "tamanho_m": 1.0,
+  "tinta": "#f2efe8"
  }
 }

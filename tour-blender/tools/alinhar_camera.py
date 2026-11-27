@@ -112,13 +112,18 @@ def mascara_visivel(q):
 def custo(q, vis):
     u, v, ok, _ = projetar(q)
     m = ok & vis
-    if m.sum() < 0.5 * vis.sum():
-        return a.trunc * 2
+    lim = np.array([0.9, 0.9, 0.35, 20.0, 8.0, 0.12])       # o quanto cada parâmetro pode se afastar do palpite inicial
+    fora = np.abs(np.asarray(q) - Q0) / lim
+    if fora.max() > 1 or q[4] < 9 or m.sum() < max(50, 0.5 * vis.sum()):
+        return a.trunc * 2 + float(fora.max())
     dd = dist[v[m].astype(int), u[m].astype(int)]
     return float(np.minimum(dd, a.trunc).mean()) + a.trunc * (1 - m.sum() / max(vis.sum(), 1)) * 0.5
 
 
 q = np.array([a.x, a.z, a.h, a.rumo, a.lente, a.sy], float)
+Q0 = q.copy()
+if mascara_visivel(q).sum() < 150:
+    raise SystemExit(f"Só {int(mascara_visivel(q).sum())} pontos visíveis na posição inicial: a câmera deve estar dentro de um móvel ou parede. Ajuste x/z.")
 nomes = ["x", "z", "h", "rumo", "lente", "sy"]
 fixos = {s for s in a.fixar.split(",") if s}
 livres = [i for i, n in enumerate(nomes) if n not in fixos]

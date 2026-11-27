@@ -14,5 +14,95 @@
   "pontos": 3642,
   "_nota": "lente em mm para sensor de 36 mm na maior dimensão da foto; shift_y = deslocamento de lente do Blender (fração da maior dimensão)",
   "_situacao": "primeiro alinhamento; conferido a olho na folha comparacao/living.jpg: enquadramento próximo, ainda largo demais embaixo"
+ },
+ "apto-botafogo-43": {
+  "x": 4.47,
+  "z": 2.93,
+  "altura": 0.936,
+  "rumo_graus": 269.99,
+  "lente_mm": 25.2,
+  "shift_y": -0.0,
+  "foto_px": [
+   1000,
+   667
+  ],
+  "custo_px": 5.61,
+  "pontos": 1558,
+  "_nota": "lente em mm para sensor de 36 mm na maior dimensão da foto; shift_y = deslocamento de lente do Blender (fração da maior dimensão)"
+ },
+ "apto-botafogo-57": {
+  "x": 1.852,
+  "z": 4.686,
+  "altura": 1.132,
+  "rumo_graus": 120.45,
+  "lente_mm": 17.43,
+  "shift_y": 0.0,
+  "foto_px": [
+   1000,
+   667
+  ],
+  "custo_px": 7.385,
+  "pontos": 2150,
+  "_nota": "lente em mm para sensor de 36 mm na maior dimensão da foto; shift_y = deslocamento de lente do Blender (fração da maior dimensão)"
+ },
+ "apto-botafogo-77": {
+  "x": 5.762,
+  "z": 2.092,
+  "altura": 1.012,
+  "rumo_graus": 89.98,
+  "lente_mm": 16.0,
+  "shift_y": 0.0,
+  "foto_px": [
+   1000,
+   667
+  ],
+  "custo_px": 5.408,
+  "pontos": 819,
+  "_nota": "lente em mm para sensor de 36 mm na maior dimensão da foto; shift_y = deslocamento de lente do Blender (fração da maior dimensão)"
+ },
+ "apto-botafogo-120": {
+  "x": 7.153,
+  "z": 3.965,
+  "altura": 1.353,
+  "rumo_graus": 74.96,
+  "lente_mm": 15.0,
+  "shift_y": 0.0,
+  "foto_px": [
+   1000,
+   667
+  ],
+  "custo_px": 7.478,
+  "pontos": 791,
+  "_nota": "lente em mm para sensor de 36 mm na maior dimensão da foto; shift_y = deslocamento de lente do Blender (fração da maior dimensão)"
+ },
+ "apto-botafogo-84": {
+  "x": 8.781,
+  "z": 1.826,
+  "altura": 1.26,
+  "rumo_graus": 49.76,
+  "lente_mm": 12.9,
+  "shift_y": 0.0,
+  "foto_px": [
+   1000,
+   667
+  ],
+  "custo_px": 7.695,
+  "pontos": 671,
+  "_nota": "lente em mm para sensor de 36 mm na maior dimensão da foto; shift_y = deslocamento de lente do Blender (fração da maior dimensão)"
+ },
+ "apto-botafogo-40": {
+  "x": 7.054,
+  "z": 5.39,
+  "altura": 1.276,
+  "rumo_graus": 90.05,
+  "lente_mm": 16.0,
+  "shift_y": 0.0,
+  "foto_px": [
+   1000,
+   667
+  ],
+  "custo_px": 8.745,
+  "pontos": 1033,
+  "_nota": "lente em mm para sensor de 36 mm na maior dimensão da foto; shift_y = deslocamento de lente do Blender (fração da maior dimensão)"
  }
 }
