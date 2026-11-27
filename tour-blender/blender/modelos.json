@@ -93,5 +93,230 @@
   "ajuste": "altura",
   "altura": 0.72,
   "_nota": "a planta fica EM CIMA da grade aramada (y = 2,02) e os ramos caem por baixo dela, como nas fotos 43 e 51"
+ },
+ {
+  "nome": "vaso_planta_0",
+  "modelo": "planta_vaso_pequena",
+  "substitui": [],
+  "caixa": [
+   1.638,
+   1.947,
+   1.953,
+   2.262
+  ],
+  "piso": 2.224,
+  "ajuste": "altura",
+  "altura": 0.294,
+  "_origem": "buildKitchen"
+ },
+ {
+  "nome": "vaso_planta_1",
+  "modelo": "planta_vaso_pequena",
+  "substitui": [],
+  "caixa": [
+   4.251,
+   4.526,
+   0.942,
+   1.218
+  ],
+  "piso": 2.092,
+  "ajuste": "altura",
+  "altura": 0.258,
+  "_origem": "buildLiving"
+ },
+ {
+  "nome": "vaso_planta_2",
+  "modelo": "planta_vaso_pequena",
+  "substitui": [],
+  "caixa": [
+   4.151,
+   4.613,
+   5.1,
+   5.562
+  ],
+  "piso": 1.84,
+  "ajuste": "altura",
+  "altura": 0.22,
+  "_origem": "buildDining"
+ },
+ {
+  "nome": "vaso_planta_3",
+  "modelo": "planta_vaso_pequena",
+  "substitui": [],
+  "caixa": [
+   4.261,
+   4.554,
+   6.205,
+   6.497
+  ],
+  "piso": 2.193,
+  "ajuste": "altura",
+  "altura": 0.3,
+  "_origem": "buildDining"
+ },
+ {
+  "nome": "vaso_planta_4",
+  "modelo": "planta_vaso_pequena",
+  "substitui": [],
+  "caixa": [
+   7.348,
+   7.663,
+   2.98,
+   3.296
+  ],
+  "piso": 1.728,
+  "ajuste": "altura",
+  "altura": 0.332,
+  "_origem": "buildCorridorAndOffice"
+ },
+ {
+  "nome": "vaso_planta_5",
+  "modelo": "planta_vaso_pequena",
+  "substitui": [],
+  "caixa": [
+   4.827,
+   5.202,
+   0.782,
+   1.157
+  ],
+  "piso": 0.422,
+  "ajuste": "altura",
+  "altura": 0.339,
+  "_origem": "buildCorridorAndOffice"
+ },
+ {
+  "nome": "vaso_planta_6",
+  "modelo": "planta_vaso_pequena",
+  "substitui": [],
+  "caixa": [
+   9.238,
+   9.667,
+   1.84,
+   2.269
+  ],
+  "piso": 1.926,
+  "ajuste": "altura",
+  "altura": 0.392,
+  "_origem": "buildMaster"
+ },
+ {
+  "nome": "vaso_planta_7",
+  "modelo": "planta_vaso_pequena",
+  "substitui": [],
+  "caixa": [
+   8.942,
+   9.259,
+   4.708,
+   5.025
+  ],
+  "piso": 1.772,
+  "ajuste": "altura",
+  "altura": 0.355,
+  "_origem": "buildSuite1"
+ },
+ {
+  "nome": "vaso_planta_8",
+  "modelo": "planta_vaso_pequena",
+  "substitui": [],
+  "caixa": [
+   5.09,
+   5.465,
+   0.129,
+   0.504
+  ],
+  "piso": 0.258,
+  "ajuste": "altura",
+  "altura": 0.356,
+  "_origem": "buildBalcony"
+ },
+ {
+  "nome": "vaso_planta_9",
+  "modelo": "planta_vaso_pequena",
+  "substitui": [],
+  "caixa": [
+   6.974,
+   7.427,
+   0.063,
+   0.516
+  ],
+  "piso": 0.224,
+  "ajuste": "altura",
+  "altura": 0.381,
+  "_origem": "buildBalcony"
+ },
+ {
+  "nome": "vaso_planta_10",
+  "modelo": "planta_vaso_pequena",
+  "substitui": [],
+  "caixa": [
+   9.624,
+   10.015,
+   -0.029,
+   0.362
+  ],
+  "piso": 0.248,
+  "ajuste": "altura",
+  "altura": 0.372,
+  "_origem": "buildBalcony"
+ },
+ {
+  "nome": "vaso_planta_11",
+  "modelo": "planta_vaso_pequena",
+  "substitui": [],
+  "caixa": [
+   11.895,
+   12.308,
+   1.977,
+   2.39
+  ],
+  "piso": 0.267,
+  "ajuste": "altura",
+  "altura": 0.344,
+  "_origem": "buildBalcony"
+ },
+ {
+  "nome": "vaso_planta_12",
+  "modelo": "planta_vaso_pequena",
+  "substitui": [],
+  "caixa": [
+   11.868,
+   12.306,
+   6.271,
+   6.708
+  ],
+  "piso": 0.254,
+  "ajuste": "altura",
+  "altura": 0.327,
+  "_origem": "buildBalcony"
+ },
+ {
+  "nome": "capim_0",
+  "modelo": "capim_pampas",
+  "substitui": [],
+  "caixa": [
+   4.123,
+   4.523,
+   3.022,
+   3.422
+  ],
+  "piso": 0.64,
+  "ajuste": "altura",
+  "altura": 0.95,
+  "_origem": "buildLiving"
+ },
+ {
+  "nome": "capim_1",
+  "modelo": "capim_pampas",
+  "substitui": [],
+  "caixa": [
+   4.106,
+   4.506,
+   4.865,
+   5.265
+  ],
+  "piso": 0.74,
+  "ajuste": "altura",
+  "altura": 0.92,
+  "_origem": "buildDining"
  }
 ]

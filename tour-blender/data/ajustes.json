@@ -53,19 +53,6 @@
    "motivo": "jantar: barra preta ao longo da prateleira verde não existe"
   },
   {
-   "fn": "buildDining",
-   "via": "plant",
-   "ymin_lt": 1.945,
-   "motivo": "jantar: folhas da planta atravessavam a prateleira verde"
-  },
-  {
-   "fn": "buildDining",
-   "via": "plant",
-   "ymin_lt": 2.2,
-   "ymax_gt": 2.24,
-   "motivo": "jantar: folhas atravessavam a prateleira de carvalho"
-  },
-  {
    "ids": [
     810,
     818,
@@ -99,16 +86,38 @@
    "motivo": "troca das suítes (confirmada pelo Caio em 27/11): no quarto de 3,78 m sai o painel de carvalho do chão ao teto colado na parede da cabeceira"
   },
   {
-   "fn": "buildKitchen",
-   "via": "plant",
-   "ymin_lt": 2.2,
-   "motivo": "cozinha: a samambaia facetada dá lugar a um modelo real de planta pendente"
-  },
-  {
    "ids": [
     433
    ],
    "motivo": "living: não há tapete nas fotos; a mancha clara no piso era o tapete do index.html"
+  },
+  {
+   "via": "plant",
+   "motivo": "todas as plantas facetadas do index.html saem; entram modelos reais (blender/modelos.json)"
+  },
+  {
+   "via": "pampas",
+   "motivo": "capim facetado sai; entra o modelo de capim-dos-pampas em vaso"
+  },
+  {
+   "fn": "buildLiving",
+   "via": "vase",
+   "perto": [
+    4.33,
+    3.25,
+    0.06
+   ],
+   "motivo": "vaso antigo do capim (o modelo novo traz o vaso)"
+  },
+  {
+   "fn": "buildDining",
+   "via": "vase",
+   "perto": [
+    4.35,
+    5.06,
+    0.06
+   ],
+   "motivo": "vaso antigo do capim (o modelo novo traz o vaso)"
   }
  ],
  "mover": [

@@ -272,6 +272,12 @@ Feito:
 
 Falta desta rodada: demais plantas e capim (modelo `plantas_vaso` baixado, 164 MB, pesado), camas, cadeiras e mesa do jantar, quadro dos Lençóis sem o borrão, enquadramento dos planos de office e cozinha. O pacote `runpod/assets_teste.tar.gz` está desatualizado (não tem Wood058 nem os modelos novos).
 
+### Plantas e capim reais (27/11)
+
+- Correções do Caio: a planta da cozinha fica **em cima** da grade aramada (y = 2,02 m) e os ramos caem por baixo; a "marca no chão" do living era o tapete do index.html, removido (não existe nas fotos).
+- Todas as plantas facetadas (`via: plant`) e o capim (`via: pampas`) saíram. Entraram 13 vasos "Small potted plants" (JAN1 LAB, CC-BY) e 2 "Dried Pampas Grass" (propsworld.3d, CC-BY). `casa()` em `build_scene.py` ganhou o filtro `perto: [x, z, raio]`.
+- Diferenças que restam: a planta da cozinha é uma trepadeira de folha larga, a real é uma samambaia de ramos finos e longos; os vasos das prateleiras são menores e de outra espécie; o vaso do capim é de madeira, o real é de cerâmica branca. A cena subiu para 779 mil triângulos.
+
 ## Próximo passo
 
 Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_overlay.py`) e medição de tempo.

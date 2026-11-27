@@ -327,6 +327,10 @@ def montar(cena, ajustes, incluir_hall=True):
             return False
         if "ymax_gt" in f and not P[:, 1].max() > f["ymax_gt"]:
             return False
+        if "perto" in f:                     # [x, z, raio]: só peças cujo centro em planta está nesse círculo
+            cx, cz = (P[:, 0].min() + P[:, 0].max()) / 2, (P[:, 2].min() + P[:, 2].max()) / 2
+            if (cx - f["perto"][0]) ** 2 + (cz - f["perto"][1]) ** 2 > f["perto"][2] ** 2:
+                return False
         return any(k in f for k in ("ids", "fn", "via"))
 
     aprox = {}                                   # peça -> deslocamento (móveis aproximados de um ponto, unidade por unidade)

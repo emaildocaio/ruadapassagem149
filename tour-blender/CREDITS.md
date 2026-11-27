@@ -29,8 +29,9 @@ Ficam em `assets/modelos/` (fora do git). CC-BY exige crédito ao autor: os nome
 | MUSKONGE_N24T6N23S2001 | duas poltronas do home office (recoloridas de preto) | MUSKONGE | CC Attribution | https://sketchfab.com/3d-models/muskonge-n24t6n23s2001-d6d369b2d38e4275a1b4c3b16bda067b |
 | Scandinavian Corner Sofa | baixado; desligado a pedido do Caio (disforme) | Noobozkurt | CC0 Public Domain | https://sketchfab.com/3d-models/scandinavian-corner-sofa-e106818c22574e16aebbd7d2ce4d2599 |
 | Modern Minimalist Fabric Sofa | baixado; desligado (baixo demais, sem almofadas) | Sempay_3D | CC Attribution | https://sketchfab.com/3d-models/modern-minimalist-fabric-sofa-be39bf64cf4c4a02b55a0ef1d40e1fbb |
-| Dried Pampas Grass in Modern Wood Vase 3D Model | baixado, ainda não usado | propsworld.3d | CC Attribution | https://sketchfab.com/3d-models/dried-pampas-grass-in-modern-wood-vase-3d-model-35bac953c8e0467ebfc27db48e595d12 |
+| Dried Pampas Grass in Modern Wood Vase 3D Model | capim-dos-pampas nos aparadores do living e do jantar | propsworld.3d | CC Attribution | https://sketchfab.com/3d-models/dried-pampas-grass-in-modern-wood-vase-3d-model-35bac953c8e0467ebfc27db48e595d12 |
 | Stacked Books Prop Set | Crafted by jerovdl | baixado, ainda não usado | Jerovdl | CC Attribution | https://sketchfab.com/3d-models/stacked-books-prop-set-crafted-by-jerovdl-98c5da20d8e940c58dcbf8a5b0cdc965 |
 | Couch | sofá do living, com almofada (tom rosado retirado) | SpatialNeglect | CC Attribution | https://sketchfab.com/3d-models/couch-c48637d694b04666b93f892dfdc30cdc |
 | Snail Vine - Free Download | planta pendente da cozinha | Laurie Annis | CC Attribution | https://sketchfab.com/3d-models/snail-vine-free-download-45065439429f4dab97c53a68bd0e62f8 |
 | Indoor Plants | baixado, ainda não usado (164 MB) | Visthétique | CC Attribution | https://sketchfab.com/3d-models/indoor-plants-efe25daceaf940f5aa8519b9d77683d2 |
+| Small potted plants | vasos de planta das prateleiras e da sacada (13 unidades) | JAN1 LAB | CC Attribution | https://sketchfab.com/3d-models/small-potted-plants-9b598061fd644696a63e059e64f164ea |
