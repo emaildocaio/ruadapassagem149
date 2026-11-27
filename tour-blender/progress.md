@@ -219,6 +219,23 @@ Os desenhos de marcenaria (`src/assets/fotos/AC. MARCENARIA.SUÍTE MASTER.png` e
 - O index.html pôs a cama azul, o espelho oval e o painel no quarto de 3,78 m (painel colado na parede da cabeceira, o que o Caio apontou como errado) e a cama menta no de 3,21 m. Os banheiros parecem trocados junto: o da foto 9–11 (porta canelada de moldura preta, gabinete de madeira) aparece pela porta do quarto menta (foto 39).
 - **Aguardando o Caio** confirmar antes de trocar: é uma mudança grande (móveis das duas suítes, dois banheiros, quatro câmeras e quatro planos) e mexe também nos nomes das legendas.
 
+### Troca das suítes aplicada (27/11, confirmada pelo Caio)
+
+O Caio confirmou: **a suíte master é a da manta azul, com o móvel de prateleira e espelho avançado**, e os banheiros acompanham (armário-espelho até o teto = banho master; porta canelada com gabinete de madeira = banho da outra suíte).
+
+- **Nomes daqui em diante:** Suíte master = quarto de 3,21 m (sudeste), com Banho master. Suíte 02 = quarto de 3,78 m (nordeste), com Banho 02. Os objetos no Blender mantêm os nomes do index.html (`Suite01.*` é a suíte master; `SuiteMaster.*` é a suíte 02): ver `_nomes` em `data/ajustes.json`.
+- **Feito por `data/ajustes.json`:** espelho oval, vasos e pufe foram para a ponta do roupeiro do quarto de 3,21 m (plano a 1,37 m da parede da cabeceira); saiu a cômoda cinza dali; portas cinza no roupeiro; cores das camas, quadros e revestimentos/gabinetes dos banheiros trocados; painel do chão ao teto removido do quarto de 3,78 m.
+- **Câmeras refeitas:** foto 120 → suíte master (7,90 · 5,25 · rumo 112° · 12 mm); foto 40 → suíte 02 (8,65 · 3,10 · 95° · 12 mm); foto 84 → banho master (6,90 · 6,30 · 195° · 12 mm); foto 9 → banho 02 (9,35 · 1,65 · 55° · 13 mm). Folhas: `suite_master.jpg`, `suite_02.jpg`, `banho_master.jpg`, `banho_02.jpg`.
+- **Planos refeitos** em `data/shots.json`: 14 planos, 92,6 s, todos dentro de velocidade, giro e folga.
+
+O que ainda difere nesses quatro:
+
+- **Suíte master (120):** composição agora bate (painel e espelho em primeiro plano, cama atrás). O espelho ficou grande demais no quadro e o ramo de eucalipto é esquemático; faltam o segundo vaso e a textura da colcha; a prateleira saiu curta.
+- **Suíte 02 (40):** a câmera fica quase em cima da cama; a foto vê a cama de mais longe, com o nicho cinza do armário e a porta de vidro do banho à esquerda, que não existem na cena (o armário do index.html tem só portas lisas). Faltam os pendentes e as prateleiras pequenas sobre a TV.
+- **Banho master (84):** espelho só em parte da parede (na foto vai de ponta a ponta, com nicho de LED); azulejo do box liso em vez de 3D; cuba e vaso simples; a bancada precisa ir de parede a parede.
+- **Banho 02 (9):** gabinete de madeira e azul-petróleo no box conferem; falta a janela alta do box, a porta canelada de moldura preta em primeiro plano e as louças.
+- **Minimapa:** os rótulos "SUÍTE MASTER", "SUÍTE 01", "BANHO MASTER" e "BANHO 01" do SVG extraído estão com os nomes antigos; trocar ao gerar o overlay na etapa 3.
+
 ## Próximo passo
 
 Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_overlay.py`) e medição de tempo.

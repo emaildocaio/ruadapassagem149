@@ -19,10 +19,10 @@
   "home_office": 0.1,
   "jantar": 0.4,
   "suite_master": 0.5,
-  "suite_01": 0.4,
   "banho_master": 1.2,
-  "banho_01": 1.2,
-  "lavabo": 1.2
+  "lavabo": 1.2,
+  "suite_02": 0.4,
+  "banho_02": 1.2
  },
  "_exposicao": "Exposição fixa por ambiente (em pontos), ajustada para o brilho médio do render ficar perto do da foto de referência.",
  "vista_forca": 1.6
