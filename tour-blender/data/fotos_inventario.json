@@ -1,0 +1,187 @@
+{
+ "_sobre": "Classificação visual das fotos do anúncio por ambiente (feita olhando cada foto). Números = apto-botafogo-N.jpg. 'retrato' = foto em pé (667×1000), 'paisagem' = deitada (1000×667).",
+ "ambientes": {
+  "cozinha": {
+   "fotos": [
+    1,
+    2,
+    3,
+    8,
+    41,
+    42,
+    43,
+    45,
+    63,
+    64,
+    "sala-apto-1"
+   ],
+   "obs": "41 e sala-apto-1: frontal da cozinha por cima do sofá. 64: detalhe do cooktop e da lava e seca."
+  },
+  "living": {
+   "fotos": [
+    44,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    58,
+    112,
+    121,
+    150
+   ],
+   "obs": "50: vista larga do living com cozinha à esquerda, rede e pano de vidro ao fundo (melhor referência de luz). 150: frontal da parede da TV. 58: do living para o jantar. 49, 51 e 52: a mesma vista larga em três exposições. 112 e 121: rede contra o pano de vidro, com a vista norte nítida e a sombra dos caixilhos no piso (referência para a direção do sol)."
+  },
+  "jantar": {
+   "fotos": [
+    4,
+    5,
+    6,
+    7,
+    53,
+    54,
+    55,
+    56,
+    57,
+    59,
+    60,
+    61,
+    62
+   ],
+   "obs": "56 e 6: mesa redonda, pendentes e quadro das dunas. 54: do jantar para a cozinha."
+  },
+  "home_office": {
+   "fotos": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+   ],
+   "obs": "69: bancada com dois postos, mapa-múndi e sofá. 74: mesma direção, com a porta de correr."
+  },
+  "suite_master": {
+   "fotos": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    120
+   ],
+   "obs": "120 e 26: cama com faixa azul, espelho oval, janela com vista. 24: armário de portas cinza-claro."
+  },
+  "banho_master": {
+   "fotos": [
+    82,
+    83,
+    84,
+    85,
+    86
+   ],
+   "obs": "armário-espelho até o teto, box com azulejo 3D azul e nicho com LED."
+  },
+  "suite_01": {
+   "fotos": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+   ],
+   "obs": "40: da entrada, com TV e cortina. 28: cama e criado. 34: frontal da cabeceira com pendentes."
+  },
+  "banho_01": {
+   "fotos": [
+    9,
+    10,
+    11
+   ],
+   "obs": "porta canelada, bancada, box com revestimento azul-petróleo e janela alta."
+  },
+  "lavabo": {
+   "fotos": [
+    78,
+    79,
+    80,
+    81
+   ],
+   "obs": "azulejo 3D verde-escuro, espelho com cantos arredondados, pendentes brancos."
+  },
+  "vista": {
+   "fotos": [
+    110,
+    111,
+    113
+   ],
+   "obs": "110 e 111: janela leste das suítes. 113: detalhe do morro e do prédio vizinho."
+  },
+  "condominio": {
+   "fotos": [
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+   ],
+   "obs": "academia, piscina e brinquedoteca: fora do tour."
+  },
+  "entrada": {
+   "fotos": [],
+   "obs": "não há foto do hall/entrada."
+  },
+  "corredor": {
+   "fotos": [],
+   "obs": "não há foto do corredor."
+  }
+ },
+ "_origem": "119 arquivos da pasta 'Fotos Airbnb' do Drive, copiados para assets/fotos/ (fora do git). Lista completa em data/fotos_drive.json.",
+ "_exif": "Nenhuma foto tem dados de câmera: sem hora, sem lente, sem distância focal. São exportações de ~1000 px feitas entre 21 e 27/07/2023, só com o crédito de autoria."
+}

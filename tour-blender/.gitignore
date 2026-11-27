@@ -1,0 +1,11 @@
+# produtos gerados (refeitos pelos scripts) e arquivos grandes
+render/
+comparacao/*.png
+*.blend
+*.blend1
+tools/node_modules/
+assets/modelos/
+assets/texturas/
+assets/hdri/
+__pycache__/
+assets/fotos/

@@ -1,0 +1,10 @@
+{
+  "_sobre": "Luz da cena. Etapa 1: sol provisório copiado do index.html (direção V3(-0.50, 0.66, -0.56): 'meio da tarde pelo norte'). Na etapa 2 vira a hora real das fotos.",
+  "sol": { "elevacao_graus": 41.3, "azimute_graus": 318.2, "intensidade": 1.0 },
+  "ceu": { "forca": 1.0 },
+  "exposicao": 0.0,
+  "luzes_da_casa": true,
+  "cor_led": "#ffd9ae",
+  "watts_por_unidade_spot": 6.0,
+  "watts_por_unidade_ponto": 4.0
+}
