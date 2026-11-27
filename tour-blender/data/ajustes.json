@@ -30,6 +30,10 @@
   "eucalipto": {
    "color": "#8d9684",
    "roughness": 0.9
+  },
+  "nichoSombra": {
+   "color": "#b9bbb8",
+   "roughness": 0.5
   }
  },
  "texturas": {
@@ -281,6 +285,14 @@
     1116
    ],
    "motivo": "banho 02: torneira em bastão sai; entra a de bica alta cromada com dois registros (foto 11)"
+  },
+  {
+   "ids": [
+    1128,
+    1129,
+    1130
+   ],
+   "motivo": "banho 02: chuveiro e registro de desenho saem; entram braço curvo, crivo pequeno e registro (foto 10)"
   }
  ],
  "mover": [
@@ -945,7 +957,7 @@
   },
   {
    "nome": "Banho02.nicho.fundo",
-   "mat": "gray",
+   "mat": "nichoSombra",
    "caixa": [
     11.08,
     11.22,
@@ -956,14 +968,26 @@
    ]
   },
   {
-   "nome": "Banho02.prateleira",
-   "mat": "glass",
+   "nome": "Banho02.registroChuveiro",
+   "mat": "chrome",
    "caixa": [
-    10.3,
-    10.9,
-    2.04,
-    2.048,
-    1.68,
+    11.17,
+    11.23,
+    1.08,
+    1.14,
+    0.6,
+    0.63
+   ]
+  },
+  {
+   "nome": "Banho02.saboneteira",
+   "mat": "black",
+   "caixa": [
+    11.1,
+    11.2,
+    1.02,
+    1.03,
+    1.74,
     1.79
    ]
   }
@@ -1021,6 +1045,37 @@
     ]
    ],
    "motivo": "home office: voil fechado, como nas fotos 65 a 77"
+  },
+  {
+   "ids": [
+    1102
+   ],
+   "ds": [
+    [
+     0,
+     0,
+     0.45
+    ],
+    [
+     0,
+     0,
+     0.9
+    ]
+   ],
+   "motivo": "suíte 02: voil fechado, como na foto 40"
+  },
+  {
+   "ids": [
+    1103
+   ],
+   "ds": [
+    [
+     0,
+     0,
+     -0.35
+    ]
+   ],
+   "motivo": "suíte 02: voil fechado, como na foto 40"
   }
  ]
 }

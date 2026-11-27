@@ -335,3 +335,8 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Peça 48 (trecho da parede ao lado da bancada) vira vidro canelado com caixilho preto (fotos 9 e 11). Peças 1115/1116 (torneira em bastão) removidas.
 - Azulejos com rejunte (`rejunte_m` no material `piramide`): banho 02 (15 cm) e lavabo (20 cm). Bacia do vaso menos afunilada.
 - Ainda difere: nicho da parede direita pouco visível, chuveiro com forma errada, painel canelado fora do quadro da foto 9 (conferir no vídeo), armário alto de madeira clara, porta de correr canelada.
+
+## 27/11 — banho 02 (chuveiro, barras, vaso) e suíte 02 (voil, pendentes)
+- Banho 02: chuveiro novo (braço curvo + crivo; peças 1128–1130 removidas), barra alta de toalha, fundo do nicho mais escuro, assento do vaso com aba.
+- Suíte 02: voil fechado (cópias das peças 1102/1103), dois pendentes pretos ao lado da cabeceira (foto 40). Com o voil fechado o quarto passa a ser iluminado por LED: exposição 1,2 e balanço de branco 5800 K.
+- Ainda difere na suíte 02: à esquerda a cena tem armário onde a foto mostra bancada cinza e a divisória de vidro do banho; TV larga demais; ar-condicionado e prateleiras; criado-mudo em primeiro plano.

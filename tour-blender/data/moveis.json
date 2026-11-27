@@ -135,33 +135,6 @@
    ]
   },
   {
-   "nome": "Banho02.barra",
-   "mat": "chrome",
-   "raio": 0.008,
-   "pontos": [
-    [
-     10.45,
-     1.32,
-     1.79
-    ],
-    [
-     10.45,
-     1.32,
-     1.74
-    ],
-    [
-     10.9,
-     1.32,
-     1.74
-    ],
-    [
-     10.9,
-     1.32,
-     1.79
-    ]
-   ]
-  },
-  {
    "nome": "Banho02.bomba",
    "mat": "black",
    "raio": 0.006,
@@ -180,6 +153,101 @@
      10.0,
      1.03,
      0.76
+    ]
+   ]
+  },
+  {
+   "nome": "Banho02.barra",
+   "mat": "chrome",
+   "raio": 0.008,
+   "pontos": [
+    [
+     10.5,
+     1.3,
+     1.74
+    ],
+    [
+     10.9,
+     1.3,
+     1.74
+    ]
+   ]
+  },
+  {
+   "nome": "Banho02.barraAlta",
+   "mat": "chrome",
+   "raio": 0.008,
+   "pontos": [
+    [
+     9.85,
+     2.08,
+     1.72
+    ],
+    [
+     10.6,
+     2.08,
+     1.72
+    ]
+   ]
+  },
+  {
+   "nome": "Banho02.chuveiroBraco",
+   "mat": "chrome",
+   "raio": 0.011,
+   "pontos": [
+    [
+     11.2,
+     2.02,
+     0.6
+    ],
+    [
+     11.2,
+     2.06,
+     0.68
+    ],
+    [
+     11.2,
+     2.05,
+     0.76
+    ],
+    [
+     11.2,
+     2.0,
+     0.81
+    ]
+   ]
+  },
+  {
+   "nome": "Suite02.pendente.fio.a",
+   "mat": "black",
+   "raio": 0.003,
+   "pontos": [
+    [
+     8.95,
+     2.6,
+     4.25
+    ],
+    [
+     8.95,
+     1.62,
+     4.25
+    ]
+   ]
+  },
+  {
+   "nome": "Suite02.pendente.fio.b",
+   "mat": "black",
+   "raio": 0.003,
+   "pontos": [
+    [
+     11.3,
+     2.6,
+     4.25
+    ],
+    [
+     11.3,
+     1.62,
+     4.25
     ]
    ]
   }
@@ -254,6 +322,41 @@
    "raio": 0.04,
    "comp": 0.035,
    "eixo": "x"
+  },
+  {
+   "nome": "Banho02.chuveiroCrivo",
+   "mat": "chrome",
+   "cor": "#cfd2d4",
+   "rug": 0.15,
+   "centro": [
+    11.2,
+    1.975,
+    0.825
+   ],
+   "raio": 0.05,
+   "comp": 0.035
+  },
+  {
+   "nome": "Suite02.pendente.a",
+   "mat": "black",
+   "centro": [
+    8.95,
+    1.45,
+    4.25
+   ],
+   "raio": 0.032,
+   "comp": 0.36
+  },
+  {
+   "nome": "Suite02.pendente.b",
+   "mat": "black",
+   "centro": [
+    11.3,
+    1.45,
+    4.25
+   ],
+   "raio": 0.032,
+   "comp": 0.36
   }
  ]
 }
