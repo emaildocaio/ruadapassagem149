@@ -386,8 +386,8 @@ def janela(j, col):
     nt.links.new(em.outputs[0], sai.inputs["Surface"])
     _caixa(j["nome"] + ".vidro", xv, -(z0 + z1) / 2, (h0 + h1) / 2, 0.008, z1 - z0, h1 - h0, vid, col)
     pr = _mat("black", "#111111")
-    e = 0.04
+    e = j.get("perfil", 0.04)
     for k, (cz, ch, lz, lh) in enumerate(((z0 + e / 2, (h0 + h1) / 2, e, h1 - h0), (z1 - e / 2, (h0 + h1) / 2, e, h1 - h0),
                                          ((z0 + z1) / 2, h0 + e / 2, z1 - z0, e), ((z0 + z1) / 2, h1 - e / 2, z1 - z0, e),
-                                         ((z0 + z1) / 2, (h0 + h1) / 2, e, h1 - h0))):
+                                         ((z0 + z1) / 2, h0 + (h1 - h0) * j.get("travessa", 0.5), z1 - z0, e))):
         _caixa(f"{j['nome']}.perfil{k}", xv - 0.012, -cz, ch, 0.03, lz, lh, pr, col)

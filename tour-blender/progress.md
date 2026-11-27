@@ -323,3 +323,9 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Caio: a imagem do banho 02 parecia o banho master porque faltava a janela; só o banho 02 tem janela (alta, dentro do box, foto 9).
 - `janela()` em moveis.py + `janelas` em data/moveis.json: caixilho preto com vidro fosco luminoso na parede leste do box. Não recorta a parede: o recorte booleano tentado antes desmontou a malha das paredes (sol invadiu o banheiro).
 - Exposição do banho 02 baixada para 1,35 (a janela trouxe mais luz); ainda não renderizado com esse valor.
+
+## 27/11 — banho 02 pelas fotos 9, 10 e 11 (links enviados pelo Caio)
+- Janela refeita conforme a foto 10: estreita e alta (0,42 a 2,38 m), travessa horizontal a ~40%, caixilho escuro, à direita na parede do fundo do box.
+- Azulejo azul com relevo (`petrol` agora é `piramide` 7,5 cm, #4d7088), só na parede do fundo.
+- Segunda folha do banheiro: `comparacao/banho_02_b.jpg` (foto 10, câmera 9.3, 1.3, rumo 90).
+- Ainda falta (fotos 10 e 11): porta e painel de vidro do box com puxadores pretos redondos, nicho e barras na parede direita, chuveiro, torneira cromada, porta de vidro canelado com caixilho preto na entrada, armário alto de madeira clara.

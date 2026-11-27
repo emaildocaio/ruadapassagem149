@@ -119,5 +119,18 @@
   "lente_mm": 13.0,
   "shift_y": 0.0,
   "_situacao": "alinhada à mão, conferida na folha de comparação"
+ },
+ "apto-botafogo-10": {
+  "foto_px": [
+   667,
+   1000
+  ],
+  "x": 9.3,
+  "z": 1.3,
+  "altura": 1.35,
+  "rumo_graus": 90.0,
+  "lente_mm": 20.0,
+  "shift_y": 0.0,
+  "_situacao": "alinhada à mão, conferida na folha de comparação"
  }
 }

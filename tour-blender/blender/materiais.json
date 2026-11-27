@@ -95,10 +95,11 @@
   "brilho": 0.72
  },
  "petrol": {
-  "pbr": "Tiles135A",
-  "tamanho_m": 1.2,
-  "tinta": "#9db4bd",
-  "saturacao": 0.7
+  "cor": "#4d7088",
+  "rugosidade": 0.3,
+  "piramide": 0.075,
+  "relevo": 0.8,
+  "_nota": "banho 02: azulejo azul de 15 cm com relevo, só na parede do fundo do box (foto 10)"
  },
  "rug": {
   "pbr": "Carpet016",

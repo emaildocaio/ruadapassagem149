@@ -86,11 +86,14 @@
    "nome": "Banho02.janela",
    "eixo": "x",
    "pos": 11.69,
-   "de": 0.92,
-   "ate": 1.5,
-   "h0": 1.15,
-   "h1": 2.3,
-   "_motivo": "Caio (27/11): o banho 02 tem janela; sem ela a imagem parecia o banho master, que não tem. Janela alta de caixilho preto dentro do box (foto 9)."
+   "de": 1.08,
+   "ate": 1.6,
+   "h0": 0.42,
+   "h1": 2.38,
+   "_motivo": "Caio (27/11): o banho 02 tem janela; o banho master não. Foto 10: janela estreita e alta, caixilho escuro, travessa horizontal a ~40% da altura, à direita na parede do fundo do box.",
+   "travessa": 0.38,
+   "perfil": 0.06,
+   "forca": 4.0
   }
  ]
 }
