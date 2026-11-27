@@ -191,6 +191,53 @@ def criar_material(nome, d, cena, ajustes):
         nt.links.new(rr.outputs[0], bsdf.inputs["Roughness"])
         return mat
 
+    if a.get("tecido"):            # roupa de cama: trama em relevo (piquê = quadriculado; sarja = fios) + amassado suave, sem imagem
+        t = a["tecido"]
+        co = nt.nodes.new("ShaderNodeTexCoord")
+        bsdf.inputs["Roughness"].default_value = a.get("rugosidade", 0.92)
+        for chave, v in (("Sheen Weight", 0.35), ("Sheen Roughness", 0.5)):
+            if chave in bsdf.inputs:
+                bsdf.inputs[chave].default_value = v
+        cel = t.get("celula_m", 0.012)
+        vo = nt.nodes.new("ShaderNodeTexVoronoi")          # grade regular de "almofadinhas" (distância de Chebyshev, sem acaso)
+        vo.distance = "CHEBYCHEV"
+        vo.inputs["Scale"].default_value = 1 / cel
+        vo.inputs["Randomness"].default_value = t.get("acaso", 0.0)
+        nt.links.new(co.outputs["Object"], vo.inputs["Vector"])
+        inv = nt.nodes.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 0.5
+        nt.links.new(vo.outputs["Distance"], inv.inputs[1])
+        b1 = nt.nodes.new("ShaderNodeBump")
+        b1.inputs["Strength"].default_value = t.get("relevo", 0.6)
+        b1.inputs["Distance"].default_value = cel * 0.35
+        nt.links.new(inv.outputs[0], b1.inputs["Height"])
+        fio = nt.nodes.new("ShaderNodeTexNoise")           # fios: ruído fino esticado
+        fio.inputs["Scale"].default_value = 900.0
+        fio.inputs["Detail"].default_value = 2.0
+        nt.links.new(co.outputs["Object"], fio.inputs["Vector"])
+        b2 = nt.nodes.new("ShaderNodeBump")
+        b2.inputs["Strength"].default_value = 0.25
+        b2.inputs["Distance"].default_value = 0.0006
+        nt.links.new(fio.outputs["Fac"], b2.inputs["Height"])
+        nt.links.new(b1.outputs[0], b2.inputs["Normal"])
+        am = nt.nodes.new("ShaderNodeTexNoise")            # amassado: ondas largas e suaves
+        am.inputs["Scale"].default_value = t.get("amassado_escala", 5.0)
+        am.inputs["Detail"].default_value = 3.0
+        am.inputs["Roughness"].default_value = 0.45
+        nt.links.new(co.outputs["Object"], am.inputs["Vector"])
+        b3 = nt.nodes.new("ShaderNodeBump")
+        b3.inputs["Strength"].default_value = t.get("amassado", 0.5)
+        b3.inputs["Distance"].default_value = 0.03
+        nt.links.new(am.outputs["Fac"], b3.inputs["Height"])
+        nt.links.new(b2.outputs[0], b3.inputs["Normal"])
+        nt.links.new(b3.outputs[0], bsdf.inputs["Normal"])
+        mix = nt.nodes.new("ShaderNodeMix")                # o fundo de cada célula fica um pouco mais escuro (sombra da trama)
+        mix.data_type = "RGBA"
+        mix.inputs[6].default_value = cor
+        mix.inputs[7].default_value = tuple(c * t.get("sombra", 0.82) for c in cor[:3]) + (1,)
+        nt.links.new(vo.outputs["Distance"], mix.inputs[0])
+        nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
+        return mat
+
     if a.get("pbr"):               # textura física (cor, rugosidade, relevo) em escala real, projetada em caixa: emenda sem esticar
         pasta = os.path.join("assets/texturas", a["pbr"])
         arqs = {f.split(".")[0]: f for f in os.listdir(os.path.join(RAIZ, pasta))}

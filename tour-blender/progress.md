@@ -305,3 +305,8 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Suíte 02: câmera da foto 40 reposicionada na porta (8.05, 3.5), a anterior ficava colada na cama.
 - Office: voil mais fechado (transparência 0.04) e exposição menor; ainda sobra mancha de sol na parede e no piso.
 - Pendências vistas na rodada: suíte 02 (armário onde a foto mostra bancada cinza e porta do banho; voil fechado; pendentes), banho master (espelho/bancada, vaso sanitário, azulejo 3D), banho 02 (janela, porta canelada, cuba), lavabo (espelho maior, vaso sanitário), office (cadeiras cinza em vez de pretas, madeira clara demais), living (manta/almofada do sofá).
+
+## 27/11 — roupa de cama (pedido do Caio: aprimorar lençóis, colchas e travesseiros)
+- Material novo `tecido` (build_scene.py): trama de piquê em relevo, fios finos e amassado suave, tudo procedural (sem imagem). Usado em linen, grayBed, navy, blue e mint (materiais.json).
+- Camas refeitas por código (`cama()` em blender/moveis.py, dados em data/moveis.json → `camas`): box de tecido com pés, colcha com canto arredondado caindo pelas laterais e pelo pé com pregas, peseira colorida acompanhando as pregas, três fileiras de travesseiros com forma de travesseiro. As camas de blocos do index.html saem.
+- Ainda difere: peseira azul mais clara que a da foto; travesseiros sem aba; colcha da foto cai mais solta no canto do pé.

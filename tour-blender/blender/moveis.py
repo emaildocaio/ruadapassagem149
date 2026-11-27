@@ -152,6 +152,11 @@ def aplicar(cfg):
     col = bpy.data.collections.get("Moveis") or bpy.data.collections.new("Moveis")
     if col.name not in bpy.context.scene.collection.children:
         bpy.context.scene.collection.children.link(col)
+    for o in list(bpy.data.objects):          # camas de blocos do original saem; entram as feitas por cama()
+        if o.type == "MESH" and ".bed." in o.name and not o.name.endswith(".blob"):
+            bpy.data.objects.remove(o, do_unlink=True)
+    for c in cfg.get("camas", []):
+        cama(c["nome"], c["x0"], c["x1"], c["z_cab"], c["z_pe"], c, col)
     j = cfg.get("jantar")
     if j:
         cx, cy = j["mesa"][0], -j["mesa"][1]
@@ -176,3 +181,108 @@ def aplicar(cfg):
         if "vaso_argola" in j:
             x, z, h = j["vaso_argola"]
             vaso_argola(col, x, -z, h)
+
+
+
+def _grade(nome, f, nu, nv, mat, col):
+    """Superfície a partir de f(i, j) -> (x, y, z), com nu × nv pontos."""
+    bm = bmesh.new()
+    vs = [[bm.verts.new(f(i, j)) for j in range(nv)] for i in range(nu)]
+    for i in range(nu - 1):
+        for j in range(nv - 1):
+            bm.faces.new((vs[i][j], vs[i + 1][j], vs[i + 1][j + 1], vs[i][j + 1]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _obj(nome, bm, mat, col)
+
+
+def _pano(nome, x0, x1, ya, yb, ztop, barra, mat, col, cai_pe=True, raio=0.05, passo=0.02, semente=0.0, folga=0.0):
+    """Pano estendido sobre o colchão que cai pelas duas laterais (e pelo pé, se cai_pe) até a altura 'barra',
+    com canto arredondado, pregas verticais no caimento e leve amassado em cima."""
+    from mathutils import noise
+    D = raio * math.pi / 2 + (ztop - raio - barra)
+    u0, u1 = x0 - D, x1 + D
+    v0, v1 = ya, yb + (D if cai_pe else 0)
+    nu, nv = int((u1 - u0) / passo) + 1, int((v1 - v0) / passo) + 1
+
+    def dobra(e):
+        if e <= 0:
+            return 0.0, 0.0
+        if e < raio * math.pi / 2:
+            a = e / raio
+            return raio * math.sin(a), raio * (1 - math.cos(a))
+        return raio, raio + e - raio * math.pi / 2
+
+    def f(i, j):
+        u = u0 + (u1 - u0) * i / (nu - 1)
+        v = v0 + (v1 - v0) * j / (nv - 1)
+        ex = max(x0 - u, u - x1, 0.0)
+        ey = max(v - yb, 0.0) if cai_pe else 0.0
+        ox, dzx = dobra(ex)
+        oy, dzy = dobra(ey)
+        x = min(max(u, x0), x1) + (ox + folga) * (1 if u > x1 else -1 if u < x0 else 0)
+        y = min(v, yb) + (oy + folga if ey > 0 else 0)
+        dz = max(dzx, dzy)
+        z = ztop - dz + folga
+        cai = min(1.0, max(0.0, (dz - raio) / 0.18))                    # 0 em cima, 1 no caimento
+        if dzx >= dzy and ex > 0:
+            x += 0.012 * cai * (math.sin(v * 19 + semente) + 0.6 * math.sin(v * 43 + 1.3 + semente)) * (1 if u > x1 else -1)
+        elif ey > 0:
+            y += 0.012 * cai * (math.sin(u * 19 + semente) + 0.6 * math.sin(u * 43 + 2.1 + semente))
+        if dz == 0:
+            z += 0.006 * noise.noise(Vector((u * 3.1 + semente, v * 3.1, 0.0))) + 0.002 * noise.noise(Vector((u * 11, v * 11, semente)))
+        else:
+            z += 0.01 * cai * noise.noise(Vector((u * 5, v * 5, semente)))      # barra levemente irregular
+        return (x, y, z)
+    return _grade(nome, f, nu, nv, mat, col)
+
+
+def _travesseiro(nome, cx, cy, zbase, larg, alt, esp, incl_graus, mat, col, giro=0.0):
+    """Travesseiro de pé, encostado na cabeceira (cabeceira no lado -Y): cheio no meio, fino nas bordas."""
+    from mathutils import noise
+    n = 30
+    a = math.radians(180 - incl_graus)
+    ca, sa = math.cos(a), math.sin(a)
+    cg, sg = math.cos(giro), math.sin(giro)
+    for lado in (1, -1):
+        def f(i, j, lado=lado):
+            u, v = -1 + 2 * i / (n - 1), -1 + 2 * j / (n - 1)
+            cheio = ((1 - u ** 4) * (1 - v ** 4)) ** 0.55
+            kx = 1 - 0.06 * (1 - abs(v)) * abs(u) ** 3        # bordas levemente côncavas: os cantos viram "bicos"
+            ky = 1 - 0.06 * (1 - abs(u)) * abs(v) ** 3
+            lx, ly = larg / 2 * u * kx, alt / 2 * v * ky + alt / 2
+            lz = lado * (esp / 2) * cheio * (1 + 0.08 * noise.noise(Vector((u * 2.2, v * 2.2, cx + lado))))
+            y2, z2 = ly * ca - lz * sa, ly * sa + lz * ca
+            return (cx + lx * cg - y2 * sg, cy + lx * sg + y2 * cg, zbase + z2)
+        _grade(nome + (".f" if lado > 0 else ".t"), f, n, n, mat, col)
+
+
+def _caixa(nome, cx, cy, cz, lx, ly, lz, mat, col):
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts:
+        v.co = Vector((cx + v.co.x * lx, cy + v.co.y * ly, cz + v.co.z * lz))
+    return _obj(nome, bm, mat, col, suave=False)
+
+
+def cama(nome, x0, x1, z_cab, z_pe, cores, col, ztop=0.58):
+    """Cama das fotos 120 e 40: box de tecido, colcha de piquê caindo pelas laterais e pelo pé, peseira colorida
+    e três fileiras de travesseiros. Cabeceira ao sul (z_cab > z_pe nos eixos da planta)."""
+    yh, yf = -z_cab, -z_pe
+    M = lambda k, cor: _mat(k, cor, 0.92)
+    _caixa(nome + ".box", (x0 + x1) / 2, (yh + yf) / 2, 0.19, x1 - x0 - 0.06, yf - yh - 0.04, 0.26, M("grayBed", "#a9a7a1"), col)
+    for k, (px, py) in enumerate(((x0 + 0.1, yh + 0.1), (x1 - 0.1, yh + 0.1), (x0 + 0.1, yf - 0.1), (x1 - 0.1, yf - 0.1))):
+        pe = _revolucao(f"{nome}.pe{k}", [(0.025, 0.0), (0.025, 0.06)], _mat("black", "#111111"), col, 12)
+        pe.location = (px, py, 0)
+    _caixa(nome + ".colchao", (x0 + x1) / 2, (yh + yf) / 2, 0.44, x1 - x0 - 0.02, yf - yh - 0.02, 0.26, M("linen", "#f1f0ec"), col)
+    barra = cores.get("barra", 0.16)
+    _pano(nome + ".colcha", x0, x1, yh, yf, ztop, barra, M(cores["colcha"], "#f1f0ec"), col, semente=x0)
+    c0 = yf - cores.get("peseira_de", 0.75)
+    _pano(nome + ".peseira", x0, x1, c0, c0 + cores.get("peseira_larg", 0.62), ztop, barra + 0.1, M(cores["peseira"], "#27407a"), col,
+          cai_pe=False, semente=x0, folga=0.008)       # mesma semente: acompanha as pregas da colcha sem atravessá-la
+    w = x1 - x0
+    for k, sx in enumerate((-1, 1)):
+        cx = (x0 + x1) / 2 + sx * w * 0.24
+        _travesseiro(f"{nome}.trav_a{k}", cx, yh + 0.05, ztop - 0.02, 0.72, 0.5, 0.2, 72, M("linen", "#f1f0ec"), col)
+        _travesseiro(f"{nome}.trav_b{k}", cx - sx * 0.02, yh + 0.2, ztop - 0.02, 0.68, 0.48, 0.18, 66, M(cores["fronha"], "#f1f0ec"), col)
+        _travesseiro(f"{nome}.almofada{k}", (x0 + x1) / 2 + sx * w * 0.17, yh + 0.36, ztop - 0.02, 0.45, 0.45, 0.17, 62, M(cores["almofada"], "#2f58a0"), col,
+                     giro=sx * 0.12)

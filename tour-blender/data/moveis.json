@@ -16,5 +16,31 @@
    5.065,
    0.74
   ]
- }
+ },
+ "camas": [
+  {
+   "nome": "SuiteMaster.cama",
+   "x0": 9.14,
+   "x1": 11.1,
+   "z_cab": 7.27,
+   "z_pe": 5.27,
+   "colcha": "linen",
+   "fronha": "linen",
+   "peseira": "navy",
+   "almofada": "blue",
+   "_foto": 120
+  },
+  {
+   "nome": "Suite02.cama",
+   "x0": 9.12,
+   "x1": 11.08,
+   "z_cab": 4.45,
+   "z_pe": 2.45,
+   "colcha": "grayBed",
+   "fronha": "grayBed",
+   "peseira": "mint",
+   "almofada": "mint",
+   "_foto": 40
+  }
+ ]
 }

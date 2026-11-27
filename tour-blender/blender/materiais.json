@@ -51,14 +51,24 @@
   "saturacao": 0.6
  },
  "linen": {
-  "pbr": "Fabric082A",
-  "tamanho_m": 0.5,
-  "tinta": "#ffffff"
+  "cor": "#f1f0ec",
+  "tecido": {
+   "celula_m": 0.016,
+   "relevo": 1.0,
+   "amassado": 0.45,
+   "sombra": 0.8
+  },
+  "_nota": "colcha e travesseiros brancos de piquê (foto 120)"
  },
  "grayBed": {
-  "pbr": "Fabric036",
-  "tamanho_m": 0.5,
-  "tinta": "#e6e6e6"
+  "cor": "#a9a7a1",
+  "tecido": {
+   "celula_m": 0.016,
+   "relevo": 1.0,
+   "amassado": 0.45,
+   "sombra": 0.8
+  },
+  "_nota": "colcha cinza de piquê (foto 40)"
  },
  "gray": {
   "cor": "#b9b9b6",
@@ -101,5 +111,32 @@
  },
  "sheer": {
   "transparencia": 0.04
+ },
+ "navy": {
+  "cor": "#27407a",
+  "tecido": {
+   "celula_m": 0.006,
+   "relevo": 0.8,
+   "amassado": 0.5,
+   "sombra": 0.7
+  },
+  "_nota": "peseira azul de trama grossa (foto 120)"
+ },
+ "blue": {
+  "cor": "#2f58a0",
+  "tecido": {
+   "celula_m": 0.006,
+   "relevo": 0.8,
+   "amassado": 0.6,
+   "sombra": 0.7
+  }
+ },
+ "mint": {
+  "cor": "#bcd6b4",
+  "tecido": {
+   "celula_m": 0.008,
+   "relevo": 0.7,
+   "amassado": 0.5
+  }
  }
 }

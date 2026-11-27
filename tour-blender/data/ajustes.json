@@ -776,78 +776,6 @@
     4.49,
     4.53
    ]
-  },
-  {
-   "nome": "SuiteMaster.Colcha.oeste",
-   "mat": "linen",
-   "caixa": [
-    9.1,
-    9.12,
-    0.1,
-    0.58,
-    5.220000000000001,
-    7.29
-   ]
-  },
-  {
-   "nome": "SuiteMaster.Colcha.leste",
-   "mat": "linen",
-   "caixa": [
-    11.12,
-    11.139999999999999,
-    0.1,
-    0.58,
-    5.220000000000001,
-    7.29
-   ]
-  },
-  {
-   "nome": "SuiteMaster.Colcha.pe",
-   "mat": "linen",
-   "caixa": [
-    9.1,
-    11.139999999999999,
-    0.1,
-    0.58,
-    5.220000000000001,
-    5.24
-   ]
-  },
-  {
-   "nome": "Suite02.Colcha.oeste",
-   "mat": "grayBed",
-   "caixa": [
-    9.08,
-    9.1,
-    0.1,
-    0.58,
-    2.4,
-    4.47
-   ]
-  },
-  {
-   "nome": "Suite02.Colcha.leste",
-   "mat": "grayBed",
-   "caixa": [
-    11.1,
-    11.12,
-    0.1,
-    0.58,
-    2.4,
-    4.47
-   ]
-  },
-  {
-   "nome": "Suite02.Colcha.pe",
-   "mat": "grayBed",
-   "caixa": [
-    9.08,
-    11.12,
-    0.1,
-    0.58,
-    2.4,
-    2.42
-   ]
   }
  ],
  "_nomes": "Depois da troca: o quarto de 3,21 m (sudeste, funções buildSuite1/buildBath1 e objetos 'Suite01.*'/'Banho01.*') é a SUÍTE MASTER (cama azul) com o BANHO MASTER; o de 3,78 m (nordeste, buildMaster/buildMasterBath, objetos 'SuiteMaster.*'/'BanhoMaster.*') é a SUÍTE 02 (cama menta) com o BANHO 02. Os nomes dos objetos seguem o index.html; as legendas do vídeo seguem as fotos.",
@@ -904,6 +832,5 @@
    ],
    "motivo": "home office: voil fechado, como nas fotos 65 a 77"
   }
- ],
- "_colcha": "Fotos 120 e 40: a colcha cai pelas laterais e pelo pé da cama até perto do piso; o index.html mostrava o colchão solto."
+ ]
 }
