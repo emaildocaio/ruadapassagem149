@@ -22,7 +22,7 @@
   "banho_master": 1.65,
   "lavabo": 1.65,
   "suite_02": 0.85,
-  "banho_02": 1.65
+  "banho_02": 1.35
  },
  "_exposicao": "Exposição fixa por ambiente (em pontos), ajustada para o brilho médio do render ficar perto do da foto de referência.",
  "vista_forca": 1.6,

@@ -80,5 +80,17 @@
    ],
    "_peca": 1283
   }
+ ],
+ "janelas": [
+  {
+   "nome": "Banho02.janela",
+   "eixo": "x",
+   "pos": 11.69,
+   "de": 0.92,
+   "ate": 1.5,
+   "h0": 1.15,
+   "h1": 2.3,
+   "_motivo": "Caio (27/11): o banho 02 tem janela; sem ela a imagem parecia o banho master, que não tem. Janela alta de caixilho preto dentro do box (foto 9)."
+  }
  ]
 }

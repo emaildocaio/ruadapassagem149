@@ -318,3 +318,8 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Azulejo com relevo de pirâmides procedural (`piramide` em materiais.json) no box do banho master (azul3d) e no lavabo (tile3d, verde-escuro).
 - Lavabo: câmera da foto 81 reposicionada na porta (5.95, 4.95, rumo 211); antes ficava em cima do vaso.
 - Ainda difere nos banheiros: espelho de parede a parede e nicho com LED (banho master), janela e porta canelada (banho 02), espelho maior e rejunte claro (lavabo), metais (torneiras, chuveiro, papeleira), bancadas com saia frontal.
+
+## 27/11 — janela do banho 02 (correção do Caio)
+- Caio: a imagem do banho 02 parecia o banho master porque faltava a janela; só o banho 02 tem janela (alta, dentro do box, foto 9).
+- `janela()` em moveis.py + `janelas` em data/moveis.json: caixilho preto com vidro fosco luminoso na parede leste do box. Não recorta a parede: o recorte booleano tentado antes desmontou a malha das paredes (sol invadiu o banheiro).
+- Exposição do banho 02 baixada para 1,35 (a janela trouxe mais luz); ainda não renderizado com esse valor.

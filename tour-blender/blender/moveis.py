@@ -156,6 +156,8 @@ def aplicar(cfg):
         if o.type == "MESH" and ".bed." in o.name and not o.name.endswith(".blob"):
             bpy.data.objects.remove(o, do_unlink=True)
     trocar_vasos(col)
+    for j in cfg.get("janelas", []):
+        janela(j, col)
     for c in cfg.get("cubas", []):
         cuba(c["nome"], c["caixa"], col)
     for c in cfg.get("camas", []):
@@ -365,3 +367,27 @@ def cuba(nome, cx, col):
     ob = _obj(nome, bm, _mat("china", "#fafaf8", 0.12), col, suave=True)
     b = ob.modifiers.new("canto", "BEVEL"); b.width = 0.012; b.segments = 4; b.limit_method = "ANGLE"
     return ob
+
+
+def janela(j, col):
+    """Janela de caixilho preto com vidro fosco claro, aplicada na face interna de uma parede leste (x = pos).
+    Não recorta a parede (o recorte booleano desmontava a malha das paredes): o vidro é um painel que emite a luz do dia,
+    como a janela estourada de branco da foto 9. de/ate = extensão ao longo da parede (z da planta), h0/h1 = alturas."""
+    z0, z1, h0, h1 = j["de"], j["ate"], j["h0"], j["h1"]
+    xv = j["pos"] - 0.02
+    vid = bpy.data.materials.new(j["nome"] + ".luz")
+    vid.use_nodes = True
+    nt = vid.node_tree
+    nt.nodes.clear()
+    sai = nt.nodes.new("ShaderNodeOutputMaterial")
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (0.9, 0.95, 1.0, 1)
+    em.inputs["Strength"].default_value = j.get("forca", 12.0)
+    nt.links.new(em.outputs[0], sai.inputs["Surface"])
+    _caixa(j["nome"] + ".vidro", xv, -(z0 + z1) / 2, (h0 + h1) / 2, 0.008, z1 - z0, h1 - h0, vid, col)
+    pr = _mat("black", "#111111")
+    e = 0.04
+    for k, (cz, ch, lz, lh) in enumerate(((z0 + e / 2, (h0 + h1) / 2, e, h1 - h0), (z1 - e / 2, (h0 + h1) / 2, e, h1 - h0),
+                                         ((z0 + z1) / 2, h0 + e / 2, z1 - z0, e), ((z0 + z1) / 2, h1 - e / 2, z1 - z0, e),
+                                         ((z0 + z1) / 2, (h0 + h1) / 2, e, h1 - h0))):
+        _caixa(f"{j['nome']}.perfil{k}", xv - 0.012, -cz, ch, 0.03, lz, lh, pr, col)
