@@ -129,6 +129,17 @@ Método que funcionou: estimar a câmera pela geometria da foto, renderizar pequ
 
 Faltam: banho 01 (fotos 9/10, em pé) e lavabo (78/81, em pé). Entrada e corredor não têm foto.
 
+### Atualização 4 (27/11): Sketchfab liberado e primeiros modelos reais
+
+- O Caio cadastrou o token do Sketchfab no ambiente (Network secret para `api.sketchfab.com`, cabeçalho `Authorization`, prefixo `Token`). O download funciona nesta sessão. O token nunca passa pelos scripts: o proxy o acrescenta.
+- `tools/baixar_sketchfab.py <uid> <nome>` baixa o glTF para `assets/modelos/<nome>/` e recusa licenças NC/ND.
+- `blender/modelos.json` + `aplicar_modelos()` em `build_scene.py`: troca as peças feitas por código pelo modelo, encaixando na mesma caixa (giro, escala, posição). Os móveis com função própria no original (`officeChair`, `diningChair`, `bed`, `toilet`) agora viram objetos separados, um por unidade.
+- **Em uso:** sofá do living ("Scandinavian Corner Sofa", CC0) e as duas poltronas do home office ("MUSKONGE", CC-BY, recoloridas de preto). As almofadas e a manta do sofá antigo foram removidas junto.
+- **Baixados e ainda não usados:** cama de casal (CC-BY) e uma segunda cadeira de escritório (CC-BY).
+- **Não encontrado no Sketchfab (gratuito, licença utilizável):** mesa redonda de base cônica e cadeiras de arame com assento de couro parecidas com as do jantar; seguem as feitas por código.
+- CC-BY exige crédito: ver `CREDITS.md`. O vídeo publicado precisa citar os autores.
+- Pendência no home office: uma faixa escura no canto esquerdo do quadro da foto 77 (algum objeto junto da câmera, que fica dentro do sofá escondido); a janela em si está clara.
+
 ## Próximo passo
 
 1. Alinhar as câmeras à mão, com render de conferência a cada tentativa (43, 77, 57, 120, 84, 40, 9, 81), e fixar a exposição por ambiente em `blender/luz.json`.

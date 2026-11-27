@@ -28,6 +28,9 @@ NOMES = {
 }
 
 
+MOVEIS = ("officeChair", "diningChair", "bed", "toilet")
+
+
 def ler_json(rel, padrao=None):
     caminho = os.path.join(RAIZ, rel)
     if not os.path.exists(caminho):
@@ -268,13 +271,23 @@ def montar(cena, ajustes, incluir_hall=True):
     fatia = lambda r, k: g[r[0]:r[0] + r[1]].reshape(-1, k)
     mats = {k: criar_material(k, d, cena, ajustes) for k, d in cena["materiais"].items()}
 
-    grupos = {}
+    grupos, instancias = {}, {}
     for p in cena["pecas"]:
         if p["mat"] == "blob":          # "sombra de contato" pintada do original: o Cycles calcula a sombra de verdade
             continue
         if p["fn"] == "buildHall" and not incluir_hall:
             continue
-        chave = ("Tetos" if p["builder"] == "BC" else NOMES.get(p["fn"], p["fn"] or "Outros"), p["mat"])
+        grupo = "Tetos" if p["builder"] == "BC" else NOMES.get(p["fn"], p["fn"] or "Outros")
+        movel = next((v for v in p["via"] if v in MOVEIS), None)          # móveis feitos por uma função própria ficam em objetos separados
+        if movel in ("officeChair", "diningChair"):                      # várias unidades por cômodo: separa pela posição em planta
+            c = fatia(p["pos"], 3).mean(0)
+            lista = instancias.setdefault((grupo, movel), [])
+            k = next((i for i, q in enumerate(lista) if abs(q[0] - c[0]) + abs(q[1] - c[2]) < 0.75), None)
+            if k is None:
+                lista.append((c[0], c[2]))
+                k = len(lista) - 1
+            movel = f"{movel}{k}"
+        chave = (grupo + ("." + movel if movel else ""), p["mat"])
         grupos.setdefault(chave, []).append(p)
     raiz = colecao("Apartamento")
     objs = []
@@ -282,7 +295,7 @@ def montar(cena, ajustes, incluir_hall=True):
         pos = np.concatenate([fatia(p["pos"], 3) for p in pecas])
         tem_uv = all(p["uv"] for p in pecas)
         uv = np.concatenate([fatia(p["uv"], 2) for p in pecas]) if tem_uv else None
-        ob = criar_malha(f"{grupo}.{mat}", para_blender(pos), uv, mats[mat], colecao(grupo, raiz))
+        ob = criar_malha(f"{grupo}.{mat}", para_blender(pos), uv, mats[mat], colecao(grupo.split(".")[0], raiz))
         ob["origem"] = sorted({p["linha"] for p in pecas if p["linha"]})[:64]
         objs.append(ob)
 
@@ -302,6 +315,69 @@ def montar(cena, ajustes, incluir_hall=True):
             m = criar_material(nome, d, cena, ajustes)
         objs.append(criar_malha(nome, pos, uv, m, col_extra))
     return objs
+
+
+# ----------------------------------------------------------------------------- modelos 3D reais
+def caixa_mundo(objs):
+    pts = np.array([o.matrix_world @ Vector(c) for o in objs if o.type == "MESH" for c in o.bound_box])
+    return pts.min(0), pts.max(0)
+
+
+def aplicar_modelos(lista):
+    """Troca móveis feitos por código por modelos glTF (blender/modelos.json). O modelo é girado, posto em escala
+    e encaixado na caixa ocupada pelas peças que ele substitui (ou em 'caixa' explícita: [x0, x1, z0, z1] da planta)."""
+    col = colecao("Modelos")
+    for m in lista or []:
+        if m.get("desligado"):
+            continue
+        alvos = [o for o in bpy.data.objects if any(o.name.startswith(pre) for pre in m["substitui"])]
+        if not alvos and "caixa" not in m:
+            print("[modelos] nada para substituir:", m["substitui"])
+            continue
+        if "caixa" in m:
+            x0, x1, z0, z1 = m["caixa"]
+            lo, hi = np.array([x0, -z1, 0.0]), np.array([x1, -z0, m.get("altura", 1.0)])
+        else:
+            lo, hi = caixa_mundo(alvos)
+        for o in [o for o in bpy.data.objects if any(o.name.startswith(pre) for pre in m["substitui"] + m.get("remove", []))]:
+            bpy.data.objects.remove(o, do_unlink=True)
+        antes = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=os.path.join(RAIZ, "assets/modelos", m["modelo"], "scene.gltf"))
+        novos = [o for o in bpy.data.objects if o not in antes]
+        raiz = bpy.data.objects.new("Modelo." + m["nome"], None)
+        col.objects.link(raiz)
+        for o in novos:
+            for c in list(o.users_collection):
+                c.objects.unlink(o)
+            col.objects.link(o)
+            if o.parent is None:
+                o.parent = raiz
+        raiz.rotation_euler = (0, 0, math.radians(m.get("giro_z", 0)))
+        bpy.context.view_layer.update()
+        malhas = [o for o in novos if o.type == "MESH"]
+        a0, a1 = caixa_mundo(malhas)
+        if m.get("ajuste", "comprimento") == "altura":
+            k = (m.get("altura") or (hi[2] - lo[2])) / (a1[2] - a0[2])
+        else:
+            k = max(hi[0] - lo[0], hi[1] - lo[1]) / max(a1[0] - a0[0], a1[1] - a0[1])
+        k *= m.get("escala", 1.0)
+        raiz.scale = (k, k, k)
+        bpy.context.view_layer.update()
+        a0, a1 = caixa_mundo(malhas)
+        d = m.get("desloca", [0, 0, 0])
+        raiz.location = ((lo[0] + hi[0]) / 2 - (a0[0] + a1[0]) / 2 + d[0], (lo[1] + hi[1]) / 2 - (a0[1] + a1[1]) / 2 - d[1], m.get("piso", 0.0) - a0[2] + d[2])
+        nomes = sorted({s.material.name for o in malhas for s in o.material_slots if s.material})
+        for o in malhas:
+            for s in o.material_slots:
+                mt = s.material
+                cor = next((v for kk, v in m.get("tingir", {}).items() if kk == "*" or kk.lower() in mt.name.lower()), None) if mt else None
+                if cor and mt.use_nodes:
+                    bs = next((n for n in mt.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+                    if bs:
+                        for lk in list(bs.inputs["Base Color"].links):
+                            mt.node_tree.links.remove(lk)
+                        bs.inputs["Base Color"].default_value = srgb_para_linear(cor)
+        print(f"[modelos] {m['nome']}: escala {k:.3f}, {len(malhas)} malhas, materiais {nomes}")
 
 
 # ----------------------------------------------------------------------------- luz, câmera, render
@@ -406,6 +482,8 @@ def main():
     ajustes = ler_json("blender/materiais.json", {})
     luz = ler_json("blender/luz.json")
     objs = montar(cena, ajustes)
+    aplicar_modelos(ler_json("blender/modelos.json", []))
+    objs = [o for o in objs if o.name in bpy.data.objects.keys()] if False else [o for o in bpy.data.objects if o.type == "MESH"]
     montar_luz(cena, luz)
     sc = configurar_render(exposicao=luz.get("exposicao", 0.0))
     cam = camera_em(3.60, 4.60, 345, lente=18)          # teste: do jantar olhando o living e o pano de vidro norte

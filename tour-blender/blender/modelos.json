@@ -1,0 +1,41 @@
+[
+ {
+  "nome": "sofa_living",
+  "modelo": "sofa_living",
+  "substitui": [
+   "Living.sofa"
+  ],
+  "remove": [
+   "Living.caramel",
+   "Living.chevron"
+  ],
+  "giro_z": -90,
+  "ajuste": "comprimento"
+ },
+ {
+  "nome": "poltrona_office_0",
+  "modelo": "poltrona_office",
+  "substitui": [
+   "CorredorOffice.officeChair0."
+  ],
+  "giro_z": 90,
+  "ajuste": "altura",
+  "altura": 1.25,
+  "tingir": {
+   "*": "#1c1c1e"
+  }
+ },
+ {
+  "nome": "poltrona_office_1",
+  "modelo": "poltrona_office",
+  "substitui": [
+   "CorredorOffice.officeChair1."
+  ],
+  "giro_z": 90,
+  "ajuste": "altura",
+  "altura": 1.25,
+  "tingir": {
+   "*": "#1c1c1e"
+  }
+ }
+]
