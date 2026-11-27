@@ -84,12 +84,14 @@
   "modelo": "planta_pendente",
   "substitui": [],
   "caixa": [
-   1.38,
-   2.24,
-   2.98,
-   3.83
+   1.45,
+   2.15,
+   3.05,
+   3.75
   ],
-  "piso": 1.45,
-  "ajuste": "comprimento"
+  "piso": 1.66,
+  "ajuste": "altura",
+  "altura": 0.72,
+  "_nota": "a planta fica EM CIMA da grade aramada (y = 2,02) e os ramos caem por baixo dela, como nas fotos 43 e 51"
  }
 ]
