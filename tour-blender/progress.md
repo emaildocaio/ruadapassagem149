@@ -298,3 +298,10 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Plantas das prateleiras: arbustos maiores (modelo `planta_pendente`), como na foto 57.
 - Aparador: vaso branco de gargalo cobrindo o vaso de barro do capim, vaso de argola e tigela brancos (peça 791 removida).
 - Ainda difere: itens miúdos (cafeteira, câmera, livros, vasos pretos no alto), reflexo no vidro do quadro de baixo, textura do couro.
+
+## 27/11 — suítes, office e rodada completa das nove folhas
+- Cor por ambiente: `balanco_branco_por_ambiente` em luz.json (quartos recebem luz azul do céu; ficavam azulados com o ajuste único de 5200 K). Cada plano do vídeo usará o do seu ambiente.
+- Camas: colcha caindo pelas laterais e pelo pé (caixas `*.Colcha` em ajustes.json), como nas fotos 120 e 40. Ramos do vaso da suíte master em verde-acinzentado (eucalipto seco).
+- Suíte 02: câmera da foto 40 reposicionada na porta (8.05, 3.5), a anterior ficava colada na cama.
+- Office: voil mais fechado (transparência 0.04) e exposição menor; ainda sobra mancha de sol na parede e no piso.
+- Pendências vistas na rodada: suíte 02 (armário onde a foto mostra bancada cinza e porta do banho; voil fechado; pendentes), banho master (espelho/bancada, vaso sanitário, azulejo 3D), banho 02 (janela, porta canelada, cuba), lavabo (espelho maior, vaso sanitário), office (cadeiras cinza em vez de pretas, madeira clara demais), living (manta/almofada do sofá).

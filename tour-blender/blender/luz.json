@@ -16,9 +16,9 @@
  "exposicao_por_ambiente": {
   "living": -0.4,
   "cozinha": 0.85,
-  "home_office": 0.5,
+  "home_office": 0.1,
   "jantar": 0.95,
-  "suite_master": 0.95,
+  "suite_master": 1.3,
   "banho_master": 1.65,
   "lavabo": 1.65,
   "suite_02": 0.85,
@@ -27,5 +27,12 @@
  "_exposicao": "Exposição fixa por ambiente (em pontos), ajustada para o brilho médio do render ficar perto do da foto de referência.",
  "vista_forca": 1.6,
  "balanco_branco_k": 5200,
- "_cor": "Fotos com branco neutro: LED menos alaranjado e balanço de branco em 5200 K (pedido do Caio em 27/11: render estava mais quente que a foto)."
+ "_cor": "Fotos com branco neutro: LED menos alaranjado e balanço de branco em 5200 K (pedido do Caio em 27/11: render estava mais quente que a foto).",
+ "balanco_branco_por_ambiente": {
+  "suite_master": 8000,
+  "suite_02": 8000,
+  "home_office": 6200,
+  "living": 5800
+ },
+ "_balanco": "Kelvin da luz que o render trata como branca, por ambiente (cada plano do vídeo tem o seu, como numa câmera). Quartos recebem luz azul do céu; jantar/cozinha/banhos, LED quente (padrão balanco_branco_k)."
 }

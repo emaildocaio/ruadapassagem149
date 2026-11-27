@@ -73,6 +73,10 @@ sc.cycles.samples = a.amostras
 sc.cycles.adaptive_threshold = 0.03
 expo = a.exposicao if a.exposicao is not None else luz.get("exposicao_por_ambiente", {}).get(a.ambiente, luz.get("exposicao", 0.0))
 sc.view_settings.exposure = expo
+wb = luz.get("balanco_branco_por_ambiente", {}).get(a.ambiente, luz.get("balanco_branco_k"))
+if wb:
+    sc.view_settings.use_white_balance = True
+    sc.view_settings.white_balance_temperature = wb
 saida = os.path.join(RAIZ, f"render/cmp_{a.foto}{a.sufixo}.png")
 sc.render.filepath = saida
 t0 = time.time()
