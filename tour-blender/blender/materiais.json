@@ -1,1 +1,83 @@
-{}
+{
+ "_sobre": "Ajustes de aparência por material (nomes do index.html). pbr = pasta em assets/texturas; tamanho_m = lado real da textura; tinta multiplica a cor; cor troca a cor lisa.",
+ "oak": {
+  "pbr": "oak_veneer_01",
+  "tamanho_m": 1.83,
+  "tinta": "#e8c9a6",
+  "saturacao": 1.05,
+  "relevo": 0.4
+ },
+ "ceilCem": {
+  "pbr": "concrete_wall_008",
+  "tamanho_m": 2.71,
+  "tinta": "#ffffff",
+  "saturacao": 0.6,
+  "brilho": 1.7,
+  "relevo": 0.4
+ },
+ "concrete": {
+  "pbr": "concrete_wall_008",
+  "tamanho_m": 2.71,
+  "tinta": "#ffffff",
+  "saturacao": 0.6,
+  "brilho": 1.7,
+  "relevo": 0.4
+ },
+ "floor": {
+  "tipo": "porcelanato",
+  "cor": "#cdc9c1",
+  "peca_m": 0.9,
+  "rugosidade": 0.32
+ },
+ "hallFloor": {
+  "tipo": "porcelanato",
+  "cor": "#c6c2ba",
+  "peca_m": 0.9,
+  "rugosidade": 0.4
+ },
+ "sofa": {
+  "pbr": "rough_linen",
+  "tamanho_m": 0.27,
+  "tinta": "#f1ede4",
+  "saturacao": 0.25,
+  "brilho": 1.5
+ },
+ "sofaGray": {
+  "pbr": "rough_linen",
+  "tamanho_m": 0.27,
+  "tinta": "#b9b6b0",
+  "saturacao": 0.3
+ },
+ "sofaBeige": {
+  "pbr": "rough_linen",
+  "tamanho_m": 0.27,
+  "tinta": "#c9bfb0",
+  "saturacao": 0.5
+ },
+ "linen": {
+  "pbr": "rough_linen",
+  "tamanho_m": 0.27,
+  "tinta": "#f4f2ec",
+  "saturacao": 0.2,
+  "brilho": 1.4
+ },
+ "grayBed": {
+  "pbr": "rough_linen",
+  "tamanho_m": 0.27,
+  "tinta": "#c4c4c2",
+  "saturacao": 0.2,
+  "brilho": 1.2
+ },
+ "gray": {
+  "cor": "#b9b9b6",
+  "rugosidade": 0.45
+ },
+ "grayPanel": {
+  "cor": "#bdbbb6",
+  "rugosidade": 0.6
+ },
+ "wall": {
+  "cor": "#efede8",
+  "rugosidade": 0.9
+ }
+}

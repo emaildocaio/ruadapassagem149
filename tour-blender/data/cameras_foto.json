@@ -1,0 +1,18 @@
+{
+ "apto-botafogo-51": {
+  "x": 2.686,
+  "z": 5.849,
+  "altura": 1.081,
+  "rumo_graus": 0.18,
+  "lente_mm": 16.2,
+  "shift_y": 0.0017,
+  "foto_px": [
+   1000,
+   667
+  ],
+  "custo_px": 4.105,
+  "pontos": 3642,
+  "_nota": "lente em mm para sensor de 36 mm na maior dimensão da foto; shift_y = deslocamento de lente do Blender (fração da maior dimensão)",
+  "_situacao": "primeiro alinhamento; conferido a olho na folha comparacao/living.jpg: enquadramento próximo, ainda largo demais embaixo"
+ }
+}

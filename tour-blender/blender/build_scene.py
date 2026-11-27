@@ -129,6 +129,68 @@ def criar_material(nome, d, cena, ajustes):
         bsdf.inputs["Roughness"].default_value = 0.0
         return mat
 
+    if tipo == "porcelanato":      # peças grandes de cor lisa com rejunte fino (tamanho em metros)
+        co = nt.nodes.new("ShaderNodeTexCoord")
+        tij = nt.nodes.new("ShaderNodeTexBrick")
+        tij.offset = 0.0
+        lado = a.get("peca_m", 0.9)
+        tij.inputs["Scale"].default_value = 1.0
+        tij.inputs["Brick Width"].default_value = lado
+        tij.inputs["Row Height"].default_value = lado
+        tij.inputs["Mortar Size"].default_value = a.get("rejunte_m", 0.0025)
+        tij.inputs["Mortar Smooth"].default_value = 0.0
+        tij.inputs["Color1"].default_value = cor
+        tij.inputs["Color2"].default_value = cor
+        tij.inputs["Mortar"].default_value = srgb_para_linear(a.get("cor_rejunte", "#8f8c86"))
+        ru = nt.nodes.new("ShaderNodeTexNoise")          # variação leve de brilho, como no porcelanato acetinado
+        ru.inputs["Scale"].default_value = 3.0
+        rr = nt.nodes.new("ShaderNodeMapRange")
+        rr.inputs["To Min"].default_value = a.get("rugosidade", 0.3) - 0.05
+        rr.inputs["To Max"].default_value = a.get("rugosidade", 0.3) + 0.08
+        nt.links.new(co.outputs["Object"], tij.inputs["Vector"])
+        nt.links.new(co.outputs["Object"], ru.inputs["Vector"])
+        nt.links.new(ru.outputs[0], rr.inputs["Value"])
+        nt.links.new(tij.outputs["Color"], bsdf.inputs["Base Color"])
+        nt.links.new(rr.outputs[0], bsdf.inputs["Roughness"])
+        return mat
+
+    if a.get("pbr"):               # textura física (cor, rugosidade, relevo) em escala real, projetada em caixa: emenda sem esticar
+        pasta = os.path.join("assets/texturas", a["pbr"])
+        arqs = {f.split(".")[0]: f for f in os.listdir(os.path.join(RAIZ, pasta))}
+        co = nt.nodes.new("ShaderNodeTexCoord")
+        mp = nt.nodes.new("ShaderNodeMapping")
+        t = a.get("tamanho_m", 1.0)
+        mp.inputs["Scale"].default_value = (1 / t, 1 / t, 1 / t)
+        mp.inputs["Rotation"].default_value = tuple(math.radians(v) for v in a.get("giro_graus", (0, 0, 0)))
+        nt.links.new(co.outputs["Object"], mp.inputs["Vector"])
+
+        def tex(chave, espaco):
+            n = nt.nodes.new("ShaderNodeTexImage")
+            n.image = imagem(os.path.join(pasta, arqs[chave]), espaco)
+            n.projection = "BOX"
+            n.projection_blend = 0.15
+            nt.links.new(mp.outputs[0], n.inputs["Vector"])
+            return n
+        dif = tex("diff", "sRGB")
+        hsv = nt.nodes.new("ShaderNodeHueSaturation")
+        hsv.inputs["Saturation"].default_value = a.get("saturacao", 1.0)
+        hsv.inputs["Value"].default_value = a.get("brilho", 1.0)
+        nt.links.new(dif.outputs["Color"], hsv.inputs["Color"])
+        mult = nt.nodes.new("ShaderNodeMix")
+        mult.data_type, mult.blend_type = "RGBA", "MULTIPLY"
+        mult.inputs[0].default_value = 1.0
+        nt.links.new(hsv.outputs["Color"], mult.inputs[6])
+        mult.inputs[7].default_value = srgb_para_linear(a.get("tinta", "#ffffff"))
+        nt.links.new(mult.outputs[2], bsdf.inputs["Base Color"])
+        if "rough" in arqs and "rugosidade" not in a:
+            nt.links.new(tex("rough", "Non-Color").outputs["Color"], bsdf.inputs["Roughness"])
+        if "nor" in arqs:
+            nm = nt.nodes.new("ShaderNodeNormalMap")
+            nm.inputs["Strength"].default_value = a.get("relevo", 1.0)
+            nt.links.new(tex("nor", "Non-Color").outputs["Color"], nm.inputs["Color"])
+            nt.links.new(nm.outputs[0], bsdf.inputs["Normal"])
+        return mat
+
     m = d.get("map")
     if m and m["tex"] in cena["texturas"]:
         tex = nt.nodes.new("ShaderNodeTexImage")

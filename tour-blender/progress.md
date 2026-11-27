@@ -68,14 +68,45 @@ Classificação por ambiente (`data/fotos_inventario.json`): cozinha 11 fotos, l
 | Spots e pendentes: mesma posição, potência provisória (6 W por unidade de intensidade do original) | calibrar pelas fotos na etapa 2 |
 | Sol provisório: elevação 41°, azimute 318° (o mesmo vetor do original) | vira a hora real das fotos na etapa 2 |
 
-## Próximo passo: etapa 2 (quadros de comparação)
+## Etapa 2 · Quadros de comparação: EM ANDAMENTO (não está no ponto de aprovação)
 
-1. Para cada ambiente, escolher a foto de referência e recriar a câmera (posição, lente, deslocamento vertical) alinhando com a foto de fundo.
-2. Materiais PBR e móveis reais (sofá, mesa e cadeiras, camas, pendentes, banquetas): precisa de Poly Haven / ambientCG liberados na rede.
-3. Luz: sol e céu na hora das fotos; luzes da casa na temperatura de cor das fotos.
-4. Folhas `comparacao/<ambiente>.jpg` e `data/shots.json`. Depois, **ponto de aprovação**.
+Feito até agora:
+
+- **Rede:** ambiente `ruadapassagem149-tour` criado (aprovado pelo Caio) com Poly Haven e ambientCG liberados.
+- **Texturas CC0 do Poly Haven** em `assets/texturas/` (fora do git; ver `CREDITS.md`): `oak_veneer_01` (marcenaria), `concrete_wall_008` (teto de cimento queimado), `rough_linen` (sofá e roupa de cama). Baixadas e **descartadas** por não parecerem com as fotos: `large_grey_tiles` (escura, parece pedra), `wool_boucle` (saiu xadrez), `smooth_concrete_floor` (não usada).
+- **Piso:** porcelanato feito por nós do Blender (peças de 0,90 m, cor lisa, rejunte de 2,5 mm). O tamanho da peça é estimativa pela foto 51.
+- **Ajustes de aparência** em `blender/materiais.json` (cores tiradas das fotos) e `blender/luz.json`.
+- **Sol:** elevação 38°, azimute 330° (noroeste, tarde de inverno), estimado pela sombra dos caixilhos nas fotos 121 e 51. Supõe que o "norte" da planta é o norte verdadeiro, como o original supunha.
+- **Ferramentas:** `tools/alinhar_camera.py` (acha a câmera de uma foto comparando arestas da cena com bordas da foto) e `blender/render_comparacao.py` (monta a folha foto | render).
+- **Living (foto 51):** primeira folha em `comparacao/living.jpg`. Câmera estimada: x 2,69, z 5,85, altura 1,08 m, rumo norte, lente 16 mm.
+
+O que ainda difere no living (foto 51 × render):
+
+- Enquadramento: o render mostra mais piso e a ilha mais comprida; a câmera precisa de mais uma rodada de ajuste.
+- Cortina: na foto o voil está fechado em todo o pano de vidro; na cena só há voil à direita e o vidro mostra o céu.
+- Luz: a foto é mais contrastada, com mancha de sol no piso diante do rack; no render a luz está mais chapada e sem a mancha.
+- Móveis: mesas laterais com as cores trocadas; TV maior que a real; falta a manta no sofá; a cadeira de jantar aparece no canto (na foto não aparece).
+- Sem vista além do vidro (só céu).
+- Imagem mole: render de teste em 600×400 com poucas amostras.
+
+Problemas encontrados que mudam o plano (precisam de decisão do Caio):
+
+1. **Sem EXIF:** lente e hora de cada foto são estimadas, não lidas.
+2. **Móveis reais CC0:** o Poly Haven tem ~520 modelos, mas nenhum parecido com os móveis do apartamento (mesa redonda de base cônica, cadeiras de arame com assento de couro, sofá claro de braço fino, poltronas de escritório). Os móveis do original, feitos por código, são mais parecidos com as fotos do que os modelos CC0 disponíveis. Opções: manter e refinar os móveis atuais; ou autorizar modelos de outros acervos (licenças além de CC0, algumas pagas).
+3. **Câmera da foto 51 fica dentro da mesa de jantar** (o fotógrafo se debruçou ou afastou a mesa). No vídeo a câmera precisa de 30 cm de folga, então o quadro de comparação do living terá de ser um pouco à frente da posição da foto, ou usar outra foto (150, frontal da TV).
+4. **Alinhamento automático de câmera é frágil:** funcionou no living; em cozinha, jantar, office, master, banho master e suíte 01 a primeira tentativa deu resultado ruim ou nenhum (jantar saiu com altura 1,83 m e deslocamento absurdo; office e banho master não acharam pontos). Precisa de depuração ou de alinhamento manual foto a foto.
+5. **Só processador:** 600×400 com 48 amostras leva 20 s por quadro aqui. Dá para as folhas de comparação; não dá para a prévia do vídeo inteiro em tempo razoável sem placa de vídeo.
+
+Erro conhecido no extrator: o campo `linha` de cada peça em `cena.json` saiu sempre 379 (pega a linha do remendo, não a do original). Não afeta a geometria; corrigir antes de usar a linha como referência.
+
+## Próximo passo
+
+1. Depurar `alinhar_camera.py` (pontos visíveis zerados em alguns cômodos) e alinhar as câmeras das fotos 43, 57, 77, 120, 84, 40, 9 e 81.
+2. Voil fechado ou aberto por ambiente, vista com profundidade atrás do vidro, mancha de sol.
+3. Luzes da casa na temperatura de cor das fotos; exposição fixa por ambiente.
+4. Folhas dos demais ambientes e `data/shots.json`. Só então o ponto de aprovação.
 
 ## Tempos e custos
 
-- Render de teste no processador daqui (4 núcleos): 960×540, 32 amostras, 30 s por quadro.
+- Render de teste no processador daqui (4 núcleos): 960×540 com 32 amostras, 30 s; 600×400 com 48 amostras, 20 s.
 - RunPod: nada criado, custo US$ 0.
