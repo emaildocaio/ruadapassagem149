@@ -128,35 +128,37 @@
  },
  {
   "nome": "vaso_planta_2",
-  "modelo": "planta_vaso_pequena",
+  "modelo": "planta_pendente",
   "substitui": [],
   "caixa": [
-   4.151,
-   4.613,
-   5.1,
-   5.562
+   4.2,
+   4.56,
+   4.95,
+   5.31
   ],
   "piso": 1.84,
   "ajuste": "altura",
-  "altura": 0.22,
+  "altura": 0.42,
   "_origem": "buildDining",
-  "assentar": true
+  "assentar": true,
+  "_nota": "foto 57: arbusto grande na ponta norte da prateleira verde"
  },
  {
   "nome": "vaso_planta_3",
-  "modelo": "planta_vaso_pequena",
+  "modelo": "planta_pendente",
   "substitui": [],
   "caixa": [
-   4.261,
-   4.554,
-   6.205,
-   6.497
+   4.26,
+   4.54,
+   6.0,
+   6.28
   ],
   "piso": 2.193,
   "ajuste": "altura",
   "altura": 0.3,
   "_origem": "buildDining",
-  "assentar": true
+  "assentar": true,
+  "_nota": "foto 57: arbusto médio na prateleira de carvalho"
  },
  {
   "nome": "vaso_planta_4",

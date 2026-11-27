@@ -1,0 +1,20 @@
+{
+ "_sobre": "Móveis refeitos por código (blender/moveis.py), conforme as fotos.",
+ "jantar": {
+  "mesa": [
+   3.04,
+   5.95
+  ],
+  "raio_cadeira": 0.66,
+  "vaso_argola": [
+   4.34,
+   5.32,
+   0.74
+  ],
+  "vaso_capim": [
+   4.306,
+   5.065,
+   0.74
+  ]
+ }
+}

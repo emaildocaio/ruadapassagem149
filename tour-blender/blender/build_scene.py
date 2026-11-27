@@ -666,6 +666,9 @@ def main():
     luz = ler_json("blender/luz.json")
     objs = montar(cena, ajustes)
     aplicar_modelos(ler_json("blender/modelos.json", []))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import moveis
+    moveis.aplicar(ler_json("data/moveis.json", {}))
     objs = [o for o in objs if o.name in bpy.data.objects.keys()] if False else [o for o in bpy.data.objects if o.type == "MESH"]
     montar_luz(cena, luz)
     sc = configurar_render(exposicao=luz.get("exposicao", 0.0))

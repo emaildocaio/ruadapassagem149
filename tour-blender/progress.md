@@ -291,3 +291,10 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Vasos das prateleiras atravessavam a tábua: `aplicar_modelos` ganhou `assentar` (procura de cima para baixo a superfície sob o vaso) e os vasos antigos de cerâmica sob cada planta são removidos (`_auto_vaso` em ajustes.json).
 - Render mais quente que a foto: balanço de branco 5200 K, LED `#ffe9d2` e mais fraco, exposições refeitas (luz.json). Carvalho e couro menos alaranjados (materiais.json).
 - Conferido na folha do jantar: paredes brancas neutras, vasos apoiados. Ainda difere: cadeiras (modelo), quadros pequenos, plantas menores que as reais.
+
+## 27/11 — jantar refeito conforme as fotos (pedido do Caio: "corrija o que ainda difere")
+- Novo `blender/moveis.py` + `data/moveis.json`: móveis refeitos por código. Cadeiras (assento redondo de couro, estrutura de vergalhão em trenó, encosto curvo de madeira — fotos 6/60) e base cônica da mesa (peça 610 removida).
+- Quadros pequenos: arte real recortada da foto 62 (`data/texturas_foto/deserto1/2.jpg`), molduras claras. Moldura do pôster de Bangkok clara.
+- Plantas das prateleiras: arbustos maiores (modelo `planta_pendente`), como na foto 57.
+- Aparador: vaso branco de gargalo cobrindo o vaso de barro do capim, vaso de argola e tigela brancos (peça 791 removida).
+- Ainda difere: itens miúdos (cafeteira, câmera, livros, vasos pretos no alto), reflexo no vidro do quadro de baixo, textura do couro.
