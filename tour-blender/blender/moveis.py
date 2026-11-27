@@ -155,6 +155,9 @@ def aplicar(cfg):
     for o in list(bpy.data.objects):          # camas de blocos do original saem; entram as feitas por cama()
         if o.type == "MESH" and ".bed." in o.name and not o.name.endswith(".blob"):
             bpy.data.objects.remove(o, do_unlink=True)
+    trocar_vasos(col)
+    for c in cfg.get("cubas", []):
+        cuba(c["nome"], c["caixa"], col)
     for c in cfg.get("camas", []):
         cama(c["nome"], c["x0"], c["x1"], c["z_cab"], c["z_pe"], c, col)
     j = cfg.get("jantar")
@@ -246,7 +249,8 @@ def _travesseiro(nome, cx, cy, zbase, larg, alt, esp, incl_graus, mat, col, giro
     for lado in (1, -1):
         def f(i, j, lado=lado):
             u, v = -1 + 2 * i / (n - 1), -1 + 2 * j / (n - 1)
-            cheio = ((1 - u ** 4) * (1 - v ** 4)) ** 0.55
+            ua, va = min(1.0, abs(u) * 1.1), min(1.0, abs(v) * 1.1)          # os 9% de fora são a aba plana da fronha
+            cheio = max(0.03, ((1 - ua ** 4) * (1 - va ** 4)) ** 0.55)
             kx = 1 - 0.06 * (1 - abs(v)) * abs(u) ** 3        # bordas levemente côncavas: os cantos viram "bicos"
             ky = 1 - 0.06 * (1 - abs(u)) * abs(v) ** 3
             lx, ly = larg / 2 * u * kx, alt / 2 * v * ky + alt / 2
@@ -286,3 +290,78 @@ def cama(nome, x0, x1, z_cab, z_pe, cores, col, ztop=0.58):
         _travesseiro(f"{nome}.trav_b{k}", cx - sx * 0.02, yh + 0.2, ztop - 0.02, 0.68, 0.48, 0.18, 66, M(cores["fronha"], "#f1f0ec"), col)
         _travesseiro(f"{nome}.almofada{k}", (x0 + x1) / 2 + sx * w * 0.17, yh + 0.36, ztop - 0.02, 0.45, 0.45, 0.17, 62, M(cores["almofada"], "#2f58a0"), col,
                      giro=sx * 0.12)
+
+
+def vaso_sanitario(nome, P, col):
+    """Vaso com caixa acoplada (fotos 9, 81 e 84), no lugar do bloco do original. P = pontos (mundo) do bloco antigo:
+    daí saem a posição e para que lado ele olha (a caixa, parte alta, fica nas costas)."""
+    import numpy as np
+    P = np.array(P)
+    lo, hi = P.min(0), P.max(0)
+    c = (lo + hi) / 2
+    alto = P[P[:, 2] > lo[2] + 0.75 * (hi[2] - lo[2])].mean(0)
+    eixo = 0 if (hi[0] - lo[0]) > (hi[1] - lo[1]) else 1                 # o comprimento (≈0,65 m) é o eixo costas→frente
+    sinal = -1 if alto[eixo] > c[eixo] else 1                            # frente = lado oposto à caixa
+    louca = _mat("china", "#fafaf8", 0.12)
+    raiz = bpy.data.objects.new(nome, None)
+    col.objects.link(raiz)
+    pecas = []
+    cx_ = _caixa(nome + ".caixa", 0, 0.095, 0.60, 0.36, 0.17, 0.38, louca, col)
+    tp = _caixa(nome + ".tampaCaixa", 0, 0.095, 0.80, 0.38, 0.19, 0.03, louca, col)
+    pd = _caixa(nome + ".pedestal", 0, 0.22, 0.2, 0.22, 0.34, 0.40, louca, col)
+    for o in (cx_, tp, pd):
+        b = o.modifiers.new("canto", "BEVEL"); b.width = 0.018; b.segments = 4
+        for f in o.data.polygons:
+            f.use_smooth = True
+        pecas.append(o)
+    bacia = _revolucao(nome + ".bacia", [(0.10, 0.0), (0.115, 0.015), (0.125, 0.16), (0.175, 0.33), (0.195, 0.385), (0.19, 0.40)], louca, col, 40)
+    assento = _revolucao(nome + ".assento", [(0.19, 0.40), (0.202, 0.405), (0.204, 0.425), (0.19, 0.438), (0.05, 0.442)], louca, col, 40)
+    for o in (bacia, assento):
+        o.scale = (0.93, 1.22, 1.0)
+        o.location = (0, 0.41, 0)
+        pecas.append(o)
+    botao = _revolucao(nome + ".botao", [(0.022, 0.0), (0.022, 0.006)], _mat("chrome", "#cfd2d4", 0.15), col, 20)
+    botao.location = (0, 0.095, 0.815)
+    pecas.append(botao)
+    for o in pecas:
+        o.parent = raiz
+    costas = [c[0], c[1]]
+    costas[eixo] = hi[eixo] if sinal < 0 else lo[eixo]
+    raiz.location = (costas[0], costas[1], 0)
+    ang = {(1, 1): 0.0, (1, -1): math.pi, (0, 1): -math.pi / 2, (0, -1): math.pi / 2}[(eixo, sinal)]   # o modelo olha para +Y
+    raiz.rotation_euler = (0, 0, ang)
+    return raiz
+
+
+def trocar_vasos(col):
+    grupos = {}
+    for o in list(bpy.data.objects):
+        if o.type == "MESH" and ".toilet" in o.name and not o.name.endswith(".blob"):
+            grupos.setdefault(o.name.split(".")[0], []).extend([tuple(o.matrix_world @ v.co) for v in o.data.vertices])
+            bpy.data.objects.remove(o, do_unlink=True)
+    for k, P in grupos.items():
+        vaso_sanitario(k + ".vaso", P, col)
+
+
+def cuba(nome, cx, col):
+    """Cuba retangular de louça com cavidade (fotos 84, 9 e 81). cx = [x0, y0, z0, x1, y1, z1] nos eixos da planta (y = altura)."""
+    x0, h0, z0, x1, h1, z1 = cx
+    h1 = max(h1, h0 + 0.16)
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts:
+        v.co = Vector(((x0 + x1) / 2 + v.co.x * (x1 - x0), -(z0 + z1) / 2 + v.co.y * (z1 - z0), (h0 + h1) / 2 + v.co.z * (h1 - h0)))
+    topo = max(bm.faces, key=lambda f: f.calc_center_median().z)
+    r = bmesh.ops.inset_region(bm, faces=[topo], thickness=0.022)
+    r2 = bmesh.ops.extrude_face_region(bm, geom=[topo])
+    vs = [e for e in r2["geom"] if isinstance(e, bmesh.types.BMVert)]
+    bmesh.ops.translate(bm, verts=vs, vec=(0, 0, -(h1 - h0) + 0.03))
+    c = sum((v.co for v in vs), Vector()) / len(vs)
+    for v in vs:                                   # fundo um pouco menor que a boca
+        v.co.x = c.x + (v.co.x - c.x) * 0.85
+        v.co.y = c.y + (v.co.y - c.y) * 0.85
+    bmesh.ops.delete(bm, geom=[topo], context="FACES_ONLY") if topo.is_valid and False else None
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    ob = _obj(nome, bm, _mat("china", "#fafaf8", 0.12), col, suave=True)
+    b = ob.modifiers.new("canto", "BEVEL"); b.width = 0.012; b.segments = 4; b.limit_method = "ANGLE"
+    return ob

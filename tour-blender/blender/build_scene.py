@@ -191,6 +191,30 @@ def criar_material(nome, d, cena, ajustes):
         nt.links.new(rr.outputs[0], bsdf.inputs["Roughness"])
         return mat
 
+    if a.get("piramide"):          # azulejo com relevo de pirâmides (banho master, fotos 84 a 86): grade regular, sem imagem
+        cel = a["piramide"]
+        co = nt.nodes.new("ShaderNodeTexCoord")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(co.outputs["Object"], sep.inputs[0])
+        soma = nt.nodes.new("ShaderNodeMath"); soma.operation = "ADD"          # parede em x ou em y: a horizontal é x + y
+        nt.links.new(sep.outputs["X"], soma.inputs[0]); nt.links.new(sep.outputs["Y"], soma.inputs[1])
+        cmb = nt.nodes.new("ShaderNodeCombineXYZ")
+        nt.links.new(soma.outputs[0], cmb.inputs["X"]); nt.links.new(sep.outputs["Z"], cmb.inputs["Y"])
+        vo = nt.nodes.new("ShaderNodeTexVoronoi")
+        vo.voronoi_dimensions = "2D"
+        vo.distance = "CHEBYCHEV"
+        vo.inputs["Scale"].default_value = 1 / cel
+        vo.inputs["Randomness"].default_value = 0.0
+        nt.links.new(cmb.outputs[0], vo.inputs["Vector"])
+        inv = nt.nodes.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 0.5
+        nt.links.new(vo.outputs["Distance"], inv.inputs[1])
+        bp = nt.nodes.new("ShaderNodeBump")
+        bp.inputs["Strength"].default_value = a.get("relevo", 1.0)
+        bp.inputs["Distance"].default_value = cel * 0.25
+        nt.links.new(inv.outputs[0], bp.inputs["Height"])
+        nt.links.new(bp.outputs[0], bsdf.inputs["Normal"])
+        return mat
+
     if a.get("tecido"):            # roupa de cama: trama em relevo (piquê = quadriculado; sarja = fios) + amassado suave, sem imagem
         t = a["tecido"]
         co = nt.nodes.new("ShaderNodeTexCoord")

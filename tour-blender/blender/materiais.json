@@ -106,14 +106,17 @@
   "tinta": "#f2efe8"
  },
  "tile3d": {
-  "cor": "#66756d",
-  "rugosidade": 0.35
+  "cor": "#39443f",
+  "rugosidade": 0.5,
+  "piramide": 0.1,
+  "_nota": "lavabo: azulejo verde-escuro de 20 cm com pirâmides pequenas (foto 81)",
+  "relevo": 0.7
  },
  "sheer": {
   "transparencia": 0.04
  },
  "navy": {
-  "cor": "#27407a",
+  "cor": "#1f3566",
   "tecido": {
    "celula_m": 0.006,
    "relevo": 0.8,
@@ -123,7 +126,7 @@
   "_nota": "peseira azul de trama grossa (foto 120)"
  },
  "blue": {
-  "cor": "#2f58a0",
+  "cor": "#2a4f93",
   "tecido": {
    "celula_m": 0.006,
    "relevo": 0.8,
@@ -134,9 +137,16 @@
  "mint": {
   "cor": "#bcd6b4",
   "tecido": {
-   "celula_m": 0.008,
-   "relevo": 0.7,
-   "amassado": 0.5
+   "celula_m": 0.01,
+   "relevo": 1.0,
+   "amassado": 0.5,
+   "sombra": 0.78
   }
+ },
+ "azul3d": {
+  "cor": "#6f8794",
+  "rugosidade": 0.45,
+  "piramide": 0.1,
+  "_nota": "azulejo azul-acinzentado com relevo de pirâmides (fotos 84 a 86)"
  }
 }

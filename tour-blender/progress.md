@@ -310,3 +310,11 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Material novo `tecido` (build_scene.py): trama de piquê em relevo, fios finos e amassado suave, tudo procedural (sem imagem). Usado em linen, grayBed, navy, blue e mint (materiais.json).
 - Camas refeitas por código (`cama()` em blender/moveis.py, dados em data/moveis.json → `camas`): box de tecido com pés, colcha com canto arredondado caindo pelas laterais e pelo pé com pregas, peseira colorida acompanhando as pregas, três fileiras de travesseiros com forma de travesseiro. As camas de blocos do index.html saem.
 - Ainda difere: peseira azul mais clara que a da foto; travesseiros sem aba; colcha da foto cai mais solta no canto do pé.
+
+## 27/11 — camas (acabamento) e banheiros
+- Camas: peseira azul mais escura, fronhas com aba plana, almofadas menta com trama.
+- Vasos sanitários refeitos por código (`vaso_sanitario()` em moveis.py: caixa acoplada, bacia oval, assento), no lugar dos blocos; posição e lado para onde olham saem do bloco antigo.
+- Cubas retangulares de louça com cavidade (`cuba()`; peças 1111, 1252 e 1283 removidas).
+- Azulejo com relevo de pirâmides procedural (`piramide` em materiais.json) no box do banho master (azul3d) e no lavabo (tile3d, verde-escuro).
+- Lavabo: câmera da foto 81 reposicionada na porta (5.95, 4.95, rumo 211); antes ficava em cima do vaso.
+- Ainda difere nos banheiros: espelho de parede a parede e nicho com LED (banho master), janela e porta canelada (banho 02), espelho maior e rejunte claro (lavabo), metais (torneiras, chuveiro, papeleira), bancadas com saia frontal.
