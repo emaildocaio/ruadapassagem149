@@ -25,10 +25,29 @@ ap.add_argument("--escala", type=float, default=0.6)
 ap.add_argument("--amostras", type=int, default=96)
 ap.add_argument("--exposicao", type=float, default=None)
 ap.add_argument("--sufixo", default="")
+for k in ("x", "z", "h", "rumo", "lente", "sy"):          # alinhamento manual: troca valores da câmera
+    ap.add_argument("--" + k, type=float, default=None)
+ap.add_argument("--salvar", action="store_true", help="grava a câmera ajustada em data/cameras_foto.json")
+ap.add_argument("--esconder", default="", help="objetos a esconder (trechos do nome, separados por vírgula)")
 a = ap.parse_args(argv)
 
 nome = a.foto if not a.foto.isdigit() else f"apto-botafogo-{a.foto}"
-cam = json.load(open(os.path.join(RAIZ, "data/cameras_foto.json"), encoding="utf-8"))[nome]
+ARQ = os.path.join(RAIZ, "data/cameras_foto.json")
+banco = json.load(open(ARQ, encoding="utf-8"))
+cam = banco.get(nome, {})
+import cv2 as _cv
+if "foto_px" not in cam:
+    _im = _cv.imread(os.path.join(RAIZ, "assets/fotos", nome + ".jpg"))
+    cam["foto_px"] = [_im.shape[1], _im.shape[0]]
+for k, c in (("x", "x"), ("z", "z"), ("h", "altura"), ("rumo", "rumo_graus"), ("lente", "lente_mm"), ("sy", "shift_y")):
+    if getattr(a, k) is not None:
+        cam[c] = getattr(a, k)
+cam.setdefault("shift_y", 0.0)
+if a.salvar:
+    cam["_situacao"] = "alinhada à mão, conferida na folha de comparação"
+    cam.pop("custo_px", None); cam.pop("pontos", None)
+    banco[nome] = cam
+    json.dump(banco, open(ARQ, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 luz = json.load(open(os.path.join(RAIZ, "blender/luz.json"), encoding="utf-8"))
 bpy.ops.wm.open_mainfile(filepath=os.path.join(RAIZ, "render/cena.blend"))
 sc = bpy.context.scene
@@ -46,6 +65,10 @@ ob.location = (cam["x"], -cam["z"], cam["altura"])
 ob.rotation_euler = (math.radians(90), 0, -math.radians(cam["rumo_graus"]))
 sc.collection.objects.link(ob)
 sc.camera = ob
+for trecho in [t for t in a.esconder.split(",") if t]:
+    for o in bpy.data.objects:
+        if trecho in o.name:
+            o.hide_render = True
 sc.cycles.samples = a.amostras
 sc.cycles.adaptive_threshold = 0.03
 expo = a.exposicao if a.exposicao is not None else luz.get("exposicao_por_ambiente", {}).get(a.ambiente, luz.get("exposicao", 0.0))
@@ -58,9 +81,11 @@ dt = time.time() - t0
 
 foto = cv2.imread(os.path.join(RAIZ, "assets/fotos", nome + ".jpg"))
 rend = cv2.resize(cv2.imread(saida), (W, H), interpolation=cv2.INTER_CUBIC)
+mix = cv2.addWeighted(foto, 0.5, rend, 0.5, 0)
 folha = np.full((H + 34, W * 2 + 12, 3), 255, np.uint8)
 folha[34:, :W] = foto
 folha[34:, W + 12:] = rend
+cv2.imwrite(os.path.join(RAIZ, f"comparacao/_mix_{a.foto}.jpg"), np.hstack([mix, rend]), [cv2.IMWRITE_JPEG_QUALITY, 80])
 cv2.putText(folha, f"FOTO {nome}", (8, 23), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (40, 40, 40), 1, cv2.LINE_AA)
 cv2.putText(folha, f"RENDER (Blender {bpy.app.version_string}, {a.amostras} amostras, exposicao {expo:+.2f})", (W + 20, 23), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (40, 40, 40), 1, cv2.LINE_AA)
 os.makedirs(os.path.join(RAIZ, "comparacao"), exist_ok=True)

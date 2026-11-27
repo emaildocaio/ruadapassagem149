@@ -12,5 +12,17 @@
  "luzes_da_casa": true,
  "cor_led": "#ffd9ae",
  "watts_por_unidade_spot": 6.0,
- "watts_por_unidade_ponto": 4.0
+ "watts_por_unidade_ponto": 4.0,
+ "exposicao_por_ambiente": {
+  "living": 0.4,
+  "cozinha": 0.9,
+  "home_office": 1.5,
+  "jantar": 1.0,
+  "suite_master": 1.2,
+  "suite_01": 1.2,
+  "banho_master": 1.2,
+  "banho_01": 1.2,
+  "lavabo": 1.2
+ },
+ "_exposicao": "Exposição fixa por ambiente (em pontos), ajustada para o brilho médio do render ficar perto do da foto de referência."
 }

@@ -113,6 +113,22 @@ O que difere hoje, por ambiente com folha:
 - **Cozinha (43):** câmera perto e baixa demais (o sofá tapa a bancada; na foto a bancada e os armários inferiores aparecem); render ~0,6 ponto mais escuro; almofadas laranja lisas em vez da palha trançada e da manta; armários superiores sem as divisões de porta; faltam os objetos da bancada.
 - **Home office (77):** câmera perto demais (as cadeiras tapam a mesa); render ~1,2 ponto mais escuro que a foto; cadeiras são blocos pretos, sem a forma das poltronas de tela; falta a cortina de voil à esquerda e o vidro canelado à direita aparece escuro.
 
+### Atualização 3 (27/11): sete folhas com câmera alinhada à mão
+
+Método que funcionou: estimar a câmera pela geometria da foto, renderizar pequeno, olhar a sobreposição (`comparacao/_mix_<foto>.jpg`) e corrigir. `render_comparacao.py` ganhou `--x --z --h --rumo --lente --sy --salvar --esconder`. As câmeras estão em `data/cameras_foto.json`; a exposição fixa por ambiente em `blender/luz.json`.
+
+| Ambiente | Foto | Câmera (x, z, altura, rumo, lente) | O que ainda difere |
+|---|---|---|---|
+| Living | 51 | 2,69 · 5,85 · 1,08 m · 0° · 16 mm | câmera dentro da mesa de jantar (a cadeira aparece); voil fechado na foto; sem mancha de sol; mesas laterais com cor trocada; sem vista |
+| Cozinha | 43 | 4,40 · 3,70 · 1,08 m · 270° · 27,5 mm | enquadramento próximo; geladeira mais baixa que a real; faltam divisões das portas, objetos da bancada e a manta; almofada laranja lisa |
+| Jantar | 57 | 1,75 · 4,40 · 1,30 m · 140° · 19 mm | enquadramento próximo; cadeiras e mesa com forma simplificada; quadros desenhados, não as fotos reais; buffet mais escuro |
+| Home office | 77 | 5,10 · 2,20 · 1,15 m · 93° · 20 mm | câmera fica dentro do sofá (sofá escondido no render); poltronas são blocos; lado esquerdo escuro em vez da cortina branca; vidro canelado escuro |
+| Suíte master | 120 | 8,70 · 2,05 · 1,25 m · 130° · 12 mm | painel do espelho menor e mais longe que na foto; cama lisa, sem textura de colcha; sem vista na janela |
+| Banho master | 84 | 9,95 · 1,72 · 1,40 m · 8° · 12 mm | mancha preta curva no box (defeito de material ou reflexo a investigar); azulejo do box errado (deve ser 3D azul-acinzentado); falta LED do nicho e louças detalhadas |
+| Suíte 01 | 40 | 8,00 · 5,50 · 1,20 m · 85° · 13 mm | enquadramento ainda diferente (foto vê a cama mais de lado, com cômoda e porta à esquerda); falta pendente; cortina fechada na foto |
+
+Faltam: banho 01 (fotos 9/10, em pé) e lavabo (78/81, em pé). Entrada e corredor não têm foto.
+
 ## Próximo passo
 
 1. Alinhar as câmeras à mão, com render de conferência a cada tentativa (43, 77, 57, 120, 84, 40, 9, 81), e fixar a exposição por ambiente em `blender/luz.json`.
