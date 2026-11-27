@@ -26,4 +26,7 @@ Ficam em `assets/modelos/` (fora do git). CC-BY exige crédito ao autor: os nome
 | МГ-27 | Крестовина: пластик паук | baixado, não usado | Мирэй Групп | CC Attribution | https://sketchfab.com/3d-models/27-977efe82467d4178b5c6e5a8c015bdc5 |
 | Game Ready - Double Bed | baixado, ainda não usado | Allan-Jay Branscombe | CC Attribution | https://sketchfab.com/3d-models/game-ready-double-bed-eeafb24592f249f08f9576c2511272d8 |
 | MUSKONGE_N24T6N23S2001 | duas poltronas do home office (recoloridas de preto) | MUSKONGE | CC Attribution | https://sketchfab.com/3d-models/muskonge-n24t6n23s2001-d6d369b2d38e4275a1b4c3b16bda067b |
-| Scandinavian Corner Sofa | sofá do living | Noobozkurt | CC0 Public Domain | https://sketchfab.com/3d-models/scandinavian-corner-sofa-e106818c22574e16aebbd7d2ce4d2599 |
+| Scandinavian Corner Sofa | baixado; desligado a pedido do Caio (disforme) | Noobozkurt | CC0 Public Domain | https://sketchfab.com/3d-models/scandinavian-corner-sofa-e106818c22574e16aebbd7d2ce4d2599 |
+| Modern Minimalist Fabric Sofa | sofá do living (recolorido de off-white) | Sempay_3D | CC Attribution | https://sketchfab.com/3d-models/modern-minimalist-fabric-sofa-be39bf64cf4c4a02b55a0ef1d40e1fbb |
+| Dried Pampas Grass in Modern Wood Vase 3D Model | baixado, ainda não usado | propsworld.3d | CC Attribution | https://sketchfab.com/3d-models/dried-pampas-grass-in-modern-wood-vase-3d-model-35bac953c8e0467ebfc27db48e595d12 |
+| Stacked Books Prop Set | Crafted by jerovdl | baixado, ainda não usado | Jerovdl | CC Attribution | https://sketchfab.com/3d-models/stacked-books-prop-set-crafted-by-jerovdl-98c5da20d8e940c58dcbf8a5b0cdc965 |

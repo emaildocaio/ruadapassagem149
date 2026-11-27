@@ -236,6 +236,13 @@ O que ainda difere nesses quatro:
 - **Banho 02 (9):** gabinete de madeira e azul-petróleo no box conferem; falta a janela alta do box, a porta canelada de moldura preta em primeiro plano e as louças.
 - **Minimapa:** os rótulos "SUÍTE MASTER", "SUÍTE 01", "BANHO MASTER" e "BANHO 01" do SVG extraído estão com os nomes antigos; trocar ao gerar o overlay na etapa 3.
 
+### Realismo: conversa de 27/11 e teste na RunPod autorizado
+
+- O Caio mostrou os renders do projeto de interiores e perguntou se chegamos àquele nível. Resposta dada: luz, materiais, resolução e ruído sim (ajuste de cena + placa de vídeo); móveis e objetos só com modelos prontos. Ele não tem o arquivo 3D do projeto.
+- **Autorizado:** seguir buscando modelos gratuitos no Sketchfab, e um teste de quadro em qualidade final na RunPod com **teto de US$ 5**.
+- RunPod: `api.runpod.io` (GraphQL) responde daqui; `rest.runpod.io` dá 502 pelo proxy, então usar o GraphQL. Falta o Caio cadastrar a chave como Network secret para `api.runpod.io` (cabeçalho `Authorization`, prefixo `Bearer`). SSH não passa pelo proxy desta sessão: a troca de arquivos com o pod terá de ser por HTTPS (porta exposta `https://<pod>-<porta>.proxy.runpod.net`, que precisa ser liberada na rede depois de o pod existir).
+- Sofá: trocado por "Modern Minimalist Fabric Sofa" (Sempay_3D, CC-BY), reto e de braço fino, recolorido de off-white; as almofadas de palha e a manta do original continuam por cima.
+
 ## Próximo passo
 
 Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_overlay.py`) e medição de tempo.

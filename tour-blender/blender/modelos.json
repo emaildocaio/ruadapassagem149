@@ -39,5 +39,17 @@
   "tingir": {
    "*": "#1c1c1e"
   }
+ },
+ {
+  "nome": "sofa_living_b",
+  "modelo": "sofa_minimalista",
+  "substitui": [
+   "Living.sofa"
+  ],
+  "giro_z": -90,
+  "ajuste": "comprimento",
+  "tingir": {
+   "*": "#e9e4da"
+  }
  }
 ]
