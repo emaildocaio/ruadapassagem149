@@ -94,5 +94,9 @@
   "pbr": "Carpet016",
   "tamanho_m": 1.0,
   "tinta": "#f2efe8"
+ },
+ "tile3d": {
+  "cor": "#66756d",
+  "rugosidade": 0.35
  }
 }

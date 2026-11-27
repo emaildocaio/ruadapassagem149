@@ -105,7 +105,18 @@ def criar_material(nome, d, cena, ajustes):
         brilho.inputs["Roughness"].default_value = 0.02
         fres = nt.nodes.new("ShaderNodeFresnel")
         fres.inputs["IOR"].default_value = 1.5
-        nt.links.new(fres.outputs[0], misto.inputs[0])
+        # Na face de saída do vidro o nó Fresnel dá reflexão total em ângulo raso (o vidro ficava preto):
+        # o reflexo só vale na face de entrada; na de saída o vidro é totalmente transparente.
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        frente = nt.nodes.new("ShaderNodeMath")
+        frente.operation = "SUBTRACT"
+        frente.inputs[0].default_value = 1.0
+        nt.links.new(geo.outputs["Backfacing"], frente.inputs[1])
+        fator = nt.nodes.new("ShaderNodeMath")
+        fator.operation = "MULTIPLY"
+        nt.links.new(fres.outputs[0], fator.inputs[0])
+        nt.links.new(frente.outputs[0], fator.inputs[1])
+        nt.links.new(fator.outputs[0], misto.inputs[0])
         nt.links.new(transp.outputs[0], misto.inputs[1])
         nt.links.new(brilho.outputs[0], misto.inputs[2])
         nt.links.new(misto.outputs[0], saida.inputs["Surface"])
@@ -302,8 +313,25 @@ def montar(cena, ajustes, incluir_hall=True):
     # peças fora do construtor: quadros (com a arte do original) e espelhos
     col_extra = colecao("Quadros_Espelhos", raiz)
     for e in cena["extras"]:
+        if e["grupo"] == "vista":       # vista pela janela: plano distante (25 m) com o recorte desfocado das fotos do Caio
+            mat = bpy.data.materials.new(f"Vista.{e['i']}")
+            mat.use_nodes = True
+            nt = mat.node_tree
+            nt.nodes.clear()
+            sai = nt.nodes.new("ShaderNodeOutputMaterial")
+            em = nt.nodes.new("ShaderNodeEmission")
+            tx = nt.nodes.new("ShaderNodeTexImage")
+            tx.image = imagem("data/" + cena["texturas"][e["material"]["map"]["tex"]]["arquivo"])
+            tx.extension = "EXTEND"
+            em.inputs["Strength"].default_value = ler_json("blender/luz.json").get("vista_forca", 3.0)
+            nt.links.new(tx.outputs["Color"], em.inputs["Color"])
+            nt.links.new(em.outputs[0], sai.inputs["Surface"])
+            ob = criar_malha(f"Vista.{e['i']}", para_blender(fatia(e["pos"], 3)), fatia(e["uv"], 2), mat, colecao("Vista", raiz))
+            ob.visible_diffuse = ob.visible_shadow = ob.visible_volume_scatter = False     # aparece na câmera e nos reflexos, mas não tapa o sol nem o céu
+            objs.append(ob)
+            continue
         if e["grupo"] != "EXTRA":
-            continue                    # a vista distante e o céu pintado são refeitos no Blender (luz.json)
+            continue                    # o céu pintado do original é substituído pelo céu físico (luz.json)
         pos = para_blender(fatia(e["pos"], 3))
         uv = fatia(e["uv"], 2) if e["uv"] else None
         if e["classe"] == "Reflector":

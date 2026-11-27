@@ -140,15 +140,72 @@ Faltam: banho 01 (fotos 9/10, em pé) e lavabo (78/81, em pé). Entrada e corred
 - CC-BY exige crédito: ver `CREDITS.md`. O vídeo publicado precisa citar os autores.
 - Pendência no home office: uma faixa escura no canto esquerdo do quadro da foto 77 (algum objeto junto da câmera, que fica dentro do sofá escondido); a janela em si está clara.
 
+## Etapa 2: NO PONTO DE APROVAÇÃO (27/11/2026)
+
+Entregas: `comparacao/<ambiente>.jpg` (9 folhas) + `comparacao/resumo.jpg`, `data/cameras_foto.json`, `data/shots.json`, `data/camera_track.csv`.
+
+Correções desta rodada:
+
+- **Vidro preto:** em ângulo raso o vidro do box (e das janelas) refletia tudo e ficava preto, e barrava parte da luz. Corrigido no material (`build_scene.py`, tipo `vidro`). Com isso entrou mais luz do dia e a exposição dos ambientes com janela foi refeita (`blender/luz.json`).
+- **Vista pela janela:** os dois planos distantes (25 m) com o recorte desfocado das fotos do Caio, que o index.html já usava, voltaram como fundo. Aparecem na câmera e nos reflexos, mas não tapam o sol nem o céu.
+- **Lavabo:** azulejo escurecido para o verde-escuro da foto.
+
+### O que ainda difere, por ambiente (uma linha cada)
+
+- **Living (51):** voil fechado na foto e aberto na cena, por isso o sol entra direto e forte; sofá sem almofadas caramelo e manta; aparece uma cadeira de jantar; mesas laterais com cor trocada; TV e painel mais claros.
+- **Cozinha (43):** faltam as divisões das portas dos armários, os objetos da bancada e a manta; a geladeira é mais baixa e lisa que a real; a samambaia é de folhas largas, não a pendente da foto.
+- **Jantar (57):** mesa e cadeiras feitas por código (assento sem o couro, pés mais grossos); quadros são desenhos, não as fotos reais; buffet mais escuro e ripado mais marcado.
+- **Home office (77):** sol direto no piso (a foto tem voil); base das poltronas preta em vez de cromada; vidro canelado escuro em vez de verde-claro; falta o ar-condicionado e os objetos das prateleiras.
+- **Suíte master (120):** painel do espelho menor e mais afastado; cama lisa, sem a textura da colcha; faltam vasos e a bandeja; TV aparece mais de frente.
+- **Banho master (84):** azulejo do box é mosaico liso azul, na foto é 3D azul-acinzentado com nicho iluminado; cuba e vaso são formas simples; falta a janela refletida no espelho.
+- **Suíte 01 (40):** enquadramento diferente: a foto vê a cama de lado, com a cômoda e a porta de vidro à esquerda; faltam pendente e voil fechado.
+- **Banho 01 (9):** cuba e vaso simples; revestimento do box mais escuro; falta a janela alta do box e a porta canelada em primeiro plano.
+- **Lavabo (81):** espelho menor que o da foto; azulejo sem o relevo 3D; vaso sanitário fora do quadro; faltam pendentes brancos na posição certa e objetos.
+
+Comum a todos: renders em 800×533 com 64 amostras (imagem mais mole que a final); móveis pequenos e objetos de decoração ausentes.
+
+### Lista de planos (`data/shots.json`), conferida por `tools/conferir_trajeto.py`
+
+```
+OK    entrada         6.1 s | 0.85 m | vel máx 0.41 m/s | giro máx 14.5°/s | folga mín 0.44 m (Jantar.door) | altura 1.35 | lente 18 mm | foto None
+OK    cozinha         6.4 s | 1.00 m | vel máx 0.44 m/s | giro máx  0.0°/s | folga mín 0.34 m (Jantar.pampas) | altura 1.3 | lente 27.5 mm | foto 43
+OK    cozinha_b       4.5 s | 1.30 m | vel máx 0.44 m/s | giro máx  0.0°/s | folga mín 0.34 m (Cozinha.chrome) | altura 1.35 | lente 18 mm | foto 64
+OK    living_a        6.0 s | 0.11 m | vel máx 0.05 m/s | giro máx 12.5°/s | folga mín 0.60 m (Jantar.diningChair2.caramel) | altura 1.3 | lente 16 mm | foto 51
+OK    living_b        4.9 s | 1.43 m | vel máx 0.44 m/s | giro máx  6.1°/s | folga mín 0.65 m (Object_4) | altura 1.35 | lente 18 mm | foto 150
+OK    jantar          6.0 s | 0.86 m | vel máx 0.43 m/s | giro máx 12.5°/s | folga mín 0.48 m (Cozinha.counter) | altura 1.3 | lente 19 mm | foto 57
+OK    corredor        5.5 s | 1.60 m | vel máx 0.44 m/s | giro máx  0.0°/s | folga mín 0.42 m (Living.grayPanel) | altura 1.35 | lente 18 mm | foto None
+OK    home_office     8.2 s | 0.87 m | vel máx 0.25 m/s | giro máx 14.5°/s | folga mín 0.43 m (ASSET_ASSET_MAT_MR_0.002) | altura 1.3 | lente 18 mm | foto 77
+OK    suite_master    8.7 s | 0.98 m | vel máx 0.26 m/s | giro máx 14.6°/s | folga mín 0.32 m (SuiteMaster.oak) | altura 1.3 | lente 14 mm | foto 120
+OK    suite_master_b   3.6 s | 0.20 m | vel máx 0.08 m/s | giro máx 14.6°/s | folga mín 0.38 m (SuiteMaster.gray) | altura 1.35 | lente 18 mm | foto 110
+OK    banho_master    7.8 s | 0.35 m | vel máx 0.11 m/s | giro máx 14.6°/s | folga mín 0.39 m (Arquitetura.wall) | altura 1.4 | lente 13 mm | foto 84
+OK    suite_01        6.1 s | 0.91 m | vel máx 0.44 m/s | giro máx  2.4°/s | folga mín 0.39 m (Suite01.door) | altura 1.3 | lente 14 mm | foto 40
+OK    banho_01        6.1 s | 0.05 m | vel máx 0.02 m/s | giro máx 14.5°/s | folga mín 0.37 m (Arquitetura.wall) | altura 1.35 | lente 14 mm | foto 9
+OK    lavabo          6.0 s | 0.21 m | vel máx 0.10 m/s | giro máx  7.5°/s | folga mín 0.32 m (Arquitetura.wall) | altura 1.35 | lente 14 mm | foto 81
+
+Passeio: 2577 quadros = 85.9 s; com o fechamento: 92.2 s (meta: 90 a 120 s). Planos a ajustar: 0.
+```
+
+Escolhas registradas:
+
+- **Entre planos: corte seco.** Os cômodos são pequenos e as portas têm 80 cm, então não dá para atravessá-las com 30 cm de folga de cada lado; caminho contínuo exigiria abrir mão da folga.
+- **Quadro de comparação ≠ câmera da foto em quase todos os planos.** As fotos foram feitas com a câmera encostada em parede ou móvel (dentro da mesa de jantar no living, dentro do sofá no office, a 7 cm da parede no banho master) e a 1,08–1,25 m de altura. O vídeo exige 30 cm de folga e 1,30–1,50 m. Cada plano termina no ponto permitido mais próximo, com o mesmo rumo e lente parecida; não é o enquadramento exato da foto.
+- **Entrada e corredor não têm foto:** planos sem âncora.
+- **Banho 01 e lavabo:** as fotos são em pé; o quadro do vídeo (16:9) mostra só a faixa central.
+
+### Decisões pendentes do Caio
+
+1. Aprovar (ou não) as folhas e a lista de planos.
+2. Voil das janelas: fechado como na maioria das fotos (luz suave, sem vista) ou aberto como está (sol direto e vista)?
+3. Altura da câmera: 1,30–1,40 m como pedido, ou a das fotos (≈1,10–1,25 m)?
+4. As 12 cotas que o index.html não segue ao pé da letra: corrigir para a planta ou manter?
+5. Crédito CC-BY das poltronas (autor MUSKONGE) no vídeo: descrição ou cartela?
+6. Etapa 3 (prévia do vídeo): aqui só há processador (cerca de 50 s por quadro em 800×533). 2.766 quadros em 960×540 levariam horas mesmo com poucas amostras. Recomendo ir direto ao benchmark na RunPod.
+
 ## Próximo passo
 
-1. Alinhar as câmeras à mão, com render de conferência a cada tentativa (43, 77, 57, 120, 84, 40, 9, 81), e fixar a exposição por ambiente em `blender/luz.json`.
-1b. Com o token do Sketchfab: trocar sofá, poltronas do office e camas por modelos reais.
-2. Voil fechado ou aberto por ambiente, vista com profundidade atrás do vidro, mancha de sol.
-3. Luzes da casa na temperatura de cor das fotos; exposição fixa por ambiente.
-4. Folhas dos demais ambientes e `data/shots.json`. Só então o ponto de aprovação.
+Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_overlay.py`) e medição de tempo.
 
 ## Tempos e custos
 
-- Render de teste no processador daqui (4 núcleos): 960×540 com 32 amostras, 30 s; 600×400 com 48 amostras, 20 s.
+- Render no processador daqui (4 núcleos): 960×540 com 32 amostras, 30 s; 800×533 com 64 amostras, ~50 s.
 - RunPod: nada criado, custo US$ 0.

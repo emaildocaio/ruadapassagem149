@@ -96,5 +96,31 @@
   ],
   "_nota": "lente em mm para sensor de 36 mm na maior dimensão da foto; shift_y = deslocamento de lente do Blender (fração da maior dimensão)",
   "_situacao": "alinhada à mão, conferida na folha de comparação"
+ },
+ "apto-botafogo-9": {
+  "foto_px": [
+   667,
+   1000
+  ],
+  "x": 7.35,
+  "z": 6.32,
+  "altura": 1.3,
+  "rumo_graus": 225.0,
+  "lente_mm": 13.0,
+  "shift_y": 0.0,
+  "_situacao": "alinhada à mão, conferida na folha de comparação"
+ },
+ "apto-botafogo-81": {
+  "foto_px": [
+   667,
+   1000
+  ],
+  "x": 5.2,
+  "z": 4.95,
+  "altura": 1.3,
+  "rumo_graus": 165.0,
+  "lente_mm": 13.0,
+  "shift_y": 0.0,
+  "_situacao": "alinhada à mão, conferida na folha de comparação"
  }
 }
