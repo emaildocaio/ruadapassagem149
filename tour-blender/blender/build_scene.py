@@ -213,6 +213,20 @@ def criar_material(nome, d, cena, ajustes):
         bp.inputs["Distance"].default_value = cel * 0.25
         nt.links.new(inv.outputs[0], bp.inputs["Height"])
         nt.links.new(bp.outputs[0], bsdf.inputs["Normal"])
+        if a.get("rejunte_m"):         # linhas de rejunte entre as peças (peça = rejunte_m de lado)
+            vr = nt.nodes.new("ShaderNodeTexVoronoi")
+            vr.voronoi_dimensions = "2D"
+            vr.distance = "CHEBYCHEV"
+            vr.inputs["Scale"].default_value = 1 / a["rejunte_m"]
+            vr.inputs["Randomness"].default_value = 0.0
+            nt.links.new(cmb.outputs[0], vr.inputs["Vector"])
+            lim = nt.nodes.new("ShaderNodeMath"); lim.operation = "GREATER_THAN"; lim.inputs[1].default_value = 0.485
+            nt.links.new(vr.outputs["Distance"], lim.inputs[0])
+            mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"
+            mx.inputs[6].default_value = cor
+            mx.inputs[7].default_value = srgb_para_linear(a.get("rejunte_cor", "#c9d0d2"))
+            nt.links.new(lim.outputs[0], mx.inputs[0])
+            nt.links.new(mx.outputs[2], bsdf.inputs["Base Color"])
         return mat
 
     if a.get("tecido"):            # roupa de cama: trama em relevo (piquê = quadriculado; sarja = fios) + amassado suave, sem imagem

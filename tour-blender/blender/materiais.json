@@ -95,11 +95,13 @@
   "brilho": 0.72
  },
  "petrol": {
-  "cor": "#4d7088",
+  "cor": "#56707f",
   "rugosidade": 0.3,
   "piramide": 0.075,
   "relevo": 0.8,
-  "_nota": "banho 02: azulejo azul de 15 cm com relevo, só na parede do fundo do box (foto 10)"
+  "_nota": "banho 02: azulejo azul de 15 cm com relevo, só na parede do fundo do box (foto 10)",
+  "rejunte_m": 0.15,
+  "rejunte_cor": "#8fa3ad"
  },
  "rug": {
   "pbr": "Carpet016",
@@ -111,7 +113,9 @@
   "rugosidade": 0.5,
   "piramide": 0.1,
   "_nota": "lavabo: azulejo verde-escuro de 20 cm com pirâmides pequenas (foto 81)",
-  "relevo": 0.7
+  "relevo": 0.7,
+  "rejunte_m": 0.2,
+  "rejunte_cor": "#8b918c"
  },
  "sheer": {
   "transparencia": 0.04

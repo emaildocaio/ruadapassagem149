@@ -329,3 +329,9 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Azulejo azul com relevo (`petrol` agora é `piramide` 7,5 cm, #4d7088), só na parede do fundo.
 - Segunda folha do banheiro: `comparacao/banho_02_b.jpg` (foto 10, câmera 9.3, 1.3, rumo 90).
 - Ainda falta (fotos 10 e 11): porta e painel de vidro do box com puxadores pretos redondos, nicho e barras na parede direita, chuveiro, torneira cromada, porta de vidro canelado com caixilho preto na entrada, armário alto de madeira clara.
+
+## 27/11 — banho 02: miudezas (fotos 9 a 11)
+- `miudezas()` em moveis.py lê `tubos` e `cilindros` de data/moveis.json: torneira de bica alta cromada, barra de toalha, frascos pretos, puxadores pretos redondos do box. Registros, bandeja, nicho e caixilho do painel canelado entram como `caixas` em ajustes.json.
+- Peça 48 (trecho da parede ao lado da bancada) vira vidro canelado com caixilho preto (fotos 9 e 11). Peças 1115/1116 (torneira em bastão) removidas.
+- Azulejos com rejunte (`rejunte_m` no material `piramide`): banho 02 (15 cm) e lavabo (20 cm). Bacia do vaso menos afunilada.
+- Ainda difere: nicho da parede direita pouco visível, chuveiro com forma errada, painel canelado fora do quadro da foto 9 (conferir no vídeo), armário alto de madeira clara, porta de correr canelada.

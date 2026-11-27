@@ -156,6 +156,7 @@ def aplicar(cfg):
         if o.type == "MESH" and ".bed." in o.name and not o.name.endswith(".blob"):
             bpy.data.objects.remove(o, do_unlink=True)
     trocar_vasos(col)
+    miudezas(cfg, col)
     for j in cfg.get("janelas", []):
         janela(j, col)
     for c in cfg.get("cubas", []):
@@ -316,7 +317,7 @@ def vaso_sanitario(nome, P, col):
         for f in o.data.polygons:
             f.use_smooth = True
         pecas.append(o)
-    bacia = _revolucao(nome + ".bacia", [(0.10, 0.0), (0.115, 0.015), (0.125, 0.16), (0.175, 0.33), (0.195, 0.385), (0.19, 0.40)], louca, col, 40)
+    bacia = _revolucao(nome + ".bacia", [(0.145, 0.0), (0.155, 0.015), (0.16, 0.2), (0.185, 0.35), (0.196, 0.385), (0.19, 0.40)], louca, col, 40)
     assento = _revolucao(nome + ".assento", [(0.19, 0.40), (0.202, 0.405), (0.204, 0.425), (0.19, 0.438), (0.05, 0.442)], louca, col, 40)
     for o in (bacia, assento):
         o.scale = (0.93, 1.22, 1.0)
@@ -391,3 +392,16 @@ def janela(j, col):
                                          ((z0 + z1) / 2, h0 + e / 2, z1 - z0, e), ((z0 + z1) / 2, h1 - e / 2, z1 - z0, e),
                                          ((z0 + z1) / 2, h0 + (h1 - h0) * j.get("travessa", 0.5), z1 - z0, e))):
         _caixa(f"{j['nome']}.perfil{k}", xv - 0.012, -cz, ch, 0.03, lz, lh, pr, col)
+
+
+def miudezas(cfg, col):
+    """Peças pequenas descritas em data/moveis.json, nos eixos da planta [x, altura, z]:
+    tubos (linhas com espessura: torneiras, barras) e cilindros (puxadores, frascos)."""
+    for t in cfg.get("tubos", []):
+        _tubo(t["nome"], [(x, -z, h) for x, h, z in t["pontos"]], t["raio"], _mat(t["mat"], t.get("cor", "#cfd2d4"), t.get("rug", 0.15)), col)
+    for c in cfg.get("cilindros", []):
+        x, h, z = c["centro"]
+        o = _revolucao(c["nome"], [(c["raio"] * 0.85, -c["comp"] / 2), (c["raio"], -c["comp"] / 2 + 0.004), (c["raio"], c["comp"] / 2 - 0.004),
+                                   (c["raio"] * 0.85, c["comp"] / 2)], _mat(c["mat"], c.get("cor", "#111111"), c.get("rug", 0.4)), col, 28)
+        o.location = (x, -z, h)
+        o.rotation_euler = {"y": (0, 0, 0), "x": (0, math.pi / 2, 0), "z": (math.pi / 2, 0, 0)}[c.get("eixo", "y")]
