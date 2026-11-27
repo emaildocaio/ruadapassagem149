@@ -201,6 +201,24 @@ Escolhas registradas:
 5. Crédito CC-BY das poltronas (autor MUSKONGE) no vídeo: descrição ou cartela?
 6. Etapa 3 (prévia do vídeo): aqui só há processador (cerca de 50 s por quadro em 800×533). 2.766 quadros em 960×540 levariam horas mesmo com poucas amostras. Recomendo ir direto ao benchmark na RunPod.
 
+## Revisão do Caio sobre as folhas (27/11) e correções
+
+Correções pedidas nas imagens 1 a 4, todas registradas com motivo em `data/ajustes.json` (novo: remove, move, troca material e cria peças sem tocar no `cena.json`):
+
+- **Living:** o vão norte não é porta de varanda. Refeito como guarda-corpo de vidro (corrimão a 1,06–1,12 m) com cortina de vidro sem montantes em cima, trilho e bandô. Mesas laterais: a preta (alta) à esquerda/atrás sobrepondo a cinza (baixa) à direita. A cadeira de jantar some do quadro da foto 51 (`--esconder Jantar.diningChair`).
+- **Sofá:** o modelo do Sketchfab foi desligado (o Caio achou disforme); voltou o sofá do original, com almofadas de palha (antes couro laranja) e a manta.
+- **Jantar:** os dois quadros pequenos foram 62 cm para a direita, alinhados com a prateleira de carvalho sobre a ilha; o quadro dos Lençóis agora usa um recorte retificado da foto 7 (`data/texturas_foto/dunas.jpg`, com o pendente removido por retoque); barra preta ao longo da prateleira verde removida; folhas que atravessavam as prateleiras removidas; cadeiras 15 cm mais perto do centro da mesa.
+- **Home office:** porta de correr sem o montante do meio (acabou o quadriculado) e com vidro canelado claro (novo material `canelado`); ficam as travessas de baixo, a 0,75–0,81 m e a 1,52–1,58 m.
+
+### Descoberta: as duas suítes estão com a decoração trocada no index.html
+
+Os desenhos de marcenaria (`src/assets/fotos/AC. MARCENARIA.SUÍTE MASTER.png` e `SUÍTE 02.png`) mostram:
+
+- **Suíte de 3,21 m (sudeste, no tour "Suíte 01"; no desenho "Suíte Master"):** roupeiro de 0,65 × 1,37 encostado na parede da cabeceira, com as portas viradas para a cama; na frente dele (a 1,37 m da parede) o painel de carvalho do chão ao teto com prateleira de 0,39 e pufe; prateleira de 2,50 m sobre a TV; entrada com 1,32 m. É o quarto da **cama azul** (fotos 12–27 e 120): a foto 24 mostra exatamente isso.
+- **Suíte de 3,78 m (nordeste, no tour "Suíte master"; no desenho "Suíte 02"):** armário de 0,64 × 2,35 na parede oeste com nicho cinza, espelho redondo e pufe; prateleiras de 2,20 e 1,70 m sobre a TV; pendentes dos dois lados da cama; banheiro de 1,75 m. É o quarto da **cama verde-menta** (fotos 28–40).
+- O index.html pôs a cama azul, o espelho oval e o painel no quarto de 3,78 m (painel colado na parede da cabeceira, o que o Caio apontou como errado) e a cama menta no de 3,21 m. Os banheiros parecem trocados junto: o da foto 9–11 (porta canelada de moldura preta, gabinete de madeira) aparece pela porta do quarto menta (foto 39).
+- **Aguardando o Caio** confirmar antes de trocar: é uma mudança grande (móveis das duas suítes, dois banheiros, quatro câmeras e quatro planos) e mexe também nos nomes das legendas.
+
 ## Próximo passo
 
 Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_overlay.py`) e medição de tempo.

@@ -1,0 +1,299 @@
+{
+ "_sobre": "Correções da cena em relação ao index.html, pedidas pelo Caio olhando as folhas de comparação (as fotos mandam na aparência e na posição dos móveis). 'ids' são os índices das peças em data/cena.json. Cada item tem o motivo.",
+ "materiais": {
+  "mesaCinza": {
+   "color": "#9b9a92",
+   "roughness": 0.6
+  },
+  "palha": {
+   "color": "#c49a63",
+   "roughness": 0.9
+  },
+  "canelado": {
+   "color": "#dcebe3",
+   "roughness": 0.35,
+   "tipo": "canelado"
+  },
+  "aluminio": {
+   "color": "#d8d8d6",
+   "roughness": 0.4,
+   "metalness": 0.6
+  }
+ },
+ "texturas": {
+  "dunas": "data/texturas_foto/dunas.jpg"
+ },
+ "remover": [
+  {
+   "ids": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "motivo": "living: o vão norte não é porta de varanda; é guarda-corpo de vidro com cortina de vidro em cima (refeito em 'caixas')"
+  },
+  {
+   "ids": [
+    699
+   ],
+   "motivo": "jantar: barra preta ao longo da prateleira verde não existe"
+  },
+  {
+   "fn": "buildDining",
+   "via": "plant",
+   "ymin_lt": 1.945,
+   "motivo": "jantar: folhas da planta atravessavam a prateleira verde"
+  },
+  {
+   "fn": "buildDining",
+   "via": "plant",
+   "ymin_lt": 2.2,
+   "ymax_gt": 2.24,
+   "motivo": "jantar: folhas atravessavam a prateleira de carvalho"
+  },
+  {
+   "ids": [
+    810,
+    818,
+    826
+   ],
+   "motivo": "office: a porta de correr não tem montante no meio; a grade quadriculada não existe"
+  }
+ ],
+ "mover": [
+  {
+   "ids": [
+    434,
+    435,
+    436,
+    440
+   ],
+   "d": [
+    0.3,
+    0,
+    0
+   ],
+   "motivo": "living: mesa cinza (baixa) fica à direita"
+  },
+  {
+   "ids": [
+    437,
+    438,
+    439
+   ],
+   "d": [
+    -0.31,
+    0,
+    0
+   ],
+   "motivo": "living: mesa preta (alta) fica à esquerda/atrás e sobrepõe a cinza"
+  },
+  {
+   "ids": [
+    795,
+    796
+   ],
+   "d": [
+    -0.62,
+    0,
+    0
+   ],
+   "motivo": "jantar: molduras dos dois quadros pequenos alinhadas com a prateleira de carvalho sobre a ilha"
+  }
+ ],
+ "extras_mover": [
+  {
+   "i": 3,
+   "d": [
+    -0.62,
+    0,
+    0
+   ]
+  },
+  {
+   "i": 4,
+   "d": [
+    -0.62,
+    0,
+    0
+   ]
+  }
+ ],
+ "material": [
+  {
+   "ids": [
+    434,
+    435,
+    436
+   ],
+   "mat": "mesaCinza",
+   "motivo": "living: a mesa baixa é cinza, não branca"
+  },
+  {
+   "fn": "buildLiving",
+   "mat": "caramel",
+   "para": "palha",
+   "motivo": "living: almofadas de palha trançada, não couro laranja"
+  },
+  {
+   "ids": [
+    815,
+    823,
+    831
+   ],
+   "mat": "canelado",
+   "motivo": "office: vidro canelado claro, não escuro"
+  }
+ ],
+ "aproximar": [
+  {
+   "fn": "buildDining",
+   "via": "diningChair",
+   "centro": [
+    3.04,
+    5.95
+   ],
+   "dist": 0.15,
+   "motivo": "jantar: cadeiras mais perto do centro da mesa"
+  }
+ ],
+ "caixas": [
+  {
+   "nome": "Living.guardaCorpo.vidro",
+   "mat": "glass",
+   "caixa": [
+    0.94,
+    4.51,
+    0.05,
+    1.06,
+    -0.055,
+    -0.045
+   ]
+  },
+  {
+   "nome": "Living.guardaCorpo.corrimao",
+   "mat": "black",
+   "caixa": [
+    0.9,
+    4.55,
+    1.06,
+    1.12,
+    -0.09,
+    -0.01
+   ]
+  },
+  {
+   "nome": "Living.guardaCorpo.montante0",
+   "mat": "black",
+   "caixa": [
+    0.9,
+    0.94,
+    0.0,
+    1.06,
+    -0.09,
+    -0.01
+   ]
+  },
+  {
+   "nome": "Living.guardaCorpo.montante1",
+   "mat": "black",
+   "caixa": [
+    2.705,
+    2.745,
+    0.0,
+    1.06,
+    -0.09,
+    -0.01
+   ]
+  },
+  {
+   "nome": "Living.guardaCorpo.montante2",
+   "mat": "black",
+   "caixa": [
+    4.51,
+    4.55,
+    0.0,
+    1.06,
+    -0.09,
+    -0.01
+   ]
+  },
+  {
+   "nome": "Living.cortinaVidro.folha0",
+   "mat": "glass",
+   "caixa": [
+    0.905,
+    1.812,
+    1.12,
+    2.44,
+    -0.055,
+    -0.047
+   ]
+  },
+  {
+   "nome": "Living.cortinaVidro.folha1",
+   "mat": "glass",
+   "caixa": [
+    1.818,
+    2.722,
+    1.12,
+    2.44,
+    -0.055,
+    -0.047
+   ]
+  },
+  {
+   "nome": "Living.cortinaVidro.folha2",
+   "mat": "glass",
+   "caixa": [
+    2.728,
+    3.632,
+    1.12,
+    2.44,
+    -0.055,
+    -0.047
+   ]
+  },
+  {
+   "nome": "Living.cortinaVidro.folha3",
+   "mat": "glass",
+   "caixa": [
+    3.638,
+    4.545,
+    1.12,
+    2.44,
+    -0.055,
+    -0.047
+   ]
+  },
+  {
+   "nome": "Living.cortinaVidro.trilho",
+   "mat": "aluminio",
+   "caixa": [
+    0.9,
+    4.55,
+    2.44,
+    2.48,
+    -0.08,
+    -0.02
+   ]
+  },
+  {
+   "nome": "Living.cortinaVidro.bandô",
+   "mat": "wall",
+   "caixa": [
+    0.9,
+    4.55,
+    2.48,
+    2.6,
+    -0.09,
+    0.06
+   ]
+  }
+ ]
+}

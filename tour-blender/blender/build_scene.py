@@ -143,6 +143,29 @@ def criar_material(nome, d, cena, ajustes):
         bsdf.inputs["Roughness"].default_value = 0.0
         return mat
 
+    if tipo == "canelado":         # vidro canelado: deixa passar luz, mas não mostra o que está atrás; frisos verticais em relevo
+        bsdf.inputs["Transmission Weight"].default_value = 0.0
+        bsdf.inputs["Roughness"].default_value = a.get("rugosidade", 0.3)
+        bsdf.inputs["Subsurface Weight"].default_value = 0.0
+        co = nt.nodes.new("ShaderNodeTexCoord")
+        onda = nt.nodes.new("ShaderNodeTexWave")
+        onda.wave_type, onda.bands_direction = "BANDS", "X"
+        onda.inputs["Scale"].default_value = 30.0          # um friso a cada ~2 cm
+        nt.links.new(co.outputs["Object"], onda.inputs["Vector"])
+        rel = nt.nodes.new("ShaderNodeBump")
+        rel.inputs["Strength"].default_value = 0.6
+        rel.inputs["Distance"].default_value = 0.004
+        nt.links.new(onda.outputs["Fac"], rel.inputs["Height"])
+        nt.links.new(rel.outputs[0], bsdf.inputs["Normal"])
+        transl = nt.nodes.new("ShaderNodeBsdfTranslucent")
+        transl.inputs["Color"].default_value = cor
+        misto = nt.nodes.new("ShaderNodeMixShader")
+        misto.inputs[0].default_value = 0.45
+        nt.links.new(bsdf.outputs[0], misto.inputs[1])
+        nt.links.new(transl.outputs[0], misto.inputs[2])
+        nt.links.new(misto.outputs[0], saida.inputs["Surface"])
+        return mat
+
     if tipo == "porcelanato":      # peças grandes de cor lisa com rejunte fino (tamanho em metros)
         co = nt.nodes.new("ShaderNodeTexCoord")
         tij = nt.nodes.new("ShaderNodeTexBrick")
@@ -282,16 +305,71 @@ def montar(cena, ajustes, incluir_hall=True):
     fatia = lambda r, k: g[r[0]:r[0] + r[1]].reshape(-1, k)
     mats = {k: criar_material(k, d, cena, ajustes) for k, d in cena["materiais"].items()}
 
-    grupos, instancias = {}, {}
+    aj = ler_json("data/ajustes.json", {})
+    for nome, d in aj.get("materiais", {}).items():
+        base = {"type": "MeshStandardMaterial", "color": d.get("color", "#ffffff"), "roughness": d.get("roughness", 0.5), "metalness": d.get("metalness", 0.0),
+                "map": None, "bumpMap": None, "opacity": 1, "transparent": False}
+        aj_mat = dict(ajustes)
+        if d.get("tipo"):
+            aj_mat[nome] = {**aj_mat.get(nome, {}), "tipo": d["tipo"], "cor": d.get("color", "#ffffff"), "rugosidade": d.get("roughness", 0.5)}
+        mats[nome] = criar_material(nome, base, cena, aj_mat)
+
+    def casa(p, P, f):
+        if "ids" in f and p["i"] not in f["ids"]:
+            return False
+        if "fn" in f and p["fn"] != f["fn"]:
+            return False
+        if "via" in f and f["via"] not in p["via"]:
+            return False
+        if "mat" in f and "para" in f and p["mat"] != f["mat"]:
+            return False
+        if "ymin_lt" in f and not P[:, 1].min() < f["ymin_lt"]:
+            return False
+        if "ymax_gt" in f and not P[:, 1].max() > f["ymax_gt"]:
+            return False
+        return any(k in f for k in ("ids", "fn", "via"))
+
+    aprox = {}                                   # peça -> deslocamento (móveis aproximados de um ponto, unidade por unidade)
+    for f in aj.get("aproximar", []):
+        unidades = []
+        for p in cena["pecas"]:
+            P = fatia(p["pos"], 3)
+            if not casa(p, P, f):
+                continue
+            c = P.mean(0)
+            u = next((u for u in unidades if abs(u["c"][0] - c[0]) + abs(u["c"][1] - c[2]) < 0.75), None)
+            if u is None:
+                u = {"c": (c[0], c[2]), "ids": []}
+                unidades.append(u)
+            u["ids"].append(p["i"])
+        for u in unidades:
+            v = np.array([f["centro"][0] - u["c"][0], 0.0, f["centro"][1] - u["c"][1]])
+            v = v / max(np.linalg.norm(v), 1e-6) * f["dist"]
+            for i in u["ids"]:
+                aprox[i] = v
+
+    grupos, instancias, geo = {}, {}, {}
     for p in cena["pecas"]:
         if p["mat"] == "blob":          # "sombra de contato" pintada do original: o Cycles calcula a sombra de verdade
             continue
+        P = fatia(p["pos"], 3)
+        if any(casa(p, P, f) for f in aj.get("remover", [])):
+            continue
+        for f in aj.get("mover", []):
+            if casa(p, P, f):
+                P = P + np.array(f["d"], dtype=np.float32)
+        if p["i"] in aprox:
+            P = P + aprox[p["i"]].astype(np.float32)
+        for f in aj.get("material", []):
+            if casa(p, P, f):
+                p = {**p, "mat": f.get("para") or f["mat"]}
+        geo[p["i"]] = P
         if p["fn"] == "buildHall" and not incluir_hall:
             continue
         grupo = "Tetos" if p["builder"] == "BC" else NOMES.get(p["fn"], p["fn"] or "Outros")
         movel = next((v for v in p["via"] if v in MOVEIS), None)          # móveis feitos por uma função própria ficam em objetos separados
         if movel in ("officeChair", "diningChair"):                      # várias unidades por cômodo: separa pela posição em planta
-            c = fatia(p["pos"], 3).mean(0)
+            c = geo[p["i"]].mean(0)
             lista = instancias.setdefault((grupo, movel), [])
             k = next((i for i, q in enumerate(lista) if abs(q[0] - c[0]) + abs(q[1] - c[2]) < 0.75), None)
             if k is None:
@@ -303,12 +381,21 @@ def montar(cena, ajustes, incluir_hall=True):
     raiz = colecao("Apartamento")
     objs = []
     for (grupo, mat), pecas in sorted(grupos.items()):
-        pos = np.concatenate([fatia(p["pos"], 3) for p in pecas])
+        pos = np.concatenate([geo[p["i"]] for p in pecas])
         tem_uv = all(p["uv"] for p in pecas)
         uv = np.concatenate([fatia(p["uv"], 2) for p in pecas]) if tem_uv else None
         ob = criar_malha(f"{grupo}.{mat}", para_blender(pos), uv, mats[mat], colecao(grupo.split(".")[0], raiz))
         ob["origem"] = sorted({p["linha"] for p in pecas if p["linha"]})[:64]
         objs.append(ob)
+
+    for cx in aj.get("caixas", []):              # peças novas: [x0, x1, y0, y1, z0, z1] nos eixos do original
+        x0, x1, y0, y1, z0, z1 = cx["caixa"]
+        V = np.array([[x, y, z] for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)], dtype=np.float32)
+        Q = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+        tri = np.concatenate([V[[q[0], q[1], q[2], q[0], q[2], q[3]]] for q in Q])
+        objs.append(criar_malha(cx["nome"], para_blender(tri), None, mats[cx["mat"]], colecao(cx["nome"].split(".")[0], raiz)))
+    tex_troca = aj.get("texturas", {})
+    extra_d = {e["i"]: np.array(e["d"], dtype=np.float32) for e in aj.get("extras_mover", [])}
 
     # peças fora do construtor: quadros (com a arte do original) e espelhos
     col_extra = colecao("Quadros_Espelhos", raiz)
@@ -332,7 +419,7 @@ def montar(cena, ajustes, incluir_hall=True):
             continue
         if e["grupo"] != "EXTRA":
             continue                    # o céu pintado do original é substituído pelo céu físico (luz.json)
-        pos = para_blender(fatia(e["pos"], 3))
+        pos = para_blender(fatia(e["pos"], 3) + extra_d.get(e["i"], 0))
         uv = fatia(e["uv"], 2) if e["uv"] else None
         if e["classe"] == "Reflector":
             m = mats["mirror"]
@@ -340,7 +427,12 @@ def montar(cena, ajustes, incluir_hall=True):
         else:
             d = e["material"]
             nome = f"Quadro.{(d.get('map') or {}).get('tex', e['i'])}.{e['i']}"
-            m = criar_material(nome, d, cena, ajustes)
+            tx = (d.get("map") or {}).get("tex")
+            if tx in tex_troca:                  # arte do quadro trocada por recorte retificado de uma foto do Caio
+                cena_q = {**cena, "texturas": {**cena["texturas"], tx: {"arquivo": "../" + tex_troca[tx]}}}
+                m = criar_material(nome, d, cena_q, ajustes)
+            else:
+                m = criar_material(nome, d, cena, ajustes)
         objs.append(criar_malha(nome, pos, uv, m, col_extra))
     return objs
 

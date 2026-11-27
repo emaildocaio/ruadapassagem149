@@ -10,7 +10,9 @@
    "Living.chevron"
   ],
   "giro_z": -90,
-  "ajuste": "comprimento"
+  "ajuste": "comprimento",
+  "desligado": true,
+  "_motivo": "o Caio achou o modelo disforme; voltou o sofá do original, com almofadas e manta"
  },
  {
   "nome": "poltrona_office_0",
