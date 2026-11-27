@@ -3,8 +3,8 @@
  "oak": {
   "pbr": "Wood058",
   "tamanho_m": 0.8,
-  "tinta": "#f3dcc2",
-  "saturacao": 0.95,
+  "tinta": "#eadccb",
+  "saturacao": 0.72,
   "relevo": 0.3
  },
  "ceilCem": {
@@ -80,9 +80,9 @@
  "caramel": {
   "pbr": "Leather038",
   "tamanho_m": 0.6,
-  "tinta": "#d9a06a",
-  "saturacao": 0.8,
-  "brilho": 0.85
+  "tinta": "#c08f64",
+  "saturacao": 0.6,
+  "brilho": 0.72
  },
  "petrol": {
   "pbr": "Tiles135A",

@@ -107,7 +107,8 @@
   "piso": 2.224,
   "ajuste": "altura",
   "altura": 0.294,
-  "_origem": "buildKitchen"
+  "_origem": "buildKitchen",
+  "assentar": true
  },
  {
   "nome": "vaso_planta_1",
@@ -122,7 +123,8 @@
   "piso": 2.092,
   "ajuste": "altura",
   "altura": 0.258,
-  "_origem": "buildLiving"
+  "_origem": "buildLiving",
+  "assentar": true
  },
  {
   "nome": "vaso_planta_2",
@@ -137,7 +139,8 @@
   "piso": 1.84,
   "ajuste": "altura",
   "altura": 0.22,
-  "_origem": "buildDining"
+  "_origem": "buildDining",
+  "assentar": true
  },
  {
   "nome": "vaso_planta_3",
@@ -152,7 +155,8 @@
   "piso": 2.193,
   "ajuste": "altura",
   "altura": 0.3,
-  "_origem": "buildDining"
+  "_origem": "buildDining",
+  "assentar": true
  },
  {
   "nome": "vaso_planta_4",
@@ -167,7 +171,8 @@
   "piso": 1.728,
   "ajuste": "altura",
   "altura": 0.332,
-  "_origem": "buildCorridorAndOffice"
+  "_origem": "buildCorridorAndOffice",
+  "assentar": true
  },
  {
   "nome": "vaso_planta_5",
@@ -182,7 +187,8 @@
   "piso": 0.422,
   "ajuste": "altura",
   "altura": 0.339,
-  "_origem": "buildCorridorAndOffice"
+  "_origem": "buildCorridorAndOffice",
+  "assentar": true
  },
  {
   "nome": "vaso_planta_6",
@@ -197,7 +203,8 @@
   "piso": 1.926,
   "ajuste": "altura",
   "altura": 0.392,
-  "_origem": "buildMaster"
+  "_origem": "buildMaster",
+  "assentar": true
  },
  {
   "nome": "vaso_planta_7",
@@ -212,7 +219,8 @@
   "piso": 1.772,
   "ajuste": "altura",
   "altura": 0.355,
-  "_origem": "buildSuite1"
+  "_origem": "buildSuite1",
+  "assentar": true
  },
  {
   "nome": "vaso_planta_8",
@@ -227,7 +235,8 @@
   "piso": 0.258,
   "ajuste": "altura",
   "altura": 0.356,
-  "_origem": "buildBalcony"
+  "_origem": "buildBalcony",
+  "assentar": true
  },
  {
   "nome": "vaso_planta_9",
@@ -242,7 +251,8 @@
   "piso": 0.224,
   "ajuste": "altura",
   "altura": 0.381,
-  "_origem": "buildBalcony"
+  "_origem": "buildBalcony",
+  "assentar": true
  },
  {
   "nome": "vaso_planta_10",
@@ -257,7 +267,8 @@
   "piso": 0.248,
   "ajuste": "altura",
   "altura": 0.372,
-  "_origem": "buildBalcony"
+  "_origem": "buildBalcony",
+  "assentar": true
  },
  {
   "nome": "vaso_planta_11",
@@ -272,7 +283,8 @@
   "piso": 0.267,
   "ajuste": "altura",
   "altura": 0.344,
-  "_origem": "buildBalcony"
+  "_origem": "buildBalcony",
+  "assentar": true
  },
  {
   "nome": "vaso_planta_12",
@@ -287,7 +299,8 @@
   "piso": 0.254,
   "ajuste": "altura",
   "altura": 0.327,
-  "_origem": "buildBalcony"
+  "_origem": "buildBalcony",
+  "assentar": true
  },
  {
   "nome": "capim_0",
@@ -302,7 +315,8 @@
   "piso": 0.64,
   "ajuste": "altura",
   "altura": 0.95,
-  "_origem": "buildLiving"
+  "_origem": "buildLiving",
+  "assentar": true
  },
  {
   "nome": "capim_1",
@@ -317,6 +331,7 @@
   "piso": 0.74,
   "ajuste": "altura",
   "altura": 0.92,
-  "_origem": "buildDining"
+  "_origem": "buildDining",
+  "assentar": true
  }
 ]

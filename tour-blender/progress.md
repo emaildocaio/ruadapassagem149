@@ -286,3 +286,8 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 
 - Render no processador daqui (4 núcleos): 960×540 com 32 amostras, 30 s; 800×533 com 64 amostras, ~50 s.
 - RunPod: nada criado, custo US$ 0.
+
+## 27/11 — vasos assentados e cor neutra (pedido do Caio)
+- Vasos das prateleiras atravessavam a tábua: `aplicar_modelos` ganhou `assentar` (procura de cima para baixo a superfície sob o vaso) e os vasos antigos de cerâmica sob cada planta são removidos (`_auto_vaso` em ajustes.json).
+- Render mais quente que a foto: balanço de branco 5200 K, LED `#ffe9d2` e mais fraco, exposições refeitas (luz.json). Carvalho e couro menos alaranjados (materiais.json).
+- Conferido na folha do jantar: paredes brancas neutras, vasos apoiados. Ainda difere: cadeiras (modelo), quadros pequenos, plantas menores que as reais.

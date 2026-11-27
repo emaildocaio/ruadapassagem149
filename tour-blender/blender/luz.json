@@ -10,20 +10,22 @@
  },
  "exposicao": 0.0,
  "luzes_da_casa": true,
- "cor_led": "#ffd9ae",
- "watts_por_unidade_spot": 6.0,
- "watts_por_unidade_ponto": 4.0,
+ "cor_led": "#ffe9d2",
+ "watts_por_unidade_spot": 4.0,
+ "watts_por_unidade_ponto": 3.0,
  "exposicao_por_ambiente": {
   "living": -0.4,
-  "cozinha": 0.4,
-  "home_office": 0.3,
-  "jantar": 0.5,
-  "suite_master": 0.5,
-  "banho_master": 1.2,
-  "lavabo": 1.2,
-  "suite_02": 0.4,
-  "banho_02": 1.2
+  "cozinha": 0.85,
+  "home_office": 0.5,
+  "jantar": 0.95,
+  "suite_master": 0.95,
+  "banho_master": 1.65,
+  "lavabo": 1.65,
+  "suite_02": 0.85,
+  "banho_02": 1.65
  },
  "_exposicao": "Exposição fixa por ambiente (em pontos), ajustada para o brilho médio do render ficar perto do da foto de referência.",
- "vista_forca": 1.6
+ "vista_forca": 1.6,
+ "balanco_branco_k": 5200,
+ "_cor": "Fotos com branco neutro: LED menos alaranjado e balanço de branco em 5200 K (pedido do Caio em 27/11: render estava mais quente que a foto)."
 }

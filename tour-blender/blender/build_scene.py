@@ -331,7 +331,9 @@ def montar(cena, ajustes, incluir_hall=True):
             cx, cz = (P[:, 0].min() + P[:, 0].max()) / 2, (P[:, 2].min() + P[:, 2].max()) / 2
             if (cx - f["perto"][0]) ** 2 + (cz - f["perto"][1]) ** 2 > f["perto"][2] ** 2:
                 return False
-        return any(k in f for k in ("ids", "fn", "via"))
+        if "so_mat" in f and p["mat"] != f["so_mat"]:
+            return False
+        return any(k in f for k in ("ids", "fn", "via", "perto"))
 
     aprox = {}                                   # peça -> deslocamento (móveis aproximados de um ponto, unidade por unidade)
     for f in aj.get("aproximar", []):
@@ -509,8 +511,27 @@ def aplicar_modelos(lista):
         raiz.scale = (k, k, k)
         bpy.context.view_layer.update()
         a0, a1 = caixa_mundo(malhas)
+        piso = m.get("piso", 0.0)
+        if m.get("assentar"):      # procura, de cima para baixo, a superfície (prateleira, aparador, piso) sob o centro da caixa
+            for o in novos:
+                o.hide_set(True) if False else None
+            cxy = ((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2)
+            dg = bpy.context.evaluated_depsgraph_get()
+            origem = Vector((cxy[0], cxy[1], piso + m.get("assentar_de", 0.35)))
+            for _ in range(6):
+                ok, loc, nor, idx, ob, mat_ = bpy.context.scene.ray_cast(dg, origem, Vector((0, 0, -1)))
+                if not ok:
+                    break
+                dono = ob
+                while dono.parent is not None:
+                    dono = dono.parent
+                if dono == raiz or ob in novos:      # acertou o próprio modelo: continua descendo
+                    origem = loc + Vector((0, 0, -0.002))
+                    continue
+                piso = loc.z
+                break
         d = m.get("desloca", [0, 0, 0])
-        raiz.location = ((lo[0] + hi[0]) / 2 - (a0[0] + a1[0]) / 2 + d[0], (lo[1] + hi[1]) / 2 - (a0[1] + a1[1]) / 2 - d[1], m.get("piso", 0.0) - a0[2] + d[2])
+        raiz.location = ((lo[0] + hi[0]) / 2 - (a0[0] + a1[0]) / 2 + d[0], (lo[1] + hi[1]) / 2 - (a0[1] + a1[1]) / 2 - d[1], piso - a0[2] + d[2])
         nomes = sorted({s.material.name for o in malhas for s in o.material_slots if s.material})
         for o in malhas:
             for s in o.material_slots:
@@ -621,6 +642,10 @@ def configurar_render(w=1920, h=1080, amostras=64, limiar=0.05, exposicao=0.0, d
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "None"
     sc.view_settings.exposure = exposicao
+    wb = (ler_json("blender/luz.json") or {}).get("balanco_branco_k")
+    if wb and hasattr(sc.view_settings, "use_white_balance"):     # neutraliza o tom quente (as fotos têm branco neutro)
+        sc.view_settings.use_white_balance = True
+        sc.view_settings.white_balance_temperature = wb
     sc.render.image_settings.file_format = "PNG"
     sc.render.film_transparent = False
     return sc
