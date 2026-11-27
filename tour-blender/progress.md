@@ -243,6 +243,19 @@ O que ainda difere nesses quatro:
 - RunPod: `api.runpod.io` (GraphQL) responde daqui; `rest.runpod.io` dá 502 pelo proxy, então usar o GraphQL. Falta o Caio cadastrar a chave como Network secret para `api.runpod.io` (cabeçalho `Authorization`, prefixo `Bearer`). SSH não passa pelo proxy desta sessão: a troca de arquivos com o pod terá de ser por HTTPS (porta exposta `https://<pod>-<porta>.proxy.runpod.net`, que precisa ser liberada na rede depois de o pod existir).
 - Sofá: trocado por "Modern Minimalist Fabric Sofa" (Sempay_3D, CC-BY), reto e de braço fino, recolorido de off-white; as almofadas de palha e a manta do original continuam por cima.
 
+### Teste de qualidade final na RunPod (27/11): rodou
+
+A API da RunPod não funcionou desta sessão (a API nova, `rest.runpod.io`, é inalcançável pelo proxy; a antiga, GraphQL, recusou as chaves do Caio com 401). Solução: o Caio criou o pod à mão e colou uma linha no terminal dele; os scripts estão em `runpod/` (`teste.sh`, `render_teste.py`) e o pacote de arquivos em `runpod/assets_teste.tar.gz` (55 MB, CC0 e CC-BY, envio ao repositório público autorizado pelo Caio).
+
+Resultado medido (pod `4y74vikdl67c4o`):
+
+- Dispositivo: **OPTIX: NVIDIA GeForce RTX 4090**. Blender 5.2.5 LTS. O download do Blender pelo endereço oficial funcionou.
+- 1920×1080, até 768 amostras, limite de ruído 0,01, denoise OpenImageDenoise.
+- Tempos: cozinha 62,9 s (inclui carregar a cena), living 45,8 s, jantar 47,0 s, home office 49,5 s, suíte master 49,1 s. **Média 50,9 s por quadro.**
+- Conta para o vídeo inteiro nessa configuração: 2.777 quadros × 50,9 s = 39,3 h; com 20% de margem, 47 h. A US$ 0,34/h (comunitária) = US$ 16; a US$ 0,89/h (segura) = US$ 42. **Caro demais: essa configuração é para foto, não para vídeo.**
+- Para o vídeo, o caminho é baixar para cerca de 128–192 amostras com limite de ruído 0,03–0,05 e medir de novo (itens 6 e 7 de `<render_na_runpod>`); a estimativa sem medir é de 8 a 12 s por quadro, 6 a 9 h.
+- As imagens ficaram em `/workspace/teste` no pod; ainda não as vi. Custo do teste: a confirmar com o Caio (pod encerrado?).
+
 ## Próximo passo
 
 Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_overlay.py`) e medição de tempo.
