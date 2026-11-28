@@ -397,3 +397,9 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Caio: a folha da foto 38 misturava ângulos — a foto é diagonal, tirada de perto do criado-mudo oeste; o render estava de frente, do pé da cama. Câmera corrigida: (9,25; 2,35), rumo 160°, 24 mm, 1,10 m.
 - Cabeceira e criados em madeira mais escura (material novo `oakEscuro`); castiçais torneados (`torneados` em data/moveis.json); escultura em nó no criado leste (`nos`); travesseiros brancos maiores atrás das fronhas.
 - Ainda difere: criado-mudo da foto é uma caixa mais alta e fechada embaixo; banco preto sob a gaveta do nicho; rascunho mais escuro que a foto 38 e mais claro que a 40.
+
+## 28/11 — suíte 02: mais acabamentos
+- Criados-mudos mais altos (0,34–0,60 m) com painéis grossos e vão aberto; juntas verticais na cabeceira; `oakEscuro` menos avermelhado.
+- Fronhas com aba larga (`fronha_aba` 1,2) afastadas dos travesseiros brancos; almofadas em `mintGrosso` (trama quadriculada de 2,4 cm).
+- Castiçais do nicho com base de garrafa, haste fina e copo pequeno (foto 40).
+- Ainda difere: laterais pretas aparecendo nos criados; fronhas ainda mais lisas que as da foto; banco preto sob a gaveta; brilho (38 mais escura, 40 mais clara que as fotos).

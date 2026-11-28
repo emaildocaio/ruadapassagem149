@@ -242,7 +242,7 @@ def _pano(nome, x0, x1, ya, yb, ztop, barra, mat, col, cai_pe=True, raio=0.05, p
     return _grade(nome, f, nu, nv, mat, col)
 
 
-def _travesseiro(nome, cx, cy, zbase, larg, alt, esp, incl_graus, mat, col, giro=0.0):
+def _travesseiro(nome, cx, cy, zbase, larg, alt, esp, incl_graus, mat, col, giro=0.0, aba=1.1):
     """Travesseiro de pé, encostado na cabeceira (cabeceira no lado -Y): cheio no meio, fino nas bordas."""
     from mathutils import noise
     n = 30
@@ -252,7 +252,7 @@ def _travesseiro(nome, cx, cy, zbase, larg, alt, esp, incl_graus, mat, col, giro
     for lado in (1, -1):
         def f(i, j, lado=lado):
             u, v = -1 + 2 * i / (n - 1), -1 + 2 * j / (n - 1)
-            ua, va = min(1.0, abs(u) * 1.1), min(1.0, abs(v) * 1.1)          # os 9% de fora são a aba plana da fronha
+            ua, va = min(1.0, abs(u) * aba), min(1.0, abs(v) * aba)          # os 9% de fora são a aba plana da fronha
             cheio = max(0.03, ((1 - ua ** 4) * (1 - va ** 4)) ** 0.55)
             kx = 1 - 0.06 * (1 - abs(v)) * abs(u) ** 3        # bordas levemente côncavas: os cantos viram "bicos"
             ky = 1 - 0.06 * (1 - abs(u)) * abs(v) ** 3
@@ -290,7 +290,8 @@ def cama(nome, x0, x1, z_cab, z_pe, cores, col, ztop=0.58):
     for k, sx in enumerate((-1, 1)):
         cx = (x0 + x1) / 2 + sx * w * 0.24
         _travesseiro(f"{nome}.trav_a{k}", cx, yh + 0.05, ztop - 0.02, cores.get("trav_larg", 0.72), cores.get("trav_alt", 0.5), 0.2, 72, M("linen", "#f1f0ec"), col)
-        _travesseiro(f"{nome}.trav_b{k}", cx - sx * 0.02, yh + 0.2, ztop - 0.02, cores.get("fronha_larg", 0.68), cores.get("fronha_alt", 0.48), 0.18, 66, M(cores["fronha"], "#f1f0ec"), col)
+        _travesseiro(f"{nome}.trav_b{k}", cx - sx * 0.02, yh + cores.get("fronha_dist", 0.2), ztop - 0.02, cores.get("fronha_larg", 0.68), cores.get("fronha_alt", 0.48), 0.18, 66, M(cores["fronha"], "#f1f0ec"), col,
+                     aba=cores.get("fronha_aba", 1.1))
         _travesseiro(f"{nome}.almofada{k}", (x0 + x1) / 2 + sx * w * 0.17, yh + 0.36, ztop - 0.02, 0.45, 0.45, 0.17, 62, M(cores["almofada"], "#2f58a0"), col,
                      giro=sx * 0.12)
 

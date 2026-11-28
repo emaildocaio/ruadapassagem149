@@ -157,8 +157,18 @@
  "oakEscuro": {
   "pbr": "Wood058",
   "tamanho_m": 0.8,
-  "tinta": "#b89774",
-  "saturacao": 0.85,
+  "tinta": "#b49c80",
+  "saturacao": 0.7,
   "relevo": 0.3
+ },
+ "mintGrosso": {
+  "cor": "#b7d2ae",
+  "tecido": {
+   "celula_m": 0.024,
+   "relevo": 1.3,
+   "amassado": 0.4,
+   "sombra": 0.72
+  },
+  "_nota": "almofadas verdes de trama quadriculada grossa (foto 38)"
  }
 }
