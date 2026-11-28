@@ -43,7 +43,9 @@
    "_foto": 40,
    "_nota": "desenho de marcenaria (elevação vista do norte): 0,50 da parede da janela, cama de 1,80, 1,47 até a parede do armário",
    "fronha_larg": 0.8,
-   "fronha_alt": 0.58
+   "fronha_alt": 0.58,
+   "trav_larg": 0.88,
+   "trav_alt": 0.62
   }
  ],
  "cubas": [
@@ -539,42 +541,6 @@
    "comp": 0.4
   },
   {
-   "nome": "Suite02.nicho.castical.a",
-   "mat": "china",
-   "cor": "#f4f2ec",
-   "centro": [
-    8.3,
-    0.76,
-    2.35
-   ],
-   "raio": 0.03,
-   "comp": 0.22
-  },
-  {
-   "nome": "Suite02.nicho.castical.b",
-   "mat": "china",
-   "cor": "#f4f2ec",
-   "centro": [
-    8.38,
-    0.72,
-    2.47
-   ],
-   "raio": 0.03,
-   "comp": 0.14
-  },
-  {
-   "nome": "Suite02.nicho.castical.c",
-   "mat": "china",
-   "cor": "#f4f2ec",
-   "centro": [
-    8.44,
-    0.75,
-    2.6
-   ],
-   "raio": 0.03,
-   "comp": 0.2
-  },
-  {
    "nome": "BanhoMaster.copo.a",
    "mat": "copoCinza",
    "cor": "#8a857d",
@@ -709,6 +675,149 @@
    "raio": 0.05,
    "comp": 0.1,
    "eixo": "x"
+  }
+ ],
+ "torneados": [
+  {
+   "nome": "Suite02.nicho.castical.a",
+   "mat": "china",
+   "pos": [
+    8.3,
+    0.65,
+    2.4
+   ],
+   "perfil": [
+    [
+     0.036,
+     0.0
+    ],
+    [
+     0.04,
+     0.012
+    ],
+    [
+     0.016,
+     0.045
+    ],
+    [
+     0.013,
+     0.22999999999999998
+    ],
+    [
+     0.03,
+     0.25
+    ],
+    [
+     0.045,
+     0.27
+    ],
+    [
+     0.047,
+     0.3
+    ],
+    [
+     0.03,
+     0.304
+    ]
+   ]
+  },
+  {
+   "nome": "Suite02.nicho.castical.b",
+   "mat": "china",
+   "pos": [
+    8.4,
+    0.65,
+    2.52
+   ],
+   "perfil": [
+    [
+     0.036,
+     0.0
+    ],
+    [
+     0.04,
+     0.012
+    ],
+    [
+     0.016,
+     0.045
+    ],
+    [
+     0.013,
+     0.13
+    ],
+    [
+     0.03,
+     0.15000000000000002
+    ],
+    [
+     0.045,
+     0.17
+    ],
+    [
+     0.047,
+     0.2
+    ],
+    [
+     0.03,
+     0.20400000000000001
+    ]
+   ]
+  },
+  {
+   "nome": "Suite02.nicho.castical.c",
+   "mat": "china",
+   "pos": [
+    8.44,
+    0.65,
+    2.68
+   ],
+   "perfil": [
+    [
+     0.036,
+     0.0
+    ],
+    [
+     0.04,
+     0.012
+    ],
+    [
+     0.016,
+     0.045
+    ],
+    [
+     0.013,
+     0.19
+    ],
+    [
+     0.03,
+     0.21000000000000002
+    ],
+    [
+     0.045,
+     0.23
+    ],
+    [
+     0.047,
+     0.26
+    ],
+    [
+     0.03,
+     0.264
+    ]
+   ]
+  }
+ ],
+ "nos": [
+  {
+   "nome": "Suite02.criadoL.no",
+   "pos": [
+    11.5,
+    0.58,
+    4.26
+   ],
+   "escala": 0.018,
+   "raio": 0.012
   }
  ]
 }

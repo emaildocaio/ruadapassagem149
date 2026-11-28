@@ -34,6 +34,10 @@
   "nichoSombra": {
    "color": "#b9bbb8",
    "roughness": 0.5
+  },
+  "oakEscuro": {
+   "color": "#a98a68",
+   "roughness": 0.6
   }
  },
  "texturas": {
@@ -659,6 +663,13 @@
    ],
    "para": "counter",
    "motivo": "Caio (28/11): no banho master só a parede do fundo do box (à direita na foto 84) é azul; as laterais do box são de cerâmica branca como o resto do banheiro"
+  },
+  {
+   "ids": [
+    1005
+   ],
+   "para": "oakEscuro",
+   "motivo": "suíte 02: a cabeceira é de madeira mais escura que a marcenaria clara (fotos 34 e 38)"
   }
  ],
  "aproximar": [
@@ -844,7 +855,7 @@
   },
   {
    "nome": "SuiteMaster.cabeceira.oeste",
-   "mat": "oak",
+   "mat": "oakEscuro",
    "caixa": [
     7.92,
     9.06,
@@ -1504,7 +1515,7 @@
   },
   {
    "nome": "Suite02.criadoO.tampo",
-   "mat": "oak",
+   "mat": "oakEscuro",
    "caixa": [
     8.94,
     9.39,
@@ -1516,7 +1527,7 @@
   },
   {
    "nome": "Suite02.criadoO.fundo",
-   "mat": "oak",
+   "mat": "oakEscuro",
    "caixa": [
     8.94,
     9.39,
@@ -1528,7 +1539,7 @@
   },
   {
    "nome": "Suite02.criadoO.ladoA",
-   "mat": "oak",
+   "mat": "oakEscuro",
    "caixa": [
     8.94,
     8.956,
@@ -1540,7 +1551,7 @@
   },
   {
    "nome": "Suite02.criadoO.ladoB",
-   "mat": "oak",
+   "mat": "oakEscuro",
    "caixa": [
     9.374,
     9.39,
@@ -1600,7 +1611,7 @@
   },
   {
    "nome": "Suite02.criadoL.tampo",
-   "mat": "oak",
+   "mat": "oakEscuro",
    "caixa": [
     11.21,
     11.69,
@@ -1612,7 +1623,7 @@
   },
   {
    "nome": "Suite02.criadoL.fundo",
-   "mat": "oak",
+   "mat": "oakEscuro",
    "caixa": [
     11.21,
     11.69,
@@ -1624,7 +1635,7 @@
   },
   {
    "nome": "Suite02.criadoL.ladoA",
-   "mat": "oak",
+   "mat": "oakEscuro",
    "caixa": [
     11.21,
     11.226,
@@ -1636,7 +1647,7 @@
   },
   {
    "nome": "Suite02.criadoL.ladoB",
-   "mat": "oak",
+   "mat": "oakEscuro",
    "caixa": [
     11.674,
     11.69,

@@ -138,11 +138,11 @@
    1000,
    667
   ],
-  "x": 10.1,
-  "z": 2.2,
-  "altura": 1.15,
-  "rumo_graus": 185.0,
-  "lente_mm": 20.0,
+  "x": 9.25,
+  "z": 2.35,
+  "altura": 1.1,
+  "rumo_graus": 160.0,
+  "lente_mm": 24.0,
   "shift_y": 0.0,
   "_situacao": "alinhada à mão, conferida na folha de comparação"
  },

@@ -153,5 +153,12 @@
   "rugosidade": 0.45,
   "piramide": 0.1,
   "_nota": "azulejo azul-acinzentado com relevo de pirâmides (fotos 84 a 86)"
+ },
+ "oakEscuro": {
+  "pbr": "Wood058",
+  "tamanho_m": 0.8,
+  "tinta": "#b89774",
+  "saturacao": 0.85,
+  "relevo": 0.3
  }
 }

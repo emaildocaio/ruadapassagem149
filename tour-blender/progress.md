@@ -392,3 +392,8 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Refeitos: criados-mudos suspensos (oeste x 8,94–9,39; leste x 11,21–11,69) com porta-retratos de moldura de madeira; pendentes mais grossos e mais baixos sobre eles; panorama centrado em x ≈ 10,4; TV de volta à posição do desenho; fronhas cinza maiores (0,80 × 0,58); vaso de planta sobre a prateleira branca.
 - Plano `suite_02` do vídeo refeito outra vez: (8,45; 3,90; 50°) → (8,70; 3,35; 85°), da porta. Folgas à mão ≥ 0,42 m.
 - Câmeras: foto 40 → (8,10; 3,75; 62°; 12 mm) em `suite_02_b.jpg`; foto 38 → (10,10; 2,20; 185°; 20 mm) em `suite_02.jpg`.
+
+## 28/11 — suíte 02: ângulo da foto 38 e acabamentos
+- Caio: a folha da foto 38 misturava ângulos — a foto é diagonal, tirada de perto do criado-mudo oeste; o render estava de frente, do pé da cama. Câmera corrigida: (9,25; 2,35), rumo 160°, 24 mm, 1,10 m.
+- Cabeceira e criados em madeira mais escura (material novo `oakEscuro`); castiçais torneados (`torneados` em data/moveis.json); escultura em nó no criado leste (`nos`); travesseiros brancos maiores atrás das fronhas.
+- Ainda difere: criado-mudo da foto é uma caixa mais alta e fechada embaixo; banco preto sob a gaveta do nicho; rascunho mais escuro que a foto 38 e mais claro que a 40.

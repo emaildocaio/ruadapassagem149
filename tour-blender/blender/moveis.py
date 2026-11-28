@@ -289,7 +289,7 @@ def cama(nome, x0, x1, z_cab, z_pe, cores, col, ztop=0.58):
     w = x1 - x0
     for k, sx in enumerate((-1, 1)):
         cx = (x0 + x1) / 2 + sx * w * 0.24
-        _travesseiro(f"{nome}.trav_a{k}", cx, yh + 0.05, ztop - 0.02, 0.72, 0.5, 0.2, 72, M("linen", "#f1f0ec"), col)
+        _travesseiro(f"{nome}.trav_a{k}", cx, yh + 0.05, ztop - 0.02, cores.get("trav_larg", 0.72), cores.get("trav_alt", 0.5), 0.2, 72, M("linen", "#f1f0ec"), col)
         _travesseiro(f"{nome}.trav_b{k}", cx - sx * 0.02, yh + 0.2, ztop - 0.02, cores.get("fronha_larg", 0.68), cores.get("fronha_alt", 0.48), 0.18, 66, M(cores["fronha"], "#f1f0ec"), col)
         _travesseiro(f"{nome}.almofada{k}", (x0 + x1) / 2 + sx * w * 0.17, yh + 0.36, ztop - 0.02, 0.45, 0.45, 0.17, 62, M(cores["almofada"], "#2f58a0"), col,
                      giro=sx * 0.12)
@@ -399,6 +399,18 @@ def miudezas(cfg, col):
     tubos (linhas com espessura: torneiras, barras) e cilindros (puxadores, frascos)."""
     for t in cfg.get("tubos", []):
         _tubo(t["nome"], [(x, -z, h) for x, h, z in t["pontos"]], t["raio"], _mat(t["mat"], t.get("cor", "#cfd2d4"), t.get("rug", 0.15)), col)
+    for t in cfg.get("torneados", []):          # peças de revolução com perfil próprio (castiçais, vasos): perfil = [[raio, altura], ...]
+        x, h, z = t["pos"]
+        o = _revolucao(t["nome"], [tuple(q) for q in t["perfil"]], _mat(t["mat"], t.get("cor", "#f4f2ec"), t.get("rug", 0.4)), col, 32)
+        o.location = (x, -z, h)
+    for n in cfg.get("nos", []):                # escultura em nó (trevo), como a do criado-mudo da foto 38
+        x, h, z = n["pos"]
+        e = n.get("escala", 0.02)
+        pts = []
+        for k in range(96):
+            a_ = 2 * math.pi * k / 96
+            pts.append((x + e * (math.sin(a_) + 2 * math.sin(2 * a_)), -z + e * 0.8 * (-math.sin(3 * a_)), h + e * 3 + e * (math.cos(a_) - 2 * math.cos(2 * a_))))
+        _tubo(n["nome"], pts, n.get("raio", 0.011), _mat(n.get("mat", "china"), "#f4f2ec", 0.4), col, fechado=True)
     for c in cfg.get("cilindros", []):
         x, h, z = c["centro"]
         o = _revolucao(c["nome"], [(c["raio"] * 0.85, -c["comp"] / 2), (c["raio"], -c["comp"] / 2 + 0.004), (c["raio"], c["comp"] / 2 - 0.004),
