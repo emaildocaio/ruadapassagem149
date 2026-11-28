@@ -425,3 +425,7 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Pendentes brancos estavam do lado da porta; a foto 81 e a elevação os mostram junto do canto oeste (1,17 m da parede leste). Peças 1289–1292 deslocadas −0,85 m.
 - Cuba e torneira 0,14 m para leste (centro a ~0,48 m da parede leste, como na elevação).
 - Ainda difere: cuba semi-encaixada com sifão cromado aparente; objetos da bancada; peça preta vertical à esquerda (toalheiro do index.html) que a foto não mostra.
+
+## Aprovações da etapa 2 (por ambiente)
+- **Lavabo: aprovado pelo Caio em 28/11** ("podemos considerar o lavabo ok"). Não mexer mais, salvo pedido dele. Diferenças conhecidas e aceitas: cuba apoiada em vez de semi-encaixada, sifão, objetos da bancada, peça preta vertical à esquerda.
+- Demais ambientes: ainda sem aprovação formal.
