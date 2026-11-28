@@ -293,6 +293,16 @@
     1130
    ],
    "motivo": "banho 02: chuveiro e registro de desenho saem; entram braço curvo, crivo pequeno e registro (foto 10)"
+  },
+  {
+   "ids": [
+    998,
+    999,
+    1000,
+    1001,
+    1002
+   ],
+   "motivo": "suíte 02: armário de portas cinza do index.html sai; entra o do desenho de marcenaria (AC. MARCENARIA.SUÍTE 02): duas portas de madeira de 0,78 m e, na ponta sul, nicho cinza de 0,79 m com espelho redondo, gaveta suspensa e pufe"
   }
  ],
  "mover": [
@@ -990,6 +1000,210 @@
     1.74,
     1.79
    ]
+  },
+  {
+   "nome": "Suite02.armario.corpo",
+   "mat": "oak",
+   "caixa": [
+    7.92,
+    8.56,
+    0,
+    2.5,
+    0.6,
+    2.16
+   ]
+  },
+  {
+   "nome": "Suite02.armario.fresta",
+   "mat": "blackMat",
+   "caixa": [
+    8.56,
+    8.562,
+    0.07,
+    2.43,
+    1.377,
+    1.383
+   ]
+  },
+  {
+   "nome": "Suite02.armario.lateral",
+   "mat": "oak",
+   "caixa": [
+    7.92,
+    8.56,
+    0,
+    2.5,
+    2.93,
+    2.95
+   ]
+  },
+  {
+   "nome": "Suite02.armario.teto",
+   "mat": "oak",
+   "caixa": [
+    7.92,
+    8.56,
+    2.43,
+    2.5,
+    2.16,
+    2.93
+   ]
+  },
+  {
+   "nome": "Suite02.armario.base",
+   "mat": "oak",
+   "caixa": [
+    7.92,
+    8.56,
+    0,
+    0.07,
+    2.16,
+    2.93
+   ]
+  },
+  {
+   "nome": "Suite02.armario.nichoFundo",
+   "mat": "gray",
+   "caixa": [
+    7.92,
+    7.96,
+    0.07,
+    2.43,
+    2.16,
+    2.93
+   ]
+  },
+  {
+   "nome": "Suite02.armario.nichoLadoN",
+   "mat": "gray",
+   "caixa": [
+    7.96,
+    8.55,
+    0.07,
+    2.43,
+    2.16,
+    2.166
+   ]
+  },
+  {
+   "nome": "Suite02.armario.nichoLadoS",
+   "mat": "gray",
+   "caixa": [
+    7.96,
+    8.55,
+    0.07,
+    2.43,
+    2.924,
+    2.93
+   ]
+  },
+  {
+   "nome": "Suite02.armario.gaveta",
+   "mat": "gray",
+   "caixa": [
+    7.96,
+    8.53,
+    0.5,
+    0.65,
+    2.166,
+    2.924
+   ]
+  },
+  {
+   "nome": "Banho02.porta.montanteN",
+   "mat": "black",
+   "caixa": [
+    9.125,
+    9.205,
+    0,
+    2.1,
+    0.95,
+    0.99
+   ]
+  },
+  {
+   "nome": "Banho02.porta.montanteS",
+   "mat": "black",
+   "caixa": [
+    9.125,
+    9.205,
+    0,
+    2.1,
+    1.68,
+    1.72
+   ]
+  },
+  {
+   "nome": "Banho02.porta.verga",
+   "mat": "black",
+   "caixa": [
+    9.125,
+    9.205,
+    2.06,
+    2.1,
+    0.95,
+    1.72
+   ]
+  },
+  {
+   "nome": "Banho02.porta.folha",
+   "mat": "canelado",
+   "caixa": [
+    9.1,
+    9.11,
+    0.02,
+    2.06,
+    0.22,
+    0.95
+   ]
+  },
+  {
+   "nome": "Banho02.porta.folhaQuadroA",
+   "mat": "black",
+   "caixa": [
+    9.095,
+    9.115,
+    0,
+    2.08,
+    0.2,
+    0.24
+   ]
+  },
+  {
+   "nome": "Banho02.porta.folhaQuadroB",
+   "mat": "black",
+   "caixa": [
+    9.095,
+    9.115,
+    0,
+    2.08,
+    0.93,
+    0.97
+   ]
+  },
+  {
+   "nome": "Banho02.porta.folhaQuadroC",
+   "mat": "black",
+   "caixa": [
+    9.095,
+    9.115,
+    2.04,
+    2.08,
+    0.2,
+    0.97
+   ]
+  },
+  {
+   "nome": "Banho02.porta.folhaQuadroD",
+   "mat": "black",
+   "caixa": [
+    9.095,
+    9.115,
+    1.0,
+    1.04,
+    0.2,
+    0.97
+   ]
   }
  ],
  "_nomes": "Depois da troca: o quarto de 3,21 m (sudeste, funções buildSuite1/buildBath1 e objetos 'Suite01.*'/'Banho01.*') é a SUÍTE MASTER (cama azul) com o BANHO MASTER; o de 3,78 m (nordeste, buildMaster/buildMasterBath, objetos 'SuiteMaster.*'/'BanhoMaster.*') é a SUÍTE 02 (cama menta) com o BANHO 02. Os nomes dos objetos seguem o index.html; as legendas do vídeo seguem as fotos.",
@@ -1077,5 +1291,6 @@
    ],
    "motivo": "suíte 02: voil fechado, como na foto 40"
   }
- ]
+ ],
+ "_porta_banho02": "Fotos 9, 11 e 40: a entrada do banho 02 tem caixilho preto e folha de correr de vidro canelado, aqui aberta (corrida para o norte, na frente do painel fixo), para a câmera do vídeo passar."
 }

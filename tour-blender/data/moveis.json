@@ -250,6 +250,28 @@
      4.25
     ]
    ]
+  },
+  {
+   "nome": "Suite02.nicho.alca",
+   "mat": "black",
+   "raio": 0.008,
+   "pontos": [
+    [
+     7.97,
+     1.8,
+     2.4
+    ],
+    [
+     7.97,
+     2.05,
+     2.545
+    ],
+    [
+     7.97,
+     1.8,
+     2.69
+    ]
+   ]
   }
  ],
  "cilindros": [
@@ -357,6 +379,79 @@
    ],
    "raio": 0.032,
    "comp": 0.36
+  },
+  {
+   "nome": "Suite02.nicho.espelhoAro",
+   "mat": "black",
+   "centro": [
+    7.966,
+    1.5,
+    2.545
+   ],
+   "raio": 0.315,
+   "comp": 0.012,
+   "eixo": "x"
+  },
+  {
+   "nome": "Suite02.nicho.espelho",
+   "mat": "mirror",
+   "centro": [
+    7.975,
+    1.5,
+    2.545
+   ],
+   "raio": 0.3,
+   "comp": 0.012,
+   "eixo": "x"
+  },
+  {
+   "nome": "Suite02.nicho.pufe",
+   "mat": "pouf",
+   "cor": "#e9e4da",
+   "rug": 0.9,
+   "centro": [
+    8.25,
+    0.22,
+    2.545
+   ],
+   "raio": 0.2,
+   "comp": 0.4
+  },
+  {
+   "nome": "Suite02.nicho.castical.a",
+   "mat": "china",
+   "cor": "#f4f2ec",
+   "centro": [
+    8.3,
+    0.76,
+    2.35
+   ],
+   "raio": 0.03,
+   "comp": 0.22
+  },
+  {
+   "nome": "Suite02.nicho.castical.b",
+   "mat": "china",
+   "cor": "#f4f2ec",
+   "centro": [
+    8.38,
+    0.72,
+    2.47
+   ],
+   "raio": 0.03,
+   "comp": 0.14
+  },
+  {
+   "nome": "Suite02.nicho.castical.c",
+   "mat": "china",
+   "cor": "#f4f2ec",
+   "centro": [
+    8.44,
+    0.75,
+    2.6
+   ],
+   "raio": 0.03,
+   "comp": 0.2
   }
  ]
 }

@@ -340,3 +340,9 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Banho 02: chuveiro novo (braço curvo + crivo; peças 1128–1130 removidas), barra alta de toalha, fundo do nicho mais escuro, assento do vaso com aba.
 - Suíte 02: voil fechado (cópias das peças 1102/1103), dois pendentes pretos ao lado da cabeceira (foto 40). Com o voil fechado o quarto passa a ser iluminado por LED: exposição 1,2 e balanço de branco 5800 K.
 - Ainda difere na suíte 02: à esquerda a cena tem armário onde a foto mostra bancada cinza e a divisória de vidro do banho; TV larga demais; ar-condicionado e prateleiras; criado-mudo em primeiro plano.
+
+## 27/11 — suíte 02: armário conforme o desenho de marcenaria
+- `AC. MARCENARIA.SUÍTE 02.png`: armário de 0,64 × 2,35 na parede oeste, duas portas de madeira de 0,78 m e nicho cinza de 0,79 m na ponta sul (espelho redondo com alça, gaveta suspensa a 0,50 m, pufe). A "bancada cinza" da foto 40 é a gaveta do nicho. Peças 998–1002 removidas; armário novo em `caixas` (Suite02.armario.*), espelho/pufe/castiçais em data/moveis.json.
+- Entrada do banho 02 com caixilho preto e folha de correr de vidro canelado aberta (caixas Banho02.porta.*).
+- Câmera da foto 40: (8.30, 3.65), rumo 68°, 1,15 m — enquadra lateral do armário, entrada do banho, TV, cortina e cama, como a foto.
+- Ainda difere: o nicho fica escondido atrás da lateral do armário nesse ângulo (na foto a gaveta aparece em primeiro plano); TV larga demais; ar-condicionado; criado-mudo com porta-retrato; quadro da parede da cabeceira.
