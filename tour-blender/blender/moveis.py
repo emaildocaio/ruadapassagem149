@@ -439,6 +439,13 @@ def miudezas(cfg, col):
                     vs = [bm.verts.new(c + (u * math.cos(2 * math.pi * q / 10) + v * math.sin(2 * math.pi * q / 10)) * raio) for q in range(10)]
                     bm.faces.new(vs)
         _obj(r["nome"] + ".folhas", bm, folha, col, suave=False)
+    for t in cfg.get("travesseiros", []):       # almofadas soltas: pos = [x, altura da base, z], giro em graus (0 = encosto ao sul)
+        x, h, z = t["pos"]
+        _travesseiro(t["nome"], x, -z, h, t["larg"], t["alt"], t.get("esp", 0.16), t.get("incl", 65), _mat(t["mat"], t.get("cor", "#f1f0ec"), 0.9), col,
+                     giro=math.radians(t.get("giro", 0)), aba=t.get("aba", 1.05))
+    for t in cfg.get("panos", []):              # mantas: caem pelos dois lados de [x0, x1], entre z0 e z1, até a altura 'barra'
+        _pano(t["nome"], t["x0"], t["x1"], -t["z1"], -t["z0"], t["topo"], t["barra"], _mat(t["mat"], t.get("cor", "#8d8f92"), 0.95), col,
+              cai_pe=False, raio=t.get("raio", 0.04), semente=t.get("semente", 2.0), folga=t.get("folga", 0.0))
     for c in cfg.get("cilindros", []):
         x, h, z = c["centro"]
         o = _revolucao(c["nome"], [(c["raio"] * 0.85, -c["comp"] / 2), (c["raio"], -c["comp"] / 2 + 0.004), (c["raio"], c["comp"] / 2 - 0.004),

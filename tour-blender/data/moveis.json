@@ -403,6 +403,106 @@
      7.27
     ]
    ]
+  },
+  {
+   "nome": "Cozinha.torneira",
+   "mat": "chrome",
+   "raio": 0.012,
+   "pontos": [
+    [
+     0.24,
+     0.9,
+     3.56
+    ],
+    [
+     0.24,
+     1.17,
+     3.56
+    ],
+    [
+     0.27,
+     1.22,
+     3.56
+    ],
+    [
+     0.34,
+     1.235,
+     3.56
+    ],
+    [
+     0.41,
+     1.22,
+     3.56
+    ],
+    [
+     0.44,
+     1.17,
+     3.56
+    ],
+    [
+     0.44,
+     1.12,
+     3.56
+    ]
+   ]
+  },
+  {
+   "nome": "Cozinha.chaleira.alca",
+   "mat": "oak",
+   "cor": "#c9a064",
+   "rug": 0.5,
+   "raio": 0.008,
+   "pontos": [
+    [
+     0.56,
+     1.04,
+     1.55
+    ],
+    [
+     0.56,
+     1.1,
+     1.57
+    ],
+    [
+     0.56,
+     1.13,
+     1.62
+    ],
+    [
+     0.56,
+     1.1,
+     1.67
+    ],
+    [
+     0.56,
+     1.04,
+     1.69
+    ]
+   ]
+  },
+  {
+   "nome": "Cozinha.chaleira.bico",
+   "mat": "kettle",
+   "cor": "#9fb5a8",
+   "rug": 0.35,
+   "raio": 0.011,
+   "pontos": [
+    [
+     0.6,
+     0.97,
+     1.62
+    ],
+    [
+     0.66,
+     1.0,
+     1.62
+    ],
+    [
+     0.69,
+     1.03,
+     1.62
+    ]
+   ]
   }
  ],
  "cilindros": [
@@ -683,6 +783,118 @@
    "raio": 0.05,
    "comp": 0.1,
    "eixo": "x"
+  },
+  {
+   "nome": "Cozinha.micro.botao",
+   "mat": "chrome",
+   "cor": "#cfd2d4",
+   "rug": 0.2,
+   "centro": [
+    0.83,
+    1.38,
+    4.465
+   ],
+   "raio": 0.028,
+   "comp": 0.02,
+   "eixo": "x"
+  },
+  {
+   "nome": "Cozinha.forno.botao0",
+   "mat": "chrome",
+   "cor": "#cfd2d4",
+   "rug": 0.2,
+   "centro": [
+    0.832,
+    1.17,
+    4.5
+   ],
+   "raio": 0.016,
+   "comp": 0.02,
+   "eixo": "x"
+  },
+  {
+   "nome": "Cozinha.forno.botao1",
+   "mat": "chrome",
+   "cor": "#cfd2d4",
+   "rug": 0.2,
+   "centro": [
+    0.832,
+    1.17,
+    4.675
+   ],
+   "raio": 0.016,
+   "comp": 0.02,
+   "eixo": "x"
+  },
+  {
+   "nome": "Cozinha.forno.botao2",
+   "mat": "chrome",
+   "cor": "#cfd2d4",
+   "rug": 0.2,
+   "centro": [
+    0.832,
+    1.17,
+    4.85
+   ],
+   "raio": 0.016,
+   "comp": 0.02,
+   "eixo": "x"
+  },
+  {
+   "nome": "Cozinha.prato0",
+   "mat": "china",
+   "cor": "#f6f5f1",
+   "rug": 0.2,
+   "centro": [
+    0.14,
+    1.02,
+    4.02
+   ],
+   "raio": 0.115,
+   "comp": 0.012,
+   "eixo": "x"
+  },
+  {
+   "nome": "Cozinha.prato1",
+   "mat": "china",
+   "cor": "#f6f5f1",
+   "rug": 0.2,
+   "centro": [
+    0.17500000000000002,
+    1.02,
+    4.02
+   ],
+   "raio": 0.115,
+   "comp": 0.012,
+   "eixo": "x"
+  },
+  {
+   "nome": "Cozinha.prato2",
+   "mat": "china",
+   "cor": "#f6f5f1",
+   "rug": 0.2,
+   "centro": [
+    0.21000000000000002,
+    1.02,
+    4.02
+   ],
+   "raio": 0.115,
+   "comp": 0.012,
+   "eixo": "x"
+  },
+  {
+   "nome": "Cozinha.prato3",
+   "mat": "china",
+   "cor": "#f6f5f1",
+   "rug": 0.2,
+   "centro": [
+    0.24500000000000002,
+    1.02,
+    4.02
+   ],
+   "raio": 0.115,
+   "comp": 0.012,
+   "eixo": "x"
   }
  ],
  "torneados": [
@@ -898,6 +1110,47 @@
      0.2
     ]
    ]
+  },
+  {
+   "nome": "Cozinha.chaleira",
+   "mat": "kettle",
+   "cor": "#9fb5a8",
+   "rug": 0.35,
+   "pos": [
+    0.56,
+    0.912,
+    1.62
+   ],
+   "perfil": [
+    [
+     0.07,
+     0.0
+    ],
+    [
+     0.085,
+     0.015
+    ],
+    [
+     0.085,
+     0.07
+    ],
+    [
+     0.07,
+     0.11
+    ],
+    [
+     0.04,
+     0.125
+    ],
+    [
+     0.02,
+     0.135
+    ],
+    [
+     0.012,
+     0.15
+    ]
+   ]
   }
  ],
  "nos": [
@@ -924,6 +1177,52 @@
    "altura": 0.42,
    "abertura": 1.0,
    "semente": 7
+  }
+ ],
+ "travesseiros": [
+  {
+   "nome": "Living.sofa.almofadaBranca",
+   "pos": [
+    2.42,
+    0.4,
+    3.38
+   ],
+   "larg": 0.5,
+   "alt": 0.45,
+   "esp": 0.18,
+   "incl": 70,
+   "giro": -90,
+   "mat": "sofa",
+   "cor": "#f1ece2"
+  },
+  {
+   "nome": "Living.sofa.almofadaPalha",
+   "pos": [
+    2.55,
+    0.4,
+    3.12
+   ],
+   "larg": 0.5,
+   "alt": 0.34,
+   "esp": 0.14,
+   "incl": 62,
+   "giro": -90,
+   "mat": "palhaTrama",
+   "cor": "#b9853f"
+  }
+ ],
+ "panos": [
+  {
+   "nome": "Living.sofa.manta",
+   "x0": 2.14,
+   "x1": 2.42,
+   "z0": 1.55,
+   "z1": 2.75,
+   "topo": 0.9,
+   "barra": 0.47,
+   "mat": "mantaCinza",
+   "semente": 4.0,
+   "folga": 0.05
   }
  ]
 }

@@ -46,6 +46,18 @@
   "ceramicaListrada": {
    "color": "#f1efe9",
    "roughness": 0.55
+  },
+  "mantaCinza": {
+   "color": "#8a8c8f",
+   "roughness": 0.95
+  },
+  "palhaTrama": {
+   "color": "#b9853f",
+   "roughness": 0.9
+  },
+  "kettle": {
+   "color": "#9fb5a8",
+   "roughness": 0.35
   }
  },
  "texturas": {
@@ -378,6 +390,15 @@
     1041
    ],
    "motivo": "suíte master: ramos de eucalipto em forma de pirulito saem; entram ramos com folhas redondas aos pares (data/moveis.json → ramos)"
+  },
+  {
+   "ids": [
+    113,
+    114,
+    115,
+    116
+   ],
+   "motivo": "cozinha: torneira em bastão e chaleira de cilindro saem; entram torneira de bica alta e chaleira torneada com alça de madeira (fotos 8, 43 e 63)"
   }
  ],
  "mover": [
@@ -557,6 +578,17 @@
     0
    ],
    "motivo": "lavabo: cuba e torneira a ~0,48 m da parede leste (elevação do desenho dos banheiros)"
+  },
+  {
+   "ids": [
+    121
+   ],
+   "d": [
+    0,
+    0,
+    0.14
+   ],
+   "motivo": "cozinha: no micro-ondas o vidro fica à esquerda (sul) e o painel com botão à direita (fotos 41 e 43)"
   }
  ],
  "extras_mover": [
@@ -797,6 +829,14 @@
    ],
    "para": "ceramicaListrada",
    "motivo": "suíte master: prato oval listrado (foto 120)"
+  },
+  {
+   "ids": [
+    205,
+    206
+   ],
+   "para": "sage",
+   "motivo": "cozinha: o totem alto da prateleira da ilha é verde-menta (foto 43), não azul"
   }
  ],
  "aproximar": [
@@ -1890,6 +1930,354 @@
     2.2,
     5.39,
     5.99
+   ]
+  },
+  {
+   "nome": "Cozinha.geladeira.painel",
+   "mat": "glassBlk",
+   "caixa": [
+    0.82,
+    0.824,
+    1.24,
+    1.4,
+    5.17,
+    5.36
+   ]
+  },
+  {
+   "nome": "Cozinha.micro.visor",
+   "mat": "glassBlk",
+   "caixa": [
+    0.82,
+    0.824,
+    1.5,
+    1.545,
+    4.41,
+    4.52
+   ]
+  },
+  {
+   "nome": "Cozinha.forno.painel",
+   "mat": "inox",
+   "caixa": [
+    0.82,
+    0.826,
+    1.14,
+    1.2,
+    4.38,
+    4.97
+   ]
+  },
+  {
+   "nome": "Cozinha.portaUtensilio",
+   "mat": "oak",
+   "caixa": [
+    0.25,
+    0.33,
+    0.9,
+    1.02,
+    3.0,
+    3.08
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa0",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.04,
+    0.065
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa1",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.08499999999999999,
+    0.10999999999999999
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa2",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.13,
+    0.155
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa3",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.17500000000000002,
+    0.2
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa4",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.22,
+    0.245
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa5",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.26499999999999996,
+    0.29
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa6",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.31,
+    0.335
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa7",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.355,
+    0.38
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa8",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.39999999999999997,
+    0.425
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa9",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.44499999999999995,
+    0.47
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa10",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.48999999999999994,
+    0.5149999999999999
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa11",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.535,
+    0.56
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa12",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.5800000000000001,
+    0.6050000000000001
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa13",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.625,
+    0.65
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa14",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.67,
+    0.6950000000000001
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa15",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.715,
+    0.74
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa16",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.76,
+    0.785
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa17",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.805,
+    0.8300000000000001
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa18",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.85,
+    0.875
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa19",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.895,
+    0.92
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa20",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.94,
+    0.965
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa21",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    0.985,
+    1.01
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa22",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    1.03,
+    1.055
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa23",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    1.075,
+    1.0999999999999999
+   ]
+  },
+  {
+   "nome": "Cozinha.ripa24",
+   "mat": "oakEscuro",
+   "caixa": [
+    0.55,
+    0.562,
+    1.49,
+    2.17,
+    1.12,
+    1.145
    ]
   }
  ],

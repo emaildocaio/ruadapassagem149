@@ -429,3 +429,12 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 ## Aprovações da etapa 2 (por ambiente)
 - **Lavabo: aprovado pelo Caio em 28/11** ("podemos considerar o lavabo ok"). Não mexer mais, salvo pedido dele. Diferenças conhecidas e aceitas: cuba apoiada em vez de semi-encaixada, sifão, objetos da bancada, peça preta vertical à esquerda.
 - Demais ambientes: ainda sem aprovação formal.
+
+## 28/11 — cozinha (fotos 1–3, 8, 41–45, 63, 64 e desenho AC. MARCENARIA.COZINHA)
+- Eletrodomésticos: painel preto na porta da geladeira; micro-ondas com vidro à esquerda, visor e botão à direita (vidro 121 deslocado); forno com faixa de comando e três botões.
+- Bancada: torneira de bica alta (peças 113/114 removidas), chaleira verde torneada com alça de madeira e bico sobre o cooktop (115/116 removidas), pratos em pé, porta-utensílios de madeira.
+- Ripado de madeira no armário alto junto da janela (25 ripas; fotos 63/64 e desenho).
+- Totem alto da ilha em verde-menta.
+- Sofá em primeiro plano: almofada branca, almofada de palha trançada (`palhaTrama`), manta cinza de trama grossa sobre o encosto (`mantaCinza`). Novas listas `travesseiros` e `panos` em data/moveis.json.
+- Carvalho geral mais quente (#d6b98f, saturação 0,85).
+- Ainda difere: geladeira da foto é mais alta e tem gaveta inferior maior; armários cinza sobre geladeira e torre; escorredor com copos; manta da foto é chevron preto e branco e cobre o assento; almofada de palha mais escura; samambaia de ramos finos.
