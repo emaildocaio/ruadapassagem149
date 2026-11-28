@@ -343,6 +343,42 @@
     1135
    ],
    "motivo": "suíte master: a folha da porta de entrada ficava aberta em cima das portas do armário da entrada, escondendo-o; na foto 24 o armário aparece inteiro"
+  },
+  {
+   "ids": [
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039,
+    1040,
+    1041,
+    1006
+   ],
+   "motivo": "suíte master: ramos de eucalipto em forma de pirulito e aro preto do espelho saem; entram ramos com folhas redondas aos pares (data/moveis.json → ramos) e o espelho oval grande"
   }
  ],
  "mover": [
@@ -508,8 +544,8 @@
   {
    "i": 6,
    "d": [
-    -0.415,
-    0,
+    -0.28,
+    0.12,
     1.48
    ]
   },
@@ -1926,6 +1962,15 @@
    "i": 12,
    "fator": 1.36,
    "motivo": "lavabo: espelho de cantos arredondados tem ~0,85 × 1,05 m (desenho de marcenaria dos banheiros e foto 81), não 0,62 × 0,78"
+  },
+  {
+   "i": 6,
+   "fator": [
+    1.27,
+    1.38,
+    1.0
+   ],
+   "motivo": "suíte master: o espelho é um oval alto de ~0,80 × 1,35 m que passa da borda do painel (fotos 12 a 15 e 120)"
   }
  ],
  "_espelho_master": "Desenho AC. MARCENARIA.BANHEIROS e foto 84: os armários de espelho do banho master vão de parede a parede na área seca (1,78 m), não só sobre a bancada.",

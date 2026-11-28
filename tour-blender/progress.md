@@ -412,3 +412,9 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Armário da entrada com duas portas cinza e moldura de madeira (foto 24); folha da porta de entrada (1135) removida porque ficava aberta em cima dele.
 - Azul da peseira e das almofadas mais fechado. Câmeras: foto 120 → (7,62; 5,08; 113°; 12 mm); foto 24 → (11,30; 5,15; 238°; 14 mm) em `suite_master_b.jpg`.
 - Ainda difere: espelho da foto é um oval grande e alto (o da cena é quase redondo); folhas de eucalipto ainda em forma de pirulito; fronhas de piquê e criados com gaveta; armário com moldura de madeira mais grossa; cortinas e TV inclinada.
+
+## 28/11 — suíte master: espelho, eucalipto e roupa de cama
+- Espelho oval grande: `extras_escala` aceita fator por eixo; extra 6 ×[1,27; 1,38] e deslocado (≈0,80 × 1,35 m, passando da borda do painel, fotos 12–15/120). Aro preto antigo (1006) removido — o espelho ficou sem moldura.
+- Eucalipto: ramos procedurais com folhas redondas aos pares (`ramos` em data/moveis.json); peças 1012–1041 removidas.
+- Cama: fronhas de piquê com aba, travesseiros brancos maiores, peseira com trama mais marcada.
+- Ainda difere: espelho sem o filete preto da borda; criados-mudos sem gaveta; moldura de madeira dos armários mais fina que a real; ar-condicionado mais para a direita que na foto 24.

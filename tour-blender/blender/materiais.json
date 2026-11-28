@@ -123,10 +123,10 @@
  "navy": {
   "cor": "#0f1f47",
   "tecido": {
-   "celula_m": 0.006,
-   "relevo": 0.8,
+   "celula_m": 0.012,
+   "relevo": 1.2,
    "amassado": 0.5,
-   "sombra": 0.7
+   "sombra": 0.6
   },
   "_nota": "peseira azul de trama grossa (foto 120)"
  },

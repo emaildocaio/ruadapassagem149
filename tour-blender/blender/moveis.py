@@ -412,6 +412,33 @@ def miudezas(cfg, col):
             a_ = 2 * math.pi * k / 96
             pts.append((x + e * (math.sin(a_) + 2 * math.sin(2 * a_)), -z + e * 0.8 * (-math.sin(3 * a_)), h + e * 3 + e * (math.cos(a_) - 2 * math.cos(2 * a_))))
         _tubo(n["nome"], pts, n.get("raio", 0.011), _mat(n.get("mat", "china"), "#f4f2ec", 0.4), col, fechado=True)
+    import random
+    for r in cfg.get("ramos", []):              # ramos secos de eucalipto: haste curva com folhas redondas aos pares
+        rnd = random.Random(r.get("semente", 1))
+        x0, h0, z0 = r["base"]
+        folha = _mat(r.get("mat", "eucalipto"), "#8d9684", 0.9)
+        bm = bmesh.new()
+        for k in range(r.get("n", 5)):
+            ang = rnd.uniform(0, 2 * math.pi)
+            abre = rnd.uniform(0.15, 0.45) * r.get("abertura", 1.0)
+            alt = r["altura"] * rnd.uniform(0.7, 1.0)
+            pts = []
+            for i in range(9):
+                t = i / 8
+                d = abre * alt * t * t
+                pts.append((x0 + d * math.cos(ang), -z0 + d * math.sin(ang), h0 + alt * t * (1 - 0.15 * t * abre)))
+            _tubo(f"{r['nome']}.haste{k}", pts, 0.0025, _mat("eucaliptoHaste", "#6f6a58", 0.9), col)
+            for i in range(2, 9):
+                for lado in (-1, 1):
+                    cx, cy, cz = pts[i]
+                    raio = rnd.uniform(0.016, 0.026) * (1.15 - 0.4 * i / 8)
+                    n = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(0.2, 1))).normalized()
+                    u = n.orthogonal().normalized()
+                    v = n.cross(u)
+                    c = Vector((cx, cy, cz)) + u * lado * raio * 0.9
+                    vs = [bm.verts.new(c + (u * math.cos(2 * math.pi * q / 10) + v * math.sin(2 * math.pi * q / 10)) * raio) for q in range(10)]
+                    bm.faces.new(vs)
+        _obj(r["nome"] + ".folhas", bm, folha, col, suave=False)
     for c in cfg.get("cilindros", []):
         x, h, z = c["centro"]
         o = _revolucao(c["nome"], [(c["raio"] * 0.85, -c["comp"] / 2), (c["raio"], -c["comp"] / 2 + 0.004), (c["raio"], c["comp"] / 2 - 0.004),

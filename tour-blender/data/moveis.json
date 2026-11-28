@@ -28,7 +28,13 @@
    "fronha": "linen",
    "peseira": "navy",
    "almofada": "blue",
-   "_foto": 120
+   "_foto": 120,
+   "fronha_larg": 0.8,
+   "fronha_alt": 0.58,
+   "fronha_aba": 1.2,
+   "fronha_dist": 0.27,
+   "trav_larg": 0.84,
+   "trav_alt": 0.6
   },
   {
    "nome": "Suite02.cama",
@@ -904,6 +910,20 @@
    ],
    "escala": 0.018,
    "raio": 0.012
+  }
+ ],
+ "ramos": [
+  {
+   "nome": "SuiteMaster.eucalipto",
+   "base": [
+    8.2,
+    1.02,
+    5.82
+   ],
+   "n": 6,
+   "altura": 0.42,
+   "abertura": 1.0,
+   "semente": 7
   }
  ]
 }

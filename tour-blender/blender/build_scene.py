@@ -548,7 +548,7 @@ def montar(cena, ajustes, incluir_hall=True):
         fator = {x["i"]: x["fator"] for x in aj.get("extras_escala", [])}.get(e["i"])
         if fator:                       # aumenta/diminui um quadro ou espelho em torno do próprio centro
             c0 = (bruto.min(0) + bruto.max(0)) / 2
-            bruto = (c0 + (bruto - c0) * fator).astype(np.float32)
+            bruto = (c0 + (bruto - c0) * np.array(fator, dtype=np.float32)).astype(np.float32)     # número ou [x, altura, z]
         pos = para_blender(bruto)
         uv = fatia(e["uv"], 2) if e["uv"] else None
         if e["classe"] == "Reflector":
