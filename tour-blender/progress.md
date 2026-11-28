@@ -419,3 +419,9 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Cama: fronhas de piquê com aba, travesseiros brancos maiores, peseira com trama mais marcada.
 - Ainda difere: espelho sem o filete preto da borda; criados-mudos sem gaveta; moldura de madeira dos armários mais fina que a real; ar-condicionado mais para a direita que na foto 24.
 - Caio (28/11): o espelho da suíte master tinha ficado maior que o da foto 120. Erro meu ao aumentar: as fotos 12–14 mostram ~0,65 × 1,00 m. Voltou ao tamanho original (0,63 × 0,98), com o aro preto, 5 cm deslocado para a borda do painel.
+
+## 28/11 — lavabo: espelho, pendentes e cuba (pedido do Caio)
+- Espelho medido na elevação do desenho AC. MARCENARIA.BANHEIROS (escala pela cota de 1,30 m): ~1,08 × 1,09 m, centrado na parede, de 1,22 a 2,32 m. `extras_escala` do extra 12 = [1,74; 1,40] + deslocamento [0,07; 0,19]. O aumento anterior (×1,36) ainda deixava o espelho pequeno.
+- Pendentes brancos estavam do lado da porta; a foto 81 e a elevação os mostram junto do canto oeste (1,17 m da parede leste). Peças 1289–1292 deslocadas −0,85 m.
+- Cuba e torneira 0,14 m para leste (centro a ~0,48 m da parede leste, como na elevação).
+- Ainda difere: cuba semi-encaixada com sifão cromado aparente; objetos da bancada; peça preta vertical à esquerda (toalheiro do index.html) que a foto não mostra.

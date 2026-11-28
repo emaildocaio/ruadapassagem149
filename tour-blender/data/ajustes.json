@@ -531,6 +531,32 @@
     1.48
    ],
    "motivo": "suíte master: aro preto do espelho acompanha o espelho (5 cm para o lado da cama e 5 cm acima)"
+  },
+  {
+   "ids": [
+    1289,
+    1290,
+    1291,
+    1292
+   ],
+   "d": [
+    -0.85,
+    0,
+    0
+   ],
+   "motivo": "lavabo: os dois pendentes brancos ficam junto do canto oeste, à direita do espelho (foto 81 e elevação do desenho: 1,17 m da parede leste), não do lado da porta"
+  },
+  {
+   "ids": [
+    1285,
+    1286
+   ],
+   "d": [
+    0.14,
+    0,
+    0
+   ],
+   "motivo": "lavabo: cuba e torneira a ~0,48 m da parede leste (elevação do desenho dos banheiros)"
   }
  ],
  "extras_mover": [
@@ -580,6 +606,14 @@
     0.3,
     0,
     -2.82
+   ]
+  },
+  {
+   "i": 12,
+   "d": [
+    0.07,
+    0.19,
+    0
    ]
   }
  ],
@@ -1969,8 +2003,12 @@
  "extras_escala": [
   {
    "i": 12,
-   "fator": 1.36,
-   "motivo": "lavabo: espelho de cantos arredondados tem ~0,85 × 1,05 m (desenho de marcenaria dos banheiros e foto 81), não 0,62 × 0,78"
+   "fator": [
+    1.74,
+    1.4,
+    1.0
+   ],
+   "motivo": "lavabo: no desenho AC. MARCENARIA.BANHEIROS o espelho de cantos arredondados mede ~1,08 × 1,09 m, centrado na parede de 1,30 m, de 1,22 a 2,32 m de altura (medido no desenho pela escala da cota 1,30 m). A foto 81 confirma: quase a largura da parede."
   }
  ],
  "_espelho_master": "Caio (28/11): o espelho tinha ficado maior que o da foto 120. Fotos 12 a 14 mostram o espelho inteiro: ~0,65 × 1,00 m, a largura do painel. Voltou ao tamanho do index.html (0,63 × 0,98), só 5 cm deslocado para a borda do painel.",
