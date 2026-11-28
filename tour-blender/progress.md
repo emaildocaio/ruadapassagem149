@@ -346,3 +346,12 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Entrada do banho 02 com caixilho preto e folha de correr de vidro canelado aberta (caixas Banho02.porta.*).
 - Câmera da foto 40: (8.30, 3.65), rumo 68°, 1,15 m — enquadra lateral do armário, entrada do banho, TV, cortina e cama, como a foto.
 - Ainda difere: o nicho fica escondido atrás da lateral do armário nesse ângulo (na foto a gaveta aparece em primeiro plano); TV larga demais; ar-condicionado; criado-mudo com porta-retrato; quadro da parede da cabeceira.
+
+## 28/11 — suíte 02 pelas fotos 28 a 39 e pelo desenho de marcenaria
+- **Cama movida**: estava em x 9,12–11,08 (lado da janela); o desenho dá 0,50 | cama 1,80 | 1,47 a partir da parede do armário e as fotos 28/29 mostram o espaço livre do lado da janela. Agora x 8,44–10,24.
+- Cabeceira: criados-mudos suspensos abertos de madeira dos dois lados (peça 1044 removida), pendentes finos sobre eles, panorama P&B centralizado sobre a cama (extra 10 e moldura 1180 deslocados −0,78 em x).
+- Parede da TV: TV 0,35 m para o lado do armário; ar-condicionado saiu de cima da cama e foi para essa parede; prateleira de 2,20 m trocada por duas curtas (branca e de madeira) junto da cortina, como nas fotos 39/40.
+- Luz: exposição 1,75 e balanço 7000 K (cortina fechada, luz difusa azulada da janela).
+- **Plano `suite_02` refeito** em data/shots.json: (10,9; 2,5; 240°) → (10,9; 3,4; 265°), do lado da janela. Folga conferida à mão; `tools/conferir_trajeto.py` ainda mede pelo cena.json e precisa passar a medir na cena do Blender (pendência da etapa 3).
+- Comparação da suíte 02 passa a ser a **foto 38** (`comparacao/suite_02.jpg`, câmera 10,9 · 2,6 · 235° · 18 mm). A foto 40 não pôde ser reproduzida: de nenhuma posição junto da porta a cena dá aquele enquadramento, o que indica que alguma medida real desse canto (profundidade do armário ou folga até a cama) difere da cena.
+- Ainda difere: arte do panorama é desenho, não a foto real; criado-mudo em primeiro plano com retrato grande demais; fronhas cinza menores que as da foto; rascunho mais escuro que a foto.

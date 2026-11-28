@@ -21,7 +21,7 @@
   "suite_master": 1.3,
   "banho_master": 1.65,
   "lavabo": 1.65,
-  "suite_02": 1.2,
+  "suite_02": 1.75,
   "banho_02": 1.15
  },
  "_exposicao": "Exposição fixa por ambiente (em pontos), ajustada para o brilho médio do render ficar perto do da foto de referência.",
@@ -30,7 +30,7 @@
  "_cor": "Fotos com branco neutro: LED menos alaranjado e balanço de branco em 5200 K (pedido do Caio em 27/11: render estava mais quente que a foto).",
  "balanco_branco_por_ambiente": {
   "suite_master": 8000,
-  "suite_02": 5800,
+  "suite_02": 7000,
   "home_office": 6200,
   "living": 5800
  },

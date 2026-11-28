@@ -86,13 +86,13 @@
    1000,
    667
   ],
-  "x": 8.3,
-  "z": 3.65,
-  "altura": 1.15,
-  "rumo_graus": 68.0,
-  "lente_mm": 12.0,
+  "x": 8.15,
+  "z": 3.9,
+  "altura": 1.2,
+  "rumo_graus": 55.0,
+  "lente_mm": 11.0,
   "shift_y": 0.0,
-  "_situacao": "alinhada à mão, conferida na folha de comparação"
+  "_situacao": "NÃO alinhada: de nenhuma posição possível junto da porta a cena reproduz o enquadramento da foto 40 (cama e armário ficam perto demais). A comparação da suíte 02 passou a ser a foto 38."
  },
  "apto-botafogo-84": {
   "foto_px": [
@@ -130,6 +130,19 @@
   "altura": 1.35,
   "rumo_graus": 90.0,
   "lente_mm": 20.0,
+  "shift_y": 0.0,
+  "_situacao": "alinhada à mão, conferida na folha de comparação"
+ },
+ "apto-botafogo-38": {
+  "foto_px": [
+   1000,
+   667
+  ],
+  "x": 10.9,
+  "z": 2.6,
+  "altura": 1.2,
+  "rumo_graus": 235.0,
+  "lente_mm": 18.0,
   "shift_y": 0.0,
   "_situacao": "alinhada à mão, conferida na folha de comparação"
  }

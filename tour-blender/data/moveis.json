@@ -32,15 +32,16 @@
   },
   {
    "nome": "Suite02.cama",
-   "x0": 9.12,
-   "x1": 11.08,
+   "x0": 8.44,
+   "x1": 10.24,
    "z_cab": 4.45,
    "z_pe": 2.45,
    "colcha": "grayBed",
    "fronha": "grayBed",
    "peseira": "mint",
    "almofada": "mint",
-   "_foto": 40
+   "_foto": 40,
+   "_nota": "desenho de marcenaria: 0,50 | cama 1,80 | 1,47 a partir da parede do armário; fotos 28 e 40 confirmam"
   }
  ],
  "cubas": [
@@ -223,14 +224,14 @@
    "raio": 0.003,
    "pontos": [
     [
-     8.95,
+     8.18,
      2.6,
-     4.25
+     4.3
     ],
     [
-     8.95,
-     1.62,
-     4.25
+     8.18,
+     1.58,
+     4.3
     ]
    ]
   },
@@ -240,14 +241,14 @@
    "raio": 0.003,
    "pontos": [
     [
-     11.3,
+     10.5,
      2.6,
-     4.25
+     4.3
     ],
     [
-     11.3,
-     1.62,
-     4.25
+     10.5,
+     1.58,
+     4.3
     ]
    ]
   },
@@ -362,22 +363,22 @@
    "nome": "Suite02.pendente.a",
    "mat": "black",
    "centro": [
-    8.95,
-    1.45,
-    4.25
+    8.18,
+    1.4,
+    4.3
    ],
-   "raio": 0.032,
+   "raio": 0.02,
    "comp": 0.36
   },
   {
    "nome": "Suite02.pendente.b",
    "mat": "black",
    "centro": [
-    11.3,
-    1.45,
-    4.25
+    10.5,
+    1.4,
+    4.3
    ],
-   "raio": 0.032,
+   "raio": 0.02,
    "comp": 0.36
   },
   {

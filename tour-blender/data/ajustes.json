@@ -303,6 +303,14 @@
     1002
    ],
    "motivo": "suíte 02: armário de portas cinza do index.html sai; entra o do desenho de marcenaria (AC. MARCENARIA.SUÍTE 02): duas portas de madeira de 0,78 m e, na ponta sul, nicho cinza de 0,79 m com espelho redondo, gaveta suspensa e pufe"
+  },
+  {
+   "ids": [
+    1044,
+    1060,
+    1101
+   ],
+   "motivo": "suíte 02: criado-mudo maciço, prateleira de 2,20 m e vaso saem; entram criados suspensos abertos e duas prateleiras curtas junto da cortina (fotos 28 a 40)"
   }
  ],
  "mover": [
@@ -419,11 +427,33 @@
     1180
    ],
    "d": [
-    0,
+    -0.78,
     0,
     -2.82
    ],
    "motivo": "troca das suítes (confirmada pelo Caio em 27/11): o panorama em preto e branco fica sobre a cama menta"
+  },
+  {
+   "ids": [
+    1059
+   ],
+   "d": [
+    -0.35,
+    0,
+    0
+   ],
+   "motivo": "suíte 02: TV mais para o lado do armário, de frente para a cama (fotos 39 e 40)"
+  },
+  {
+   "ids": [
+    1058
+   ],
+   "d": [
+    0.35,
+    0,
+    -2.41
+   ],
+   "motivo": "suíte 02: o ar-condicionado fica na parede da TV, acima e à direita dela (fotos 39 e 40), não sobre a cama"
   }
  ],
  "extras_mover": [
@@ -470,7 +500,7 @@
   {
    "i": 10,
    "d": [
-    0,
+    -0.78,
     0,
     -2.82
    ]
@@ -1203,6 +1233,174 @@
     1.04,
     0.2,
     0.97
+   ]
+  },
+  {
+   "nome": "Suite02.criadoO.tampo",
+   "mat": "oak",
+   "caixa": [
+    7.94,
+    8.42,
+    0.564,
+    0.58,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoO.fundo",
+   "mat": "oak",
+   "caixa": [
+    7.94,
+    8.42,
+    0.42,
+    0.436,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoO.ladoA",
+   "mat": "oak",
+   "caixa": [
+    7.94,
+    7.956,
+    0.42,
+    0.58,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoO.ladoB",
+   "mat": "oak",
+   "caixa": [
+    8.404,
+    8.42,
+    0.42,
+    0.58,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoO.costas",
+   "mat": "blackMat",
+   "caixa": [
+    7.956,
+    8.404,
+    0.436,
+    0.564,
+    4.470000000000001,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoO.retrato",
+   "mat": "china",
+   "caixa": [
+    8.040000000000001,
+    8.18,
+    0.58,
+    0.76,
+    4.3,
+    4.315
+   ]
+  },
+  {
+   "nome": "Suite02.criadoL.tampo",
+   "mat": "oak",
+   "caixa": [
+    10.26,
+    10.74,
+    0.564,
+    0.58,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoL.fundo",
+   "mat": "oak",
+   "caixa": [
+    10.26,
+    10.74,
+    0.42,
+    0.436,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoL.ladoA",
+   "mat": "oak",
+   "caixa": [
+    10.26,
+    10.276,
+    0.42,
+    0.58,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoL.ladoB",
+   "mat": "oak",
+   "caixa": [
+    10.724,
+    10.74,
+    0.42,
+    0.58,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoL.costas",
+   "mat": "blackMat",
+   "caixa": [
+    10.276,
+    10.724,
+    0.436,
+    0.564,
+    4.470000000000001,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoL.retrato",
+   "mat": "china",
+   "caixa": [
+    10.36,
+    10.5,
+    0.58,
+    0.76,
+    4.3,
+    4.315
+   ]
+  },
+  {
+   "nome": "Suite02.pratBranca",
+   "mat": "counter",
+   "caixa": [
+    10.75,
+    11.55,
+    2.02,
+    2.045,
+    1.91,
+    2.16
+   ]
+  },
+  {
+   "nome": "Suite02.pratMadeira",
+   "mat": "oak",
+   "caixa": [
+    10.85,
+    11.5,
+    1.78,
+    1.805,
+    1.91,
+    2.13
    ]
   }
  ],
