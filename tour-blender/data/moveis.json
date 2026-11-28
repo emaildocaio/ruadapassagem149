@@ -273,6 +273,43 @@
      2.69
     ]
    ]
+  },
+  {
+   "nome": "BanhoMaster.torneira",
+   "mat": "chrome",
+   "raio": 0.012,
+   "pontos": [
+    [
+     7.03,
+     0.93,
+     7.275
+    ],
+    [
+     7.03,
+     1.15,
+     7.275
+    ],
+    [
+     7.03,
+     1.195,
+     7.26
+    ],
+    [
+     7.03,
+     1.21,
+     7.22
+    ],
+    [
+     7.03,
+     1.195,
+     7.18
+    ],
+    [
+     7.03,
+     1.14,
+     7.165
+    ]
+   ]
   }
  ],
  "cilindros": [
@@ -453,6 +490,45 @@
    ],
    "raio": 0.03,
    "comp": 0.2
+  },
+  {
+   "nome": "BanhoMaster.copo.a",
+   "mat": "copoCinza",
+   "cor": "#8a857d",
+   "rug": 0.6,
+   "centro": [
+    7.37,
+    0.94,
+    7.2
+   ],
+   "raio": 0.034,
+   "comp": 0.1
+  },
+  {
+   "nome": "BanhoMaster.copo.b",
+   "mat": "copoCinza",
+   "cor": "#8a857d",
+   "rug": 0.6,
+   "centro": [
+    7.44,
+    0.935,
+    7.2
+   ],
+   "raio": 0.032,
+   "comp": 0.09
+  },
+  {
+   "nome": "BanhoMaster.copo.c",
+   "mat": "copoCinza",
+   "cor": "#8a857d",
+   "rug": 0.6,
+   "centro": [
+    7.5,
+    0.93,
+    7.2
+   ],
+   "raio": 0.03,
+   "comp": 0.08
   }
  ]
 }

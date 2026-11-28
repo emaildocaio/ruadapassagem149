@@ -312,6 +312,14 @@
     1101
    ],
    "motivo": "suíte 02: criado-mudo maciço, prateleira de 2,20 m e vaso saem; entram criados suspensos abertos e duas prateleiras curtas junto da cortina (fotos 28 a 40)"
+  },
+  {
+   "ids": [
+    1256,
+    1257,
+    1258
+   ],
+   "motivo": "banho master: torneira em bastão e frasco preto saem; entram torneira de bica alta, registros e copos cinza (foto 84)"
   }
  ],
  "mover": [
@@ -1511,6 +1519,90 @@
     3.208,
     3.232
    ]
+  },
+  {
+   "nome": "BanhoMaster.m.registro.a",
+   "mat": "chrome",
+   "caixa": [
+    6.92,
+    6.96,
+    0.93,
+    0.985,
+    7.255,
+    7.295
+   ]
+  },
+  {
+   "nome": "BanhoMaster.m.registro.b",
+   "mat": "chrome",
+   "caixa": [
+    7.1,
+    7.14,
+    0.93,
+    0.985,
+    7.255,
+    7.295
+   ]
+  },
+  {
+   "nome": "BanhoMaster.m.bandeja",
+   "mat": "oak",
+   "caixa": [
+    7.33,
+    7.53,
+    0.88,
+    0.888,
+    7.14,
+    7.26
+   ]
+  },
+  {
+   "nome": "BanhoMaster.m.nichoLed",
+   "mat": "ledWarm",
+   "caixa": [
+    4.86,
+    5.72,
+    1.335,
+    1.345,
+    7.31,
+    7.345
+   ]
+  },
+  {
+   "nome": "BanhoMaster.m.nichoBase",
+   "mat": "counter",
+   "caixa": [
+    4.82,
+    5.75,
+    1.07,
+    1.09,
+    7.26,
+    7.35
+   ]
+  },
+  {
+   "nome": "BanhoMaster.m.nichoTeto",
+   "mat": "counter",
+   "caixa": [
+    4.82,
+    5.75,
+    1.345,
+    1.365,
+    7.26,
+    7.35
+   ]
+  },
+  {
+   "nome": "Office.cortineiro",
+   "mat": "wall",
+   "caixa": [
+    4.8,
+    7.68,
+    2.5,
+    2.6,
+    0.72,
+    0.9
+   ]
   }
  ],
  "_nomes": "Depois da troca: o quarto de 3,21 m (sudeste, funções buildSuite1/buildBath1 e objetos 'Suite01.*'/'Banho01.*') é a SUÍTE MASTER (cama azul) com o BANHO MASTER; o de 3,78 m (nordeste, buildMaster/buildMasterBath, objetos 'SuiteMaster.*'/'BanhoMaster.*') é a SUÍTE 02 (cama menta) com o BANHO 02. Os nomes dos objetos seguem o index.html; as legendas do vídeo seguem as fotos.",
@@ -1545,22 +1637,27 @@
    ],
    "ds": [
     [
-     0.59,
+     0.54,
      0,
      0
     ],
     [
-     1.18,
+     1.08,
      0,
      0
     ],
     [
-     1.77,
+     1.62,
      0,
      0
     ],
     [
-     2.36,
+     2.16,
+     0,
+     0
+    ],
+    [
+     2.38,
      0,
      0
     ]
@@ -1608,5 +1705,6 @@
   }
  ],
  "_espelho_master": "Desenho AC. MARCENARIA.BANHEIROS e foto 84: os armários de espelho do banho master vão de parede a parede na área seca (1,78 m), não só sobre a bancada.",
- "_office_estrutura": "Foto 77: as prateleiras do office pendem de uma estrutura de barras pretas presa ao teto, perto das duas pontas."
+ "_office_estrutura": "Foto 77: as prateleiras do office pendem de uma estrutura de barras pretas presa ao teto, perto das duas pontas.",
+ "_cortineiro": "Office: o voil do index.html termina 4 cm abaixo do teto e deixava entrar uma lâmina de sol; cortineiro fecha o vão (nas fotos a cortina sai de um rasgo no forro)."
 }

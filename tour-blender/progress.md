@@ -363,3 +363,9 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Office: voil com 1% de passagem direta, carvalho mais escuro (#dcc4a4, vale para toda a marcenaria), cadeiras tingidas de preto mais fechado, estrutura de barras pretas das prateleiras.
 - Suíte 02: exposição 2,1; porta-retratos menores.
 - Ainda difere: office com faixas de sol passando pelas frestas do voil e cadeiras cinza-escuro em vez de pretas; bancada/cuba do banho master com forma de cunha; lavabo sem a cuba semi-encaixada e com sifão grosseiro.
+
+## 28/11 — banho master (metais, nicho), cortineiro do office e rodada completa
+- Banho master: torneira de bica alta, registros, copos cinza em bandeja, nicho com fita de LED no box (peças 1256–1258 removidas); câmera da foto 84 em (6,50; 6,25; 197°); exposição 2,15.
+- Office: cortineiro fechando o vão de 4 cm acima do voil e cópias do voil sobrepostas → sem faixas de sol.
+- Rodada completa renderizada com o carvalho mais escuro: living, cozinha, jantar, office, suíte master, suíte 02, banho master, banho 02 (duas folhas), lavabo.
+- Diferenças que restam, por ambiente: living (manta e almofada de palha do sofá; vaso do capim da TV ainda de barro; rascunho mais claro que a foto), cozinha (micro-ondas/forno simplificados, objetos da bancada), jantar (miudezas da prateleira, couro liso), office (cadeiras cinza-escuro, madeira mais clara que a foto), suíte master (vasos listrados, ar-condicionado, pendente, cama menor que na foto), suíte 02 (foto 40 não reproduzida, fronhas), banho master (bancada/cuba em cunha pelo ângulo, porta do box), banho 02 (porta do box, nicho), lavabo (cuba semi-encaixada, sifão).

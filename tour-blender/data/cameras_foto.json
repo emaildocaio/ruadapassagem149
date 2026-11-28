@@ -99,10 +99,10 @@
    1000,
    667
   ],
-  "x": 6.9,
-  "z": 6.3,
+  "x": 6.5,
+  "z": 6.25,
   "altura": 1.4,
-  "rumo_graus": 195.0,
+  "rumo_graus": 197.0,
   "lente_mm": 12.0,
   "shift_y": 0.0,
   "_situacao": "alinhada à mão, conferida na folha de comparação"
