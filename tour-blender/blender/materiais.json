@@ -3,7 +3,7 @@
  "oak": {
   "pbr": "Wood058",
   "tamanho_m": 0.8,
-  "tinta": "#d6b98f",
+  "tinta": "#cdae82",
   "saturacao": 0.85,
   "relevo": 0.3
  },
@@ -178,17 +178,14 @@
   "_nota": "vasos brancos com anéis tracejados escuros (fotos 13, 22 e 120)"
  },
  "mantaCinza": {
-  "cor": "#8a8c8f",
-  "tecido": {
-   "celula_m": 0.02,
-   "relevo": 1.1,
-   "amassado": 0.6,
-   "sombra": 0.6
-  },
-  "_nota": "manta cinza de trama grossa sobre o sofá (fotos 41 e 43)"
+  "cor": "#e9e7e2",
+  "chevron_m": 0.03,
+  "chevron_faixa_m": 0.014,
+  "chevron_cor": "#2b2b2d",
+  "_nota": "manta em espinha de peixe preto e branco sobre o sofá (fotos 41 e 43)"
  },
  "palhaTrama": {
-  "cor": "#b9853f",
+  "cor": "#9c6a2f",
   "tecido": {
    "celula_m": 0.045,
    "relevo": 1.5,

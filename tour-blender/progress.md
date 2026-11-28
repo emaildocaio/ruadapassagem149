@@ -438,3 +438,9 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Sofá em primeiro plano: almofada branca, almofada de palha trançada (`palhaTrama`), manta cinza de trama grossa sobre o encosto (`mantaCinza`). Novas listas `travesseiros` e `panos` em data/moveis.json.
 - Carvalho geral mais quente (#d6b98f, saturação 0,85).
 - Ainda difere: geladeira da foto é mais alta e tem gaveta inferior maior; armários cinza sobre geladeira e torre; escorredor com copos; manta da foto é chevron preto e branco e cobre o assento; almofada de palha mais escura; samambaia de ramos finos.
+
+## 28/11 — cozinha, segunda rodada
+- Manta do sofá em espinha de peixe preto e branco (material `chevron_m` procedural), sobre o encosto e o assento, encostada nas almofadas (z 1,95–2,98).
+- Geladeira 12 cm mais alta; juntas das portas dos armários cinza sobre a torre e a geladeira; linha da gaveta sob o forno.
+- Copos de vidro junto da pia; pratos maiores; almofada de palha mais escura; carvalho #cdae82.
+- Ainda difere: samambaia (folhas largas em vez de ramos finos); mesas laterais (a preta é triangular); proporção geladeira/torre; puxadores e detalhes do forno.

@@ -191,6 +191,38 @@ def criar_material(nome, d, cena, ajustes):
         nt.links.new(rr.outputs[0], bsdf.inputs["Roughness"])
         return mat
 
+    if a.get("chevron_m"):         # manta em espinha de peixe preto e branco (sofá, fotos 41 e 43)
+        per, larg = a["chevron_m"], a.get("chevron_faixa_m", a["chevron_m"] * 0.5)
+        co = nt.nodes.new("ShaderNodeTexCoord")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(co.outputs["Object"], sep.inputs[0])
+
+        def mat_(op, e0, e1=None, v1=None):
+            n = nt.nodes.new("ShaderNodeMath"); n.operation = op
+            nt.links.new(e0, n.inputs[0])
+            if e1 is not None:
+                nt.links.new(e1, n.inputs[1])
+            if v1 is not None:
+                n.inputs[1].default_value = v1
+            return n.outputs[0]
+        v = mat_("ADD", sep.outputs["X"], sep.outputs["Z"])            # desce o caimento e atravessa o assento sem quebrar o desenho
+        u = mat_("DIVIDE", sep.outputs["Y"], v1=per)
+        zig = mat_("MULTIPLY", mat_("ABSOLUTE", mat_("SUBTRACT", mat_("FRACT", u), v1=0.5)), v1=per * 2)
+        t = mat_("MULTIPLY", mat_("ADD", v, zig), v1=2 * math.pi / larg)
+        faixa = mat_("GREATER_THAN", mat_("SINE", t), v1=0.0)
+        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"
+        mx.inputs[6].default_value = cor
+        mx.inputs[7].default_value = srgb_para_linear(a.get("chevron_cor", "#2b2b2d"))
+        nt.links.new(faixa, mx.inputs[0])
+        nt.links.new(mx.outputs[2], bsdf.inputs["Base Color"])
+        bsdf.inputs["Roughness"].default_value = 0.95
+        am = nt.nodes.new("ShaderNodeTexNoise"); am.inputs["Scale"].default_value = 6.0
+        nt.links.new(co.outputs["Object"], am.inputs["Vector"])
+        bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.5; bp.inputs["Distance"].default_value = 0.03
+        nt.links.new(am.outputs["Fac"], bp.inputs["Height"])
+        nt.links.new(bp.outputs[0], bsdf.inputs["Normal"])
+        return mat
+
     if a.get("listras_m"):         # cerâmica branca com anéis finos tracejados (vasos da suíte master, foto 120)
         co = nt.nodes.new("ShaderNodeTexCoord")
         sep = nt.nodes.new("ShaderNodeSeparateXYZ")
