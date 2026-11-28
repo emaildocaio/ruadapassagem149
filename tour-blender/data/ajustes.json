@@ -665,6 +665,14 @@
    ],
    "para": "canelado",
    "motivo": "banho 02: ao lado da bancada a divisa com o quarto é painel de vidro canelado com caixilho preto (fotos 9 e 11), não parede"
+  },
+  {
+   "ids": [
+    1240,
+    1241
+   ],
+   "para": "counter",
+   "motivo": "Caio (28/11): no banho master só a parede do fundo do box (à direita na foto 84) é azul; as laterais do box são de cerâmica branca como o resto do banheiro"
   }
  ],
  "aproximar": [
@@ -1557,42 +1565,6 @@
    ]
   },
   {
-   "nome": "BanhoMaster.m.nichoLed",
-   "mat": "ledWarm",
-   "caixa": [
-    4.86,
-    5.72,
-    1.335,
-    1.345,
-    7.31,
-    7.345
-   ]
-  },
-  {
-   "nome": "BanhoMaster.m.nichoBase",
-   "mat": "counter",
-   "caixa": [
-    4.82,
-    5.75,
-    1.07,
-    1.09,
-    7.26,
-    7.35
-   ]
-  },
-  {
-   "nome": "BanhoMaster.m.nichoTeto",
-   "mat": "counter",
-   "caixa": [
-    4.82,
-    5.75,
-    1.345,
-    1.365,
-    7.26,
-    7.35
-   ]
-  },
-  {
    "nome": "Office.cortineiro",
    "mat": "wall",
    "caixa": [
@@ -1602,6 +1574,42 @@
     2.6,
     0.72,
     0.9
+   ]
+  },
+  {
+   "nome": "BanhoMaster.m.nichoLed",
+   "mat": "ledWarm",
+   "caixa": [
+    4.812,
+    4.85,
+    1.335,
+    1.345,
+    6.22,
+    7.28
+   ]
+  },
+  {
+   "nome": "BanhoMaster.m.nichoBase",
+   "mat": "counter",
+   "caixa": [
+    4.8,
+    4.9,
+    1.07,
+    1.09,
+    6.17,
+    7.33
+   ]
+  },
+  {
+   "nome": "BanhoMaster.m.nichoTeto",
+   "mat": "azul3d",
+   "caixa": [
+    4.8,
+    4.9,
+    1.345,
+    1.365,
+    6.17,
+    7.33
    ]
   }
  ],
@@ -1706,5 +1714,6 @@
  ],
  "_espelho_master": "Desenho AC. MARCENARIA.BANHEIROS e foto 84: os armários de espelho do banho master vão de parede a parede na área seca (1,78 m), não só sobre a bancada.",
  "_office_estrutura": "Foto 77: as prateleiras do office pendem de uma estrutura de barras pretas presa ao teto, perto das duas pontas.",
- "_cortineiro": "Office: o voil do index.html termina 4 cm abaixo do teto e deixava entrar uma lâmina de sol; cortineiro fecha o vão (nas fotos a cortina sai de um rasgo no forro)."
+ "_cortineiro": "Office: o voil do index.html termina 4 cm abaixo do teto e deixava entrar uma lâmina de sol; cortineiro fecha o vão (nas fotos a cortina sai de um rasgo no forro).",
+ "_nicho_master": "Caio (28/11): o nicho iluminado fica na parede azul do fundo do box (oeste), não na lateral."
 }

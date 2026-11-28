@@ -369,3 +369,6 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Office: cortineiro fechando o vão de 4 cm acima do voil e cópias do voil sobrepostas → sem faixas de sol.
 - Rodada completa renderizada com o carvalho mais escuro: living, cozinha, jantar, office, suíte master, suíte 02, banho master, banho 02 (duas folhas), lavabo.
 - Diferenças que restam, por ambiente: living (manta e almofada de palha do sofá; vaso do capim da TV ainda de barro; rascunho mais claro que a foto), cozinha (micro-ondas/forno simplificados, objetos da bancada), jantar (miudezas da prateleira, couro liso), office (cadeiras cinza-escuro, madeira mais clara que a foto), suíte master (vasos listrados, ar-condicionado, pendente, cama menor que na foto), suíte 02 (foto 40 não reproduzida, fronhas), banho master (bancada/cuba em cunha pelo ângulo, porta do box), banho 02 (porta do box, nicho), lavabo (cuba semi-encaixada, sifão).
+
+## 28/11 — banho master: só uma parede azul (correção do Caio)
+- Caio: a parede azul é só a do fundo do box (à direita na foto 84), e o nicho iluminado fica nela; as laterais do box são de cerâmica branca como o resto. Peças 1240 e 1241 passam a `counter`; nicho e fita de LED movidos para a parede oeste (x = 4,80). Azul mais fechado (#55697a).
