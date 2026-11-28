@@ -121,7 +121,7 @@
   "transparencia": 0.01
  },
  "navy": {
-  "cor": "#1f3566",
+  "cor": "#0f1f47",
   "tecido": {
    "celula_m": 0.006,
    "relevo": 0.8,
@@ -131,7 +131,7 @@
   "_nota": "peseira azul de trama grossa (foto 120)"
  },
  "blue": {
-  "cor": "#2a4f93",
+  "cor": "#12244f",
   "tecido": {
    "celula_m": 0.006,
    "relevo": 0.8,
@@ -170,5 +170,11 @@
    "sombra": 0.72
   },
   "_nota": "almofadas verdes de trama quadriculada grossa (foto 38)"
+ },
+ "ceramicaListrada": {
+  "cor": "#f1efe9",
+  "rugosidade": 0.55,
+  "listras_m": 0.022,
+  "_nota": "vasos brancos com anéis tracejados escuros (fotos 13, 22 e 120)"
  }
 }

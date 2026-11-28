@@ -42,6 +42,10 @@
   "mintGrosso": {
    "color": "#b7d2ae",
    "roughness": 0.9
+  },
+  "ceramicaListrada": {
+   "color": "#f1efe9",
+   "roughness": 0.55
   }
  },
  "texturas": {
@@ -325,6 +329,20 @@
     1245
    ],
    "motivo": "Caio (28/11): o chuveiro do banho master não fica na parede azul; fica na parede branca lateral do box, junto com os misturadores"
+  },
+  {
+   "ids": [
+    1008,
+    1009,
+    1010
+   ],
+   "motivo": "suíte master: vasos lisos saem; entram os vasos listrados torneados (foto 120)"
+  },
+  {
+   "ids": [
+    1135
+   ],
+   "motivo": "suíte master: a folha da porta de entrada ficava aberta em cima das portas do armário da entrada, escondendo-o; na foto 24 o armário aparece inteiro"
   }
  ],
  "mover": [
@@ -457,6 +475,17 @@
     -2.41
    ],
    "motivo": "suíte 02: o ar-condicionado fica na parede da TV, acima e à direita dela (fotos 39 e 40), não sobre a cama"
+  },
+  {
+   "ids": [
+    1224
+   ],
+   "d": [
+    -0.45,
+    0,
+    2.43
+   ],
+   "motivo": "suíte master: o ar-condicionado fica na parede da cabeceira, sobre o lado do armário (fotos 16, 21 e 24), não na parede da TV"
   }
  ],
  "extras_mover": [
@@ -674,6 +703,21 @@
    ],
    "para": "oakEscuro",
    "motivo": "suíte 02: a cabeceira é de madeira mais escura que a marcenaria clara (fotos 34 e 38)"
+  },
+  {
+   "ids": [
+    1056,
+    1057
+   ],
+   "para": "gray",
+   "motivo": "suíte master: molduras claras nos dois quadros sobre a cama (foto 20)"
+  },
+  {
+   "ids": [
+    1011
+   ],
+   "para": "ceramicaListrada",
+   "motivo": "suíte master: prato oval listrado (foto 120)"
   }
  ],
  "aproximar": [
@@ -1744,6 +1788,30 @@
     4.487,
     4.4905
    ]
+  },
+  {
+   "nome": "Suite01.roupeiroEntrada.porta0",
+   "mat": "gray",
+   "caixa": [
+    6.66,
+    6.672,
+    0.08,
+    2.2,
+    4.77,
+    5.37
+   ]
+  },
+  {
+   "nome": "Suite01.roupeiroEntrada.porta1",
+   "mat": "gray",
+   "caixa": [
+    6.66,
+    6.672,
+    0.08,
+    2.2,
+    5.39,
+    5.99
+   ]
   }
  ],
  "_nomes": "Depois da troca: o quarto de 3,21 m (sudeste, funções buildSuite1/buildBath1 e objetos 'Suite01.*'/'Banho01.*') é a SUÍTE MASTER (cama azul) com o BANHO MASTER; o de 3,78 m (nordeste, buildMaster/buildMasterBath, objetos 'SuiteMaster.*'/'BanhoMaster.*') é a SUÍTE 02 (cama menta) com o BANHO 02. Os nomes dos objetos seguem o index.html; as legendas do vídeo seguem as fotos.",
@@ -1835,6 +1903,21 @@
     ]
    ],
    "motivo": "suíte 02: voil fechado, como na foto 40"
+  },
+  {
+   "ids": [
+    1166,
+    1167,
+    1168
+   ],
+   "ds": [
+    [
+     2.6,
+     0,
+     0
+    ]
+   ],
+   "motivo": "suíte master: há um pendente preto de cada lado da cama (foto 16)"
   }
  ],
  "_porta_banho02": "Fotos 9, 11 e 40: a entrada do banho 02 tem caixilho preto e folha de correr de vidro canelado, aqui aberta (corrida para o norte, na frente do painel fixo), para a câmera do vídeo passar.",
@@ -1850,5 +1933,10 @@
  "_cortineiro": "Office: o voil do index.html termina 4 cm abaixo do teto e deixava entrar uma lâmina de sol; cortineiro fecha o vão (nas fotos a cortina sai de um rasgo no forro).",
  "_nicho_master": "Caio (28/11): o nicho iluminado fica na parede azul do fundo do box (oeste), não na lateral.",
  "_nicho_suite02": "Caio (28/11, imagem marcada): a tábua vertical de madeira que fechava a ponta sul do armário não existe; o nicho cinza é aberto desse lado.",
- "_cama_suite02": "CORREÇÃO de 28/11: eu tinha lido a elevação da cabeceira espelhada. Ela é vista do norte (esquerda = janela): 0,50 | cama 1,80 | 1,47 a partir da PAREDE DA JANELA. A cama fica em x 9,40–11,20, com 1,47 m livres até a parede do armário (foto 40: chão livre entre a gaveta do nicho e a cama)."
+ "_cama_suite02": "CORREÇÃO de 28/11: eu tinha lido a elevação da cabeceira espelhada. Ela é vista do norte (esquerda = janela): 0,50 | cama 1,80 | 1,47 a partir da PAREDE DA JANELA. A cama fica em x 9,40–11,20, com 1,47 m livres até a parede do armário (foto 40: chão livre entre a gaveta do nicho e a cama).",
+ "texturas_extra": {
+  "7": "data/texturas_foto/master_quadro_mao.jpg",
+  "8": "data/texturas_foto/master_quadro_nuvens.jpg"
+ },
+ "_roupeiro_entrada": "Foto 24 e desenho AC. MARCENARIA.SUÍTE MASTER: o armário da entrada (1,32 m, parede oeste) tem duas portas cinza-claro com moldura de madeira."
 }

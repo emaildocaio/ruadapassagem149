@@ -403,3 +403,12 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Fronhas com aba larga (`fronha_aba` 1,2) afastadas dos travesseiros brancos; almofadas em `mintGrosso` (trama quadriculada de 2,4 cm).
 - Castiçais do nicho com base de garrafa, haste fina e copo pequeno (foto 40).
 - Ainda difere: laterais pretas aparecendo nos criados; fronhas ainda mais lisas que as da foto; banco preto sob a gaveta; brilho (38 mais escura, 40 mais clara que as fotos).
+
+## 28/11 — suíte master pelas fotos 12–27/120 e pelo desenho de marcenaria
+- Desenho AC. MARCENARIA.SUÍTE MASTER lido com a orientação conferida: planta com norte para cima; elevação da cabeceira vista do norte (esquerda = janela): 0,55 | 1,95 | 0,70 e depois o roupeiro de 0,65. A cama da cena (x 9,14–11,10) já estava no lugar.
+- Quadros sobre a cama com as fotos reais (recortes da foto 20: mão do deserto e montanha com nuvens) e molduras claras. Novo `texturas_extra` em ajustes.json troca a arte de um quadro só (a textura original `panoRio` servia a dois quadros).
+- Ar-condicionado movido da parede da TV para a parede da cabeceira (fotos 16, 21, 24); segundo pendente preto do lado da janela (cópia das peças 1166–1168).
+- Vasos listrados torneados no aparador do espelho (material novo `ceramicaListrada`, anéis tracejados procedurais); peças 1008–1010 removidas.
+- Armário da entrada com duas portas cinza e moldura de madeira (foto 24); folha da porta de entrada (1135) removida porque ficava aberta em cima dele.
+- Azul da peseira e das almofadas mais fechado. Câmeras: foto 120 → (7,62; 5,08; 113°; 12 mm); foto 24 → (11,30; 5,15; 238°; 14 mm) em `suite_master_b.jpg`.
+- Ainda difere: espelho da foto é um oval grande e alto (o da cena é quase redondo); folhas de eucalipto ainda em forma de pirulito; fronhas de piquê e criados com gaveta; armário com moldura de madeira mais grossa; cortinas e TV inclinada.

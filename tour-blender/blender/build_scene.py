@@ -191,6 +191,33 @@ def criar_material(nome, d, cena, ajustes):
         nt.links.new(rr.outputs[0], bsdf.inputs["Roughness"])
         return mat
 
+    if a.get("listras_m"):         # cerâmica branca com anéis finos tracejados (vasos da suíte master, foto 120)
+        co = nt.nodes.new("ShaderNodeTexCoord")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(co.outputs["Object"], sep.inputs[0])
+        an = nt.nodes.new("ShaderNodeMath"); an.operation = "MULTIPLY"; an.inputs[1].default_value = 2 * math.pi / a["listras_m"]
+        nt.links.new(sep.outputs["Z"], an.inputs[0])
+        sn = nt.nodes.new("ShaderNodeMath"); sn.operation = "SINE"
+        nt.links.new(an.outputs[0], sn.inputs[0])
+        g1 = nt.nodes.new("ShaderNodeMath"); g1.operation = "GREATER_THAN"; g1.inputs[1].default_value = 0.9
+        nt.links.new(sn.outputs[0], g1.inputs[0])
+        at = nt.nodes.new("ShaderNodeMath"); at.operation = "ARCTAN2"          # tracejado ao longo da volta
+        nt.links.new(sep.outputs["Y"], at.inputs[0]); nt.links.new(sep.outputs["X"], at.inputs[1])
+        am = nt.nodes.new("ShaderNodeMath"); am.operation = "MULTIPLY"; am.inputs[1].default_value = 28.0
+        nt.links.new(at.outputs[0], am.inputs[0])
+        s2 = nt.nodes.new("ShaderNodeMath"); s2.operation = "SINE"
+        nt.links.new(am.outputs[0], s2.inputs[0])
+        g2 = nt.nodes.new("ShaderNodeMath"); g2.operation = "GREATER_THAN"; g2.inputs[1].default_value = -0.2
+        nt.links.new(s2.outputs[0], g2.inputs[0])
+        e_ = nt.nodes.new("ShaderNodeMath"); e_.operation = "MULTIPLY"
+        nt.links.new(g1.outputs[0], e_.inputs[0]); nt.links.new(g2.outputs[0], e_.inputs[1])
+        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"
+        mx.inputs[6].default_value = cor
+        mx.inputs[7].default_value = srgb_para_linear(a.get("listras_cor", "#3a3a3c"))
+        nt.links.new(e_.outputs[0], mx.inputs[0])
+        nt.links.new(mx.outputs[2], bsdf.inputs["Base Color"])
+        return mat
+
     if a.get("piramide"):          # azulejo com relevo de pirâmides (banho master, fotos 84 a 86): grade regular, sem imagem
         cel = a["piramide"]
         co = nt.nodes.new("ShaderNodeTexCoord")
@@ -531,7 +558,11 @@ def montar(cena, ajustes, incluir_hall=True):
             d = e["material"]
             nome = f"Quadro.{(d.get('map') or {}).get('tex', e['i'])}.{e['i']}"
             tx = (d.get("map") or {}).get("tex")
-            if tx in tex_troca:                  # arte do quadro trocada por recorte retificado de uma foto do Caio
+            por_extra = aj.get("texturas_extra", {}).get(str(e["i"]))
+            if por_extra:                        # arte trocada só neste quadro (a mesma textura original serve a mais de um)
+                cena_q = {**cena, "texturas": {**cena["texturas"], tx: {"arquivo": "../" + por_extra}}}
+                m = criar_material(nome, d, cena_q, ajustes)
+            elif tx in tex_troca:                # arte do quadro trocada por recorte retificado de uma foto do Caio
                 cena_q = {**cena, "texturas": {**cena["texturas"], tx: {"arquivo": "../" + tex_troca[tx]}}}
                 m = criar_material(nome, d, cena_q, ajustes)
             else:
