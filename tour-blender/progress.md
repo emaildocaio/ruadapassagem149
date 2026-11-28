@@ -455,3 +455,12 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Samambaia por código (`samambaias` em data/moveis.json: frondes arqueadas com folíolos aos pares e vaso preto sobre a grade); modelo de hera `planta_cozinha` desligado em modelos.json.
 - Mesas laterais com tampo em triângulo arredondado (`tampos`; peças 434 e 437 removidas).
 - Base dos armários altos de madeira a 1,42 m (desenho); fita de LED e coifa desceram 6 cm junto.
+- **Cozinha: aprovada pelo Caio em 28/11.** Na mesma mensagem ele mandou seguir para a preparação da animação (etapa 3). Os demais ambientes ficam com as diferenças registradas acima como conhecidas.
+
+# Etapa 3 — prévia com minimapa (iniciada em 28/11)
+- Planos conferidos de novo contra a cena atual (`tools/conferir_trajeto.py`, que já mede na cena do Blender — a anotação anterior de que usava o cena.json estava errada): só o plano `cozinha` ficava a 0,28 m do capim; deslocado para x = 3,75. 14 planos OK, 2.588 quadros = 86,3 s; com o fechamento, 92,6 s.
+- `blender/render_previa.py`: renderiza a prévia a partir de data/camera_track.csv, com exposição e balanço de branco do ambiente de cada plano; pula paradas repetidas; retomável. 960×540, 12 amostras: ~10 s por quadro no processador daqui → passo 3 (10 quadros por segundo de vídeo).
+- `overlay/minimapa_video.svg` (rótulos corrigidos: Suíte master, Suíte 02, Banho master, Banho 02), `overlay/rasterizar.mjs` (→ minimapa.png) e `overlay/make_overlay.py` (planta a 26% da largura, margem de 28 px em 1920, marcador com cone e ponto, legenda do ambiente; grava os dois MP4 e `conferencia_marcador.jpg`).
+- `blender/render_fechamento.py`: vista aérea sem os tetos, recuando até a posição `aerea` do index.html.
+- Marcador conferido em 5 quadros do plano de entrada: posição e direção do cone batem com o CSV.
+- Pendência visível na planta: os contornos dos móveis são os do index.html (cama da suíte 02 e armários não refletem as correções); o rótulo "SUÍTE 02" fica sobre a parede do banho.
