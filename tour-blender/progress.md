@@ -418,3 +418,4 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Eucalipto: ramos procedurais com folhas redondas aos pares (`ramos` em data/moveis.json); peças 1012–1041 removidas.
 - Cama: fronhas de piquê com aba, travesseiros brancos maiores, peseira com trama mais marcada.
 - Ainda difere: espelho sem o filete preto da borda; criados-mudos sem gaveta; moldura de madeira dos armários mais fina que a real; ar-condicionado mais para a direita que na foto 24.
+- Caio (28/11): o espelho da suíte master tinha ficado maior que o da foto 120. Erro meu ao aumentar: as fotos 12–14 mostram ~0,65 × 1,00 m. Voltou ao tamanho original (0,63 × 0,98), com o aro preto, 5 cm deslocado para a borda do painel.

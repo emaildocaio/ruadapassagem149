@@ -375,10 +375,9 @@
     1038,
     1039,
     1040,
-    1041,
-    1006
+    1041
    ],
-   "motivo": "suíte master: ramos de eucalipto em forma de pirulito e aro preto do espelho saem; entram ramos com folhas redondas aos pares (data/moveis.json → ramos) e o espelho oval grande"
+   "motivo": "suíte master: ramos de eucalipto em forma de pirulito saem; entram ramos com folhas redondas aos pares (data/moveis.json → ramos)"
   }
  ],
  "mover": [
@@ -423,7 +422,6 @@
   },
   {
    "ids": [
-    1006,
     1008,
     1009,
     1010,
@@ -522,6 +520,17 @@
     2.43
    ],
    "motivo": "suíte master: o ar-condicionado fica na parede da cabeceira, sobre o lado do armário (fotos 16, 21 e 24), não na parede da TV"
+  },
+  {
+   "ids": [
+    1006
+   ],
+   "d": [
+    -0.365,
+    0.05,
+    1.48
+   ],
+   "motivo": "suíte master: aro preto do espelho acompanha o espelho (5 cm para o lado da cama e 5 cm acima)"
   }
  ],
  "extras_mover": [
@@ -544,8 +553,8 @@
   {
    "i": 6,
    "d": [
-    -0.28,
-    0.12,
+    -0.365,
+    0.05,
     1.48
    ]
   },
@@ -1962,18 +1971,9 @@
    "i": 12,
    "fator": 1.36,
    "motivo": "lavabo: espelho de cantos arredondados tem ~0,85 × 1,05 m (desenho de marcenaria dos banheiros e foto 81), não 0,62 × 0,78"
-  },
-  {
-   "i": 6,
-   "fator": [
-    1.27,
-    1.38,
-    1.0
-   ],
-   "motivo": "suíte master: o espelho é um oval alto de ~0,80 × 1,35 m que passa da borda do painel (fotos 12 a 15 e 120)"
   }
  ],
- "_espelho_master": "Desenho AC. MARCENARIA.BANHEIROS e foto 84: os armários de espelho do banho master vão de parede a parede na área seca (1,78 m), não só sobre a bancada.",
+ "_espelho_master": "Caio (28/11): o espelho tinha ficado maior que o da foto 120. Fotos 12 a 14 mostram o espelho inteiro: ~0,65 × 1,00 m, a largura do painel. Voltou ao tamanho do index.html (0,63 × 0,98), só 5 cm deslocado para a borda do painel.",
  "_office_estrutura": "Foto 77: as prateleiras do office pendem de uma estrutura de barras pretas presa ao teto, perto das duas pontas.",
  "_cortineiro": "Office: o voil do index.html termina 4 cm abaixo do teto e deixava entrar uma lâmina de sol; cortineiro fecha o vão (nas fotos a cortina sai de um rasgo no forro).",
  "_nicho_master": "Caio (28/11): o nicho iluminado fica na parede azul do fundo do box (oeste), não na lateral.",
