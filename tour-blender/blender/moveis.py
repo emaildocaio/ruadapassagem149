@@ -446,6 +446,50 @@ def miudezas(cfg, col):
     for t in cfg.get("panos", []):              # mantas: caem pelos dois lados de [x0, x1], entre z0 e z1, até a altura 'barra'
         _pano(t["nome"], t["x0"], t["x1"], -t["z1"], -t["z0"], t["topo"], t["barra"], _mat(t["mat"], t.get("cor", "#8d8f92"), 0.95), col,
               cai_pe=False, raio=t.get("raio", 0.04), semente=t.get("semente", 2.0), folga=t.get("folga", 0.0))
+    for t in cfg.get("tampos", []):             # tampo em triângulo arredondado (mesas laterais do living, fotos 43 e 51)
+        x, h, z = t["centro"]
+        n, R, g = 72, t["raio"], math.radians(t.get("giro", 0))
+        bm = bmesh.new()
+        aneis = []
+        for dz, k in ((0.0, 0.94), (0.006, 1.0), (t["esp"] - 0.006, 1.0), (t["esp"], 0.94)):
+            aneis.append([bm.verts.new(((R * k * (1 - 0.16 * math.cos(3 * (2 * math.pi * i / n)))) * math.cos(2 * math.pi * i / n + g),
+                                        (R * k * (1 - 0.16 * math.cos(3 * (2 * math.pi * i / n)))) * math.sin(2 * math.pi * i / n + g), dz)) for i in range(n)])
+        for a_, b_ in zip(aneis, aneis[1:]):
+            for i in range(n):
+                bm.faces.new((a_[i], a_[(i + 1) % n], b_[(i + 1) % n], b_[i]))
+        bm.faces.new(list(reversed(aneis[0]))); bm.faces.new(aneis[-1])
+        o = _obj(t["nome"], bm, _mat(t["mat"], t.get("cor", "#222222"), 0.5), col)
+        o.location = (x, -z, h)
+    for f in cfg.get("samambaias", []):         # samambaia: frondes que saem do vaso, arqueiam e caem, com folíolos estreitos aos pares
+        rnd = random.Random(f.get("semente", 3))
+        x0, h0, z0 = f["base"]
+        verde = _mat("samambaia", "#4c8a3a", 0.6)
+        bm = bmesh.new()
+        for k in range(f.get("n", 26)):
+            ang = rnd.uniform(0, 2 * math.pi)
+            L = f["comp"] * rnd.uniform(0.6, 1.0)
+            queda = f.get("queda", 0.6) * rnd.uniform(0.6, 1.2)
+            d = Vector((math.cos(ang), math.sin(ang), 0))
+            lado = Vector((-d.y, d.x, 0))
+            pts = []
+            for i in range(15):
+                t_ = i / 14
+                pts.append(Vector((x0, -z0, h0)) + d * (L * t_) + Vector((0, 0, f.get("arco", 0.16) * math.sin(math.pi * min(t_ * 1.3, 1)) - queda * t_ * t_)))
+            for i in range(1, 14):
+                t_ = i / 14
+                comp = (0.055 * (1 - t_) + 0.012) * f.get("folha", 1.0)
+                tang = (pts[i + 1] - pts[i - 1]).normalized()
+                for sg in (-1, 1):
+                    b0 = pts[i] - tang * 0.012
+                    b1 = pts[i] + tang * 0.012
+                    ponta = pts[i] + lado * sg * comp + tang * comp * 0.25 + Vector((0, 0, -comp * 0.25))
+                    bm.faces.new([bm.verts.new(b0), bm.verts.new(b1), bm.verts.new(ponta)])
+            for i in range(14):                 # nervura: fita estreita
+                a_, b_ = pts[i], pts[i + 1]
+                bm.faces.new([bm.verts.new(a_ - lado * 0.002), bm.verts.new(a_ + lado * 0.002), bm.verts.new(b_ + lado * 0.002), bm.verts.new(b_ - lado * 0.002)])
+        _obj(f["nome"], bm, verde, col, suave=False)
+        vaso = _revolucao(f["nome"] + ".vaso", [(0.07, 0.0), (0.09, 0.02), (0.1, 0.1), (0.095, 0.12)], _mat("blackMat", "#1b1b1b", 0.6), col, 24)
+        vaso.location = (x0, -z0, h0 - 0.1)
     for t in cfg.get("mantas_sobre", []):
         manta_sobre(t, col)
     for c in cfg.get("cilindros", []):

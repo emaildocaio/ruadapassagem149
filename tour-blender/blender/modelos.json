@@ -92,7 +92,9 @@
   "piso": 1.66,
   "ajuste": "altura",
   "altura": 0.72,
-  "_nota": "a planta fica EM CIMA da grade aramada (y = 2,02) e os ramos caem por baixo dela, como nas fotos 43 e 51"
+  "_nota": "a planta fica EM CIMA da grade aramada (y = 2,02) e os ramos caem por baixo dela, como nas fotos 43 e 51",
+  "desligado": true,
+  "_desligado": "28/11: trocada pela samambaia por código (data/moveis.json → samambaias)"
  },
  {
   "nome": "vaso_planta_0",

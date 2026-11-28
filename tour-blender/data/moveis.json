@@ -1259,5 +1259,50 @@
    "passo": 0.012,
    "suaviza": 40
   }
+ ],
+ "samambaias": [
+  {
+   "nome": "Cozinha.samambaia",
+   "base": [
+    1.8,
+    2.13,
+    3.4
+   ],
+   "n": 70,
+   "comp": 0.42,
+   "queda": 0.38,
+   "semente": 5,
+   "_motivo": "fotos 2, 3, 41–45: samambaia de ramos finos sobre a grade aramada, com as frondes caindo; o modelo de hera de folhas largas sai",
+   "folha": 1.9,
+   "arco": 0.2
+  }
+ ],
+ "tampos": [
+  {
+   "nome": "Living.mesaPreta.tampo",
+   "mat": "blackMat",
+   "cor": "#1b1b1b",
+   "centro": [
+    2.45,
+    0.52,
+    4.02
+   ],
+   "raio": 0.23,
+   "esp": 0.03,
+   "giro": 30
+  },
+  {
+   "nome": "Living.mesaCinza.tampo",
+   "mat": "mesaCinza",
+   "cor": "#9b9a92",
+   "centro": [
+    2.72,
+    0.42,
+    4.08
+   ],
+   "raio": 0.27,
+   "esp": 0.03,
+   "giro": -20
+  }
  ]
 }

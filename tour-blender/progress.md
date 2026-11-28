@@ -450,3 +450,8 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Caio: marcenaria cinza em volta da geladeira e da torre. O index.html terminava a linha alta em 2,18 m; o desenho AC. MARCENARIA.COZINHA dá 2,30 m (armários de 0,88 m; 0,47 m sobre a geladeira). Acrescentados 12 cm no topo de toda a linha (carvalho, torre, geladeira, lateral, ripado e juntas), sombra do nicho da geladeira e junta das duas portas sobre ela.
 - Desfeito o aumento de 12 cm da geladeira da rodada anterior (era a correção errada: a geladeira parecia baixa porque os armários é que estavam baixos).
 - Ainda difere: os armários altos do desenho também descem 6 cm mais (base a 1,42 m; cena 1,48 m); armário sobre a geladeira é uma porta só na foto; samambaia; mesas laterais.
+
+## 28/11 — cozinha, terceira rodada
+- Samambaia por código (`samambaias` em data/moveis.json: frondes arqueadas com folíolos aos pares e vaso preto sobre a grade); modelo de hera `planta_cozinha` desligado em modelos.json.
+- Mesas laterais com tampo em triângulo arredondado (`tampos`; peças 434 e 437 removidas).
+- Base dos armários altos de madeira a 1,42 m (desenho); fita de LED e coifa desceram 6 cm junto.
