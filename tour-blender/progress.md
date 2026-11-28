@@ -372,3 +372,4 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 
 ## 28/11 — banho master: só uma parede azul (correção do Caio)
 - Caio: a parede azul é só a do fundo do box (à direita na foto 84), e o nicho iluminado fica nela; as laterais do box são de cerâmica branca como o resto. Peças 1240 e 1241 passam a `counter`; nicho e fita de LED movidos para a parede oeste (x = 4,80). Azul mais fechado (#55697a).
+- Caio (28/11): chuveiro e misturadores do banho master ficam na parede branca lateral do box (sul), não na azul. Peças 1244/1245 removidas; braço, crivo e dois misturadores novos na parede sul (data/moveis.json e caixas BanhoMaster.m.mist.*).

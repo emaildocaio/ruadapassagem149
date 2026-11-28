@@ -310,6 +310,33 @@
      7.165
     ]
    ]
+  },
+  {
+   "nome": "BanhoMaster.chuveiroBraco",
+   "mat": "chrome",
+   "raio": 0.011,
+   "pontos": [
+    [
+     5.25,
+     2.08,
+     7.34
+    ],
+    [
+     5.25,
+     2.12,
+     7.26
+    ],
+    [
+     5.25,
+     2.11,
+     7.18
+    ],
+    [
+     5.25,
+     2.06,
+     7.13
+    ]
+   ]
   }
  ],
  "cilindros": [
@@ -529,6 +556,33 @@
    ],
    "raio": 0.03,
    "comp": 0.08
+  },
+  {
+   "nome": "BanhoMaster.chuveiroCrivo",
+   "mat": "chrome",
+   "cor": "#cfd2d4",
+   "rug": 0.15,
+   "centro": [
+    5.25,
+    2.035,
+    7.115
+   ],
+   "raio": 0.055,
+   "comp": 0.035
+  },
+  {
+   "nome": "BanhoMaster.chuveiroBase",
+   "mat": "chrome",
+   "cor": "#cfd2d4",
+   "rug": 0.15,
+   "centro": [
+    5.25,
+    2.08,
+    7.335
+   ],
+   "raio": 0.03,
+   "comp": 0.02,
+   "eixo": "z"
   }
  ]
 }

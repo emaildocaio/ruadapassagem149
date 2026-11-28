@@ -320,6 +320,13 @@
     1258
    ],
    "motivo": "banho master: torneira em bastão e frasco preto saem; entram torneira de bica alta, registros e copos cinza (foto 84)"
+  },
+  {
+   "ids": [
+    1244,
+    1245
+   ],
+   "motivo": "Caio (28/11): o chuveiro do banho master não fica na parede azul; fica na parede branca lateral do box, junto com os misturadores"
   }
  ],
  "mover": [
@@ -1610,6 +1617,30 @@
     1.365,
     6.17,
     7.33
+   ]
+  },
+  {
+   "nome": "BanhoMaster.m.mist.a",
+   "mat": "chrome",
+   "caixa": [
+    5.3,
+    5.36,
+    1.08,
+    1.14,
+    7.31,
+    7.34
+   ]
+  },
+  {
+   "nome": "BanhoMaster.m.mist.b",
+   "mat": "chrome",
+   "caixa": [
+    5.46,
+    5.52,
+    1.08,
+    1.14,
+    7.31,
+    7.34
    ]
   }
  ],
