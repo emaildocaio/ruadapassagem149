@@ -21,7 +21,7 @@
   "suite_master": 1.3,
   "banho_master": 1.65,
   "lavabo": 1.65,
-  "suite_02": 1.75,
+  "suite_02": 2.1,
   "banho_02": 1.15
  },
  "_exposicao": "Exposição fixa por ambiente (em pontos), ajustada para o brilho médio do render ficar perto do da foto de referência.",

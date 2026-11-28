@@ -355,3 +355,11 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - **Plano `suite_02` refeito** em data/shots.json: (10,9; 2,5; 240°) → (10,9; 3,4; 265°), do lado da janela. Folga conferida à mão; `tools/conferir_trajeto.py` ainda mede pelo cena.json e precisa passar a medir na cena do Blender (pendência da etapa 3).
 - Comparação da suíte 02 passa a ser a **foto 38** (`comparacao/suite_02.jpg`, câmera 10,9 · 2,6 · 235° · 18 mm). A foto 40 não pôde ser reproduzida: de nenhuma posição junto da porta a cena dá aquele enquadramento, o que indica que alguma medida real desse canto (profundidade do armário ou folga até a cama) difere da cena.
 - Ainda difere: arte do panorama é desenho, não a foto real; criado-mudo em primeiro plano com retrato grande demais; fronhas cinza menores que as da foto; rascunho mais escuro que a foto.
+
+## 28/11 — acabamentos: panorama real, espelhos, office
+- Panorama da suíte 02: arte real recortada da foto 34 (`data/texturas_foto/panoRio.jpg`, sem a moldura preta; tem reflexos do vidro). A mesma textura serve ao quadro pequeno da suíte master.
+- `extras_escala` (ajustes.json + build_scene.py): aumenta/diminui quadro ou espelho. Espelho do lavabo ×1,36 (≈0,85 × 1,05 m, desenho dos banheiros e foto 81). Rejunte do lavabo menos contrastado.
+- Banho master: armários de espelho de parede a parede na área seca (trecho novo sobre o vaso), conforme desenho AC. MARCENARIA.BANHEIROS e foto 84.
+- Office: voil com 1% de passagem direta, carvalho mais escuro (#dcc4a4, vale para toda a marcenaria), cadeiras tingidas de preto mais fechado, estrutura de barras pretas das prateleiras.
+- Suíte 02: exposição 2,1; porta-retratos menores.
+- Ainda difere: office com faixas de sol passando pelas frestas do voil e cadeiras cinza-escuro em vez de pretas; bancada/cuba do banho master com forma de cunha; lavabo sem a cuba semi-encaixada e com sifão grosseiro.

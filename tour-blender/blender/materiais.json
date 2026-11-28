@@ -3,7 +3,7 @@
  "oak": {
   "pbr": "Wood058",
   "tamanho_m": 0.8,
-  "tinta": "#eadccb",
+  "tinta": "#dcc4a4",
   "saturacao": 0.72,
   "relevo": 0.3
  },
@@ -115,10 +115,10 @@
   "_nota": "lavabo: azulejo verde-escuro de 20 cm com pirâmides pequenas (foto 81)",
   "relevo": 0.7,
   "rejunte_m": 0.2,
-  "rejunte_cor": "#8b918c"
+  "rejunte_cor": "#66706b"
  },
  "sheer": {
-  "transparencia": 0.04
+  "transparencia": 0.01
  },
  "navy": {
   "cor": "#1f3566",

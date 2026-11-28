@@ -40,7 +40,8 @@
   "dunas": "data/texturas_foto/dunas.jpg",
   "extra5": "data/texturas_foto/vista_norte.jpg",
   "deserto1": "data/texturas_foto/deserto1.jpg",
-  "deserto2": "data/texturas_foto/deserto2.jpg"
+  "deserto2": "data/texturas_foto/deserto2.jpg",
+  "panoRio": "data/texturas_foto/panoRio.jpg"
  },
  "remover": [
   {
@@ -1300,11 +1301,11 @@
    "mat": "china",
    "caixa": [
     8.040000000000001,
-    8.18,
+    8.15,
     0.58,
-    0.76,
+    0.72,
     4.3,
-    4.315
+    4.312
    ]
   },
   {
@@ -1372,11 +1373,11 @@
    "mat": "china",
    "caixa": [
     10.36,
-    10.5,
+    10.469999999999999,
     0.58,
-    0.76,
+    0.72,
     4.3,
-    4.315
+    4.312
    ]
   },
   {
@@ -1401,6 +1402,114 @@
     1.805,
     1.91,
     2.13
+   ]
+  },
+  {
+   "nome": "BanhoMaster.espelhoExtra.corpo",
+   "mat": "counter",
+   "caixa": [
+    5.78,
+    6.41,
+    1.1,
+    2.6,
+    7.232,
+    7.35
+   ]
+  },
+  {
+   "nome": "BanhoMaster.espelhoExtra.espelho",
+   "mat": "mirror",
+   "caixa": [
+    5.78,
+    6.41,
+    1.1,
+    2.6,
+    7.225,
+    7.232
+   ]
+  },
+  {
+   "nome": "BanhoMaster.espelhoExtra.junta",
+   "mat": "blackMat",
+   "caixa": [
+    6.408,
+    6.412,
+    1.1,
+    2.6,
+    7.222,
+    7.226
+   ]
+  },
+  {
+   "nome": "Office.estrutura.0",
+   "mat": "black",
+   "caixa": [
+    7.373,
+    7.396999999999999,
+    1.4,
+    2.6,
+    1.108,
+    1.1320000000000001
+   ]
+  },
+  {
+   "nome": "Office.estrutura.1",
+   "mat": "black",
+   "caixa": [
+    7.643000000000001,
+    7.667,
+    1.4,
+    2.6,
+    1.108,
+    1.1320000000000001
+   ]
+  },
+  {
+   "nome": "Office.estrutura.2",
+   "mat": "black",
+   "caixa": [
+    7.373,
+    7.667,
+    1.4,
+    1.424,
+    1.108,
+    1.1320000000000001
+   ]
+  },
+  {
+   "nome": "Office.estrutura.3",
+   "mat": "black",
+   "caixa": [
+    7.373,
+    7.396999999999999,
+    1.4,
+    2.6,
+    3.208,
+    3.232
+   ]
+  },
+  {
+   "nome": "Office.estrutura.4",
+   "mat": "black",
+   "caixa": [
+    7.643000000000001,
+    7.667,
+    1.4,
+    2.6,
+    3.208,
+    3.232
+   ]
+  },
+  {
+   "nome": "Office.estrutura.5",
+   "mat": "black",
+   "caixa": [
+    7.373,
+    7.667,
+    1.4,
+    1.424,
+    3.208,
+    3.232
    ]
   }
  ],
@@ -1490,5 +1599,14 @@
    "motivo": "suíte 02: voil fechado, como na foto 40"
   }
  ],
- "_porta_banho02": "Fotos 9, 11 e 40: a entrada do banho 02 tem caixilho preto e folha de correr de vidro canelado, aqui aberta (corrida para o norte, na frente do painel fixo), para a câmera do vídeo passar."
+ "_porta_banho02": "Fotos 9, 11 e 40: a entrada do banho 02 tem caixilho preto e folha de correr de vidro canelado, aqui aberta (corrida para o norte, na frente do painel fixo), para a câmera do vídeo passar.",
+ "extras_escala": [
+  {
+   "i": 12,
+   "fator": 1.36,
+   "motivo": "lavabo: espelho de cantos arredondados tem ~0,85 × 1,05 m (desenho de marcenaria dos banheiros e foto 81), não 0,62 × 0,78"
+  }
+ ],
+ "_espelho_master": "Desenho AC. MARCENARIA.BANHEIROS e foto 84: os armários de espelho do banho master vão de parede a parede na área seca (1,78 m), não só sobre a bancada.",
+ "_office_estrutura": "Foto 77: as prateleiras do office pendem de uma estrutura de barras pretas presa ao teto, perto das duas pontas."
 }

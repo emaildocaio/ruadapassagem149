@@ -517,7 +517,12 @@ def montar(cena, ajustes, incluir_hall=True):
             continue
         if e["grupo"] != "EXTRA":
             continue                    # o céu pintado do original é substituído pelo céu físico (luz.json)
-        pos = para_blender(fatia(e["pos"], 3) + extra_d.get(e["i"], 0))
+        bruto = fatia(e["pos"], 3) + extra_d.get(e["i"], 0)
+        fator = {x["i"]: x["fator"] for x in aj.get("extras_escala", [])}.get(e["i"])
+        if fator:                       # aumenta/diminui um quadro ou espelho em torno do próprio centro
+            c0 = (bruto.min(0) + bruto.max(0)) / 2
+            bruto = (c0 + (bruto - c0) * fator).astype(np.float32)
+        pos = para_blender(bruto)
         uv = fatia(e["uv"], 2) if e["uv"] else None
         if e["classe"] == "Reflector":
             m = mats["mirror"]

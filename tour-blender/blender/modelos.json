@@ -23,7 +23,7 @@
   "ajuste": "altura",
   "altura": 1.25,
   "tingir": {
-   "*": "#1c1c1e"
+   "*": "#050505"
   },
   "costas": "oeste"
  },
@@ -36,7 +36,7 @@
   "ajuste": "altura",
   "altura": 1.25,
   "tingir": {
-   "*": "#1c1c1e"
+   "*": "#050505"
   },
   "costas": "oeste"
  },
