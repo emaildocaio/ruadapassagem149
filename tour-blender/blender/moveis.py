@@ -446,9 +446,35 @@ def miudezas(cfg, col):
     for t in cfg.get("panos", []):              # mantas: caem pelos dois lados de [x0, x1], entre z0 e z1, até a altura 'barra'
         _pano(t["nome"], t["x0"], t["x1"], -t["z1"], -t["z0"], t["topo"], t["barra"], _mat(t["mat"], t.get("cor", "#8d8f92"), 0.95), col,
               cai_pe=False, raio=t.get("raio", 0.04), semente=t.get("semente", 2.0), folga=t.get("folga", 0.0))
+    for t in cfg.get("mantas_sobre", []):
+        manta_sobre(t, col)
     for c in cfg.get("cilindros", []):
         x, h, z = c["centro"]
         o = _revolucao(c["nome"], [(c["raio"] * 0.85, -c["comp"] / 2), (c["raio"], -c["comp"] / 2 + 0.004), (c["raio"], c["comp"] / 2 - 0.004),
                                    (c["raio"] * 0.85, c["comp"] / 2)], _mat(c["mat"], c.get("cor", "#111111"), c.get("rug", 0.4)), col, 28)
         o.location = (x, -z, h)
         o.rotation_euler = {"y": (0, 0, 0), "x": (0, math.pi / 2, 0), "z": (math.pi / 2, 0, 0)}[c.get("eixo", "y")]
+
+
+def manta_sobre(t, col):
+    """Manta apoiada na forma real do móvel: mede com raios, de cima para baixo, a altura da superfície numa grade e
+    estende o pano 6 mm acima dela (nunca abaixo de 'barra'). Suaviza a grade para as quedas virarem dobras."""
+    import numpy as np
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    passo = t.get("passo", 0.02)
+    xs = np.arange(t["x0"], t["x1"] + 1e-6, passo)
+    ys = np.arange(-t["z1"], -t["z0"] + 1e-6, passo)
+    H = np.zeros((len(xs), len(ys)))
+    for i, x in enumerate(xs):
+        for j, y in enumerate(ys):
+            ok, loc, *_ = bpy.context.scene.ray_cast(dg, Vector((x, y, 1.6)), Vector((0, 0, -1)))
+            H[i, j] = max(loc.z if ok else 0.0, t["barra"])
+    S = H.copy()
+    for _ in range(t.get("suaviza", 3)):                 # suaviza
+        P = np.pad(S, 1, mode="edge")
+        S = (P[:-2, 1:-1] + P[2:, 1:-1] + P[1:-1, :-2] + P[1:-1, 2:] + 4 * P[1:-1, 1:-1]) / 8
+    S = np.maximum(S, H) + t.get("folga", 0.006)                          # o pano nunca entra no móvel
+    from mathutils import noise
+    return _grade(t["nome"], lambda i, j: (xs[i], ys[j], S[i, j] + 0.004 * noise.noise(Vector((xs[i] * 6, ys[j] * 6, 0.3)))),
+                  len(xs), len(ys), _mat(t["mat"], t.get("cor", "#e9e7e2"), 0.95), col)

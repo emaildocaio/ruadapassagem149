@@ -444,3 +444,9 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Geladeira 12 cm mais alta; juntas das portas dos armários cinza sobre a torre e a geladeira; linha da gaveta sob o forno.
 - Copos de vidro junto da pia; pratos maiores; almofada de palha mais escura; carvalho #cdae82.
 - Ainda difere: samambaia (folhas largas em vez de ramos finos); mesas laterais (a preta é triangular); proporção geladeira/torre; puxadores e detalhes do forno.
+
+## 28/11 — cozinha: manta apoiada e marcenaria alta (correções do Caio)
+- Caio: a manta parecia voar no lado direito do sofá. Os dois panos soltos saíram; entra `manta_sobre()` (moveis.py, lista `mantas_sobre`): mede com raios a altura real do sofá numa grade de 1,2 cm, suaviza e estende o pano 2,5 cm acima — encosto, assento e queda na frente numa peça só.
+- Caio: marcenaria cinza em volta da geladeira e da torre. O index.html terminava a linha alta em 2,18 m; o desenho AC. MARCENARIA.COZINHA dá 2,30 m (armários de 0,88 m; 0,47 m sobre a geladeira). Acrescentados 12 cm no topo de toda a linha (carvalho, torre, geladeira, lateral, ripado e juntas), sombra do nicho da geladeira e junta das duas portas sobre ela.
+- Desfeito o aumento de 12 cm da geladeira da rodada anterior (era a correção errada: a geladeira parecia baixa porque os armários é que estavam baixos).
+- Ainda difere: os armários altos do desenho também descem 6 cm mais (base a 1,42 m; cena 1,48 m); armário sobre a geladeira é uma porta só na foto; samambaia; mesas laterais.
