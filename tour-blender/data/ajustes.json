@@ -1642,6 +1642,78 @@
     7.31,
     7.34
    ]
+  },
+  {
+   "nome": "BanhoMaster.x.prateleiraCanto",
+   "mat": "counter",
+   "caixa": [
+    4.82,
+    4.97,
+    1.5,
+    1.52,
+    6.16,
+    6.31
+   ]
+  },
+  {
+   "nome": "BanhoMaster.x.juntaVidro",
+   "mat": "chrome",
+   "caixa": [
+    5.762,
+    5.768,
+    0.02,
+    2.0,
+    6.745,
+    6.755
+   ]
+  },
+  {
+   "nome": "BanhoMaster.x.soleira",
+   "mat": "counter",
+   "caixa": [
+    5.72,
+    5.8,
+    0.0,
+    0.06,
+    6.15,
+    7.35
+   ]
+  },
+  {
+   "nome": "BanhoMaster.gab.moldura",
+   "mat": "oak",
+   "caixa": [
+    6.43,
+    7.55,
+    0.24,
+    0.44,
+    6.972,
+    6.98
+   ]
+  },
+  {
+   "nome": "BanhoMaster.gab.vao",
+   "mat": "blackMat",
+   "caixa": [
+    6.46,
+    7.52,
+    0.27,
+    0.41,
+    6.968,
+    6.973
+   ]
+  },
+  {
+   "nome": "BanhoMaster.gab.friso",
+   "mat": "oak",
+   "caixa": [
+    6.43,
+    7.55,
+    0.74,
+    0.77,
+    6.972,
+    6.98
+   ]
   }
  ],
  "_nomes": "Depois da troca: o quarto de 3,21 m (sudeste, funções buildSuite1/buildBath1 e objetos 'Suite01.*'/'Banho01.*') é a SUÍTE MASTER (cama azul) com o BANHO MASTER; o de 3,78 m (nordeste, buildMaster/buildMasterBath, objetos 'SuiteMaster.*'/'BanhoMaster.*') é a SUÍTE 02 (cama menta) com o BANHO 02. Os nomes dos objetos seguem o index.html; as legendas do vídeo seguem as fotos.",

@@ -317,7 +317,7 @@ def vaso_sanitario(nome, P, col):
         for f in o.data.polygons:
             f.use_smooth = True
         pecas.append(o)
-    bacia = _revolucao(nome + ".bacia", [(0.145, 0.0), (0.155, 0.015), (0.16, 0.2), (0.185, 0.35), (0.196, 0.385), (0.19, 0.40)], louca, col, 40)
+    bacia = _revolucao(nome + ".bacia", [(0.172, 0.0), (0.178, 0.015), (0.182, 0.3), (0.19, 0.37), (0.196, 0.39), (0.19, 0.40)], louca, col, 40)
     assento = _revolucao(nome + ".assento", [(0.16, 0.407), (0.205, 0.407), (0.208, 0.428), (0.195, 0.44), (0.05, 0.444)], louca, col, 40)
     for o in (bacia, assento):
         o.scale = (0.93, 1.22, 1.0)

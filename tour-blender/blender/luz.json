@@ -32,7 +32,8 @@
   "suite_master": 8000,
   "suite_02": 7000,
   "home_office": 6200,
-  "living": 5800
+  "living": 5800,
+  "banho_master": 6000
  },
  "_balanco": "Kelvin da luz que o render trata como branca, por ambiente (cada plano do vídeo tem o seu, como numa câmera). Quartos recebem luz azul do céu; jantar/cozinha/banhos, LED quente (padrão balanco_branco_k)."
 }

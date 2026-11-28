@@ -145,5 +145,31 @@
   "lente_mm": 18.0,
   "shift_y": 0.0,
   "_situacao": "alinhada à mão, conferida na folha de comparação"
+ },
+ "apto-botafogo-85": {
+  "foto_px": [
+   667,
+   1000
+  ],
+  "x": 6.95,
+  "z": 6.22,
+  "altura": 1.4,
+  "rumo_graus": 228.0,
+  "lente_mm": 12.0,
+  "shift_y": 0.0,
+  "_situacao": "alinhada à mão, conferida na folha de comparação"
+ },
+ "apto-botafogo-86": {
+  "foto_px": [
+   667,
+   1000
+  ],
+  "x": 7.35,
+  "z": 6.72,
+  "altura": 1.35,
+  "rumo_graus": 268.0,
+  "lente_mm": 20.0,
+  "shift_y": 0.0,
+  "_situacao": "alinhada à mão, conferida na folha de comparação"
  }
 }

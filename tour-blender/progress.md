@@ -373,3 +373,10 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 ## 28/11 — banho master: só uma parede azul (correção do Caio)
 - Caio: a parede azul é só a do fundo do box (à direita na foto 84), e o nicho iluminado fica nela; as laterais do box são de cerâmica branca como o resto. Peças 1240 e 1241 passam a `counter`; nicho e fita de LED movidos para a parede oeste (x = 4,80). Azul mais fechado (#55697a).
 - Caio (28/11): chuveiro e misturadores do banho master ficam na parede branca lateral do box (sul), não na azul. Peças 1244/1245 removidas; braço, crivo e dois misturadores novos na parede sul (data/moveis.json e caixas BanhoMaster.m.mist.*).
+
+## 28/11 — banho master pelas fotos 85 e 86
+- As fotos 84/85 foram tiradas da porta do banheiro (vão na parede norte, x 6,75–7,50) e a 86 do fundo olhando o box. Câmeras novas: foto 85 → (6,95; 6,22; 228°; 12 mm) em `banho_master.jpg`; foto 86 → (7,35; 6,72; 268°; 20 mm) em `banho_master_b.jpg`. A foto 84 deixa de ser a comparação.
+- O "chuveiro redondo" era um puxador cromado da porta de vidro: quatro puxadores cromados e junta no vidro do box; soleira do box.
+- Barra de toalha na parede norte, papeleira com rolo junto do vaso, prateleira de canto no box, base de madeira com vão aberto no gabinete.
+- Vaso sanitário: bacia cilíndrica (antes afunilada em forma de ovo). Balanço de branco do banho master 6000 K (foto amarelada).
+- Ainda difere: cuba semi-encaixada com frente mais alta na foto; copos e torneira pouco visíveis nesse ângulo; azulejo da foto tem peças de 20 cm com rejunte.
