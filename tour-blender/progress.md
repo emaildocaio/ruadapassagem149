@@ -380,3 +380,8 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Barra de toalha na parede norte, papeleira com rolo junto do vaso, prateleira de canto no box, base de madeira com vão aberto no gabinete.
 - Vaso sanitário: bacia cilíndrica (antes afunilada em forma de ovo). Balanço de branco do banho master 6000 K (foto amarelada).
 - Ainda difere: cuba semi-encaixada com frente mais alta na foto; copos e torneira pouco visíveis nesse ângulo; azulejo da foto tem peças de 20 cm com rejunte.
+
+## 28/11 — suíte 02: nicho aberto (correção do Caio) e foto 40 reproduzida
+- Caio marcou na folha: a tábua vertical de madeira na ponta sul do armário não existe. Removidas `Suite02.armario.lateral`, `nichoLadoS`, `teto` e `base`: o nicho é só o painel cinza de fundo, a gaveta suspensa, o espelho redondo e o pufe, aberto para o lado da cama.
+- Com isso a foto 40 passou a ser reproduzível: câmera (8,15; 3,90), rumo 55°, 11 mm, 1,20 m → `comparacao/suite_02_b.jpg` (gaveta com castiçais em primeiro plano, porta do banho, TV, ar-condicionado, prateleiras, cortina). A nota de "não alinhada" em cameras_foto.json deixa de valer.
+- RunPod: Caio confirmou em 28/11 que o pod do teste foi desligado.

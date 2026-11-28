@@ -1080,51 +1080,15 @@
    ]
   },
   {
-   "nome": "Suite02.armario.lateral",
-   "mat": "oak",
-   "caixa": [
-    7.92,
-    8.56,
-    0,
-    2.5,
-    2.93,
-    2.95
-   ]
-  },
-  {
-   "nome": "Suite02.armario.teto",
-   "mat": "oak",
-   "caixa": [
-    7.92,
-    8.56,
-    2.43,
-    2.5,
-    2.16,
-    2.93
-   ]
-  },
-  {
-   "nome": "Suite02.armario.base",
-   "mat": "oak",
-   "caixa": [
-    7.92,
-    8.56,
-    0,
-    0.07,
-    2.16,
-    2.93
-   ]
-  },
-  {
    "nome": "Suite02.armario.nichoFundo",
    "mat": "gray",
    "caixa": [
     7.92,
     7.96,
-    0.07,
-    2.43,
+    0.0,
+    2.5,
     2.16,
-    2.93
+    2.95
    ]
   },
   {
@@ -1133,22 +1097,10 @@
    "caixa": [
     7.96,
     8.55,
-    0.07,
-    2.43,
+    0.0,
+    2.5,
     2.16,
     2.166
-   ]
-  },
-  {
-   "nome": "Suite02.armario.nichoLadoS",
-   "mat": "gray",
-   "caixa": [
-    7.96,
-    8.55,
-    0.07,
-    2.43,
-    2.924,
-    2.93
    ]
   },
   {
@@ -1160,7 +1112,7 @@
     0.5,
     0.65,
     2.166,
-    2.924
+    2.95
    ]
   },
   {
@@ -1818,5 +1770,6 @@
  "_espelho_master": "Desenho AC. MARCENARIA.BANHEIROS e foto 84: os armários de espelho do banho master vão de parede a parede na área seca (1,78 m), não só sobre a bancada.",
  "_office_estrutura": "Foto 77: as prateleiras do office pendem de uma estrutura de barras pretas presa ao teto, perto das duas pontas.",
  "_cortineiro": "Office: o voil do index.html termina 4 cm abaixo do teto e deixava entrar uma lâmina de sol; cortineiro fecha o vão (nas fotos a cortina sai de um rasgo no forro).",
- "_nicho_master": "Caio (28/11): o nicho iluminado fica na parede azul do fundo do box (oeste), não na lateral."
+ "_nicho_master": "Caio (28/11): o nicho iluminado fica na parede azul do fundo do box (oeste), não na lateral.",
+ "_nicho_suite02": "Caio (28/11, imagem marcada): a tábua vertical de madeira que fechava a ponta sul do armário não existe; o nicho cinza é aberto desse lado."
 }
