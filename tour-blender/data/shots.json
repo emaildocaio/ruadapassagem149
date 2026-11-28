@@ -157,20 +157,20 @@
    "id": "suite_02",
    "legenda": "Suíte 02",
    "foto": 40,
-   "movimento": "do lado da janela, avanço curto olhando a cama, a cabeceira e o armário",
+   "movimento": "da porta, avanço curto e giro do nicho e da entrada do banho para a cama e a janela",
    "lente": 13,
    "altura": 1.3,
    "de": [
-    10.9,
-    2.5,
-    240
+    8.45,
+    3.9,
+    50
    ],
    "ate": [
-    10.9,
-    3.4,
-    265
+    8.7,
+    3.35,
+    85
    ],
-   "_nota": "28/11: refeito porque a cama foi para x 8,44–10,24; o trecho livre é o lado da janela (1,34 m). Folga conferida à mão contra os móveis novos; conferir_trajeto.py ainda mede pelo cena.json antigo."
+   "_nota": "28/11: cama de volta a x 9,40–11,20 (leitura correta do desenho). Folgas à mão: criado-mudo oeste 0,55 m, quina do armário/gaveta 0,42 m, parede oeste 0,48 m. conferir_trajeto.py ainda mede pelo cena.json."
   },
   {
    "id": "banho_02",

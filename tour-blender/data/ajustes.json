@@ -193,16 +193,6 @@
   {
    "so_mat": "ceramic",
    "perto": [
-    9.453,
-    2.054,
-    0.14
-   ],
-   "_auto_vaso": true,
-   "motivo": "vaso antigo sob a planta (o modelo novo traz o vaso)"
-  },
-  {
-   "so_mat": "ceramic",
-   "perto": [
     9.101,
     4.867,
     0.14
@@ -443,22 +433,11 @@
     1180
    ],
    "d": [
-    -0.78,
+    0.3,
     0,
     -2.82
    ],
    "motivo": "troca das suítes (confirmada pelo Caio em 27/11): o panorama em preto e branco fica sobre a cama menta"
-  },
-  {
-   "ids": [
-    1059
-   ],
-   "d": [
-    -0.35,
-    0,
-    0
-   ],
-   "motivo": "suíte 02: TV mais para o lado do armário, de frente para a cama (fotos 39 e 40)"
   },
   {
    "ids": [
@@ -516,7 +495,7 @@
   {
    "i": 10,
    "d": [
-    -0.78,
+    0.3,
     0,
     -2.82
    ]
@@ -1212,150 +1191,6 @@
    ]
   },
   {
-   "nome": "Suite02.criadoO.tampo",
-   "mat": "oak",
-   "caixa": [
-    7.94,
-    8.42,
-    0.564,
-    0.58,
-    4.14,
-    4.49
-   ]
-  },
-  {
-   "nome": "Suite02.criadoO.fundo",
-   "mat": "oak",
-   "caixa": [
-    7.94,
-    8.42,
-    0.42,
-    0.436,
-    4.14,
-    4.49
-   ]
-  },
-  {
-   "nome": "Suite02.criadoO.ladoA",
-   "mat": "oak",
-   "caixa": [
-    7.94,
-    7.956,
-    0.42,
-    0.58,
-    4.14,
-    4.49
-   ]
-  },
-  {
-   "nome": "Suite02.criadoO.ladoB",
-   "mat": "oak",
-   "caixa": [
-    8.404,
-    8.42,
-    0.42,
-    0.58,
-    4.14,
-    4.49
-   ]
-  },
-  {
-   "nome": "Suite02.criadoO.costas",
-   "mat": "blackMat",
-   "caixa": [
-    7.956,
-    8.404,
-    0.436,
-    0.564,
-    4.470000000000001,
-    4.49
-   ]
-  },
-  {
-   "nome": "Suite02.criadoO.retrato",
-   "mat": "china",
-   "caixa": [
-    8.040000000000001,
-    8.15,
-    0.58,
-    0.72,
-    4.3,
-    4.312
-   ]
-  },
-  {
-   "nome": "Suite02.criadoL.tampo",
-   "mat": "oak",
-   "caixa": [
-    10.26,
-    10.74,
-    0.564,
-    0.58,
-    4.14,
-    4.49
-   ]
-  },
-  {
-   "nome": "Suite02.criadoL.fundo",
-   "mat": "oak",
-   "caixa": [
-    10.26,
-    10.74,
-    0.42,
-    0.436,
-    4.14,
-    4.49
-   ]
-  },
-  {
-   "nome": "Suite02.criadoL.ladoA",
-   "mat": "oak",
-   "caixa": [
-    10.26,
-    10.276,
-    0.42,
-    0.58,
-    4.14,
-    4.49
-   ]
-  },
-  {
-   "nome": "Suite02.criadoL.ladoB",
-   "mat": "oak",
-   "caixa": [
-    10.724,
-    10.74,
-    0.42,
-    0.58,
-    4.14,
-    4.49
-   ]
-  },
-  {
-   "nome": "Suite02.criadoL.costas",
-   "mat": "blackMat",
-   "caixa": [
-    10.276,
-    10.724,
-    0.436,
-    0.564,
-    4.470000000000001,
-    4.49
-   ]
-  },
-  {
-   "nome": "Suite02.criadoL.retrato",
-   "mat": "china",
-   "caixa": [
-    10.36,
-    10.469999999999999,
-    0.58,
-    0.72,
-    4.3,
-    4.312
-   ]
-  },
-  {
    "nome": "Suite02.pratBranca",
    "mat": "counter",
    "caixa": [
@@ -1666,6 +1501,198 @@
     6.972,
     6.98
    ]
+  },
+  {
+   "nome": "Suite02.criadoO.tampo",
+   "mat": "oak",
+   "caixa": [
+    8.94,
+    9.39,
+    0.564,
+    0.58,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoO.fundo",
+   "mat": "oak",
+   "caixa": [
+    8.94,
+    9.39,
+    0.42,
+    0.436,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoO.ladoA",
+   "mat": "oak",
+   "caixa": [
+    8.94,
+    8.956,
+    0.42,
+    0.58,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoO.ladoB",
+   "mat": "oak",
+   "caixa": [
+    9.374,
+    9.39,
+    0.42,
+    0.58,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoO.costas",
+   "mat": "blackMat",
+   "caixa": [
+    8.956,
+    9.374,
+    0.436,
+    0.564,
+    4.470000000000001,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoO.retratoMoldura",
+   "mat": "oak",
+   "caixa": [
+    9.08,
+    9.219999999999999,
+    0.58,
+    0.76,
+    4.3,
+    4.312
+   ]
+  },
+  {
+   "nome": "Suite02.criadoO.retratoPapel",
+   "mat": "china",
+   "caixa": [
+    9.091999999999999,
+    9.208,
+    0.592,
+    0.748,
+    4.297,
+    4.3
+   ]
+  },
+  {
+   "nome": "Suite02.criadoO.retratoArte",
+   "mat": "gray",
+   "caixa": [
+    9.125,
+    9.174999999999999,
+    0.63,
+    0.71,
+    4.295,
+    4.297
+   ]
+  },
+  {
+   "nome": "Suite02.criadoL.tampo",
+   "mat": "oak",
+   "caixa": [
+    11.21,
+    11.69,
+    0.564,
+    0.58,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoL.fundo",
+   "mat": "oak",
+   "caixa": [
+    11.21,
+    11.69,
+    0.42,
+    0.436,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoL.ladoA",
+   "mat": "oak",
+   "caixa": [
+    11.21,
+    11.226,
+    0.42,
+    0.58,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoL.ladoB",
+   "mat": "oak",
+   "caixa": [
+    11.674,
+    11.69,
+    0.42,
+    0.58,
+    4.14,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoL.costas",
+   "mat": "blackMat",
+   "caixa": [
+    11.226,
+    11.674,
+    0.436,
+    0.564,
+    4.470000000000001,
+    4.49
+   ]
+  },
+  {
+   "nome": "Suite02.criadoL.retratoMoldura",
+   "mat": "oak",
+   "caixa": [
+    11.350000000000001,
+    11.49,
+    0.58,
+    0.76,
+    4.3,
+    4.312
+   ]
+  },
+  {
+   "nome": "Suite02.criadoL.retratoPapel",
+   "mat": "china",
+   "caixa": [
+    11.362,
+    11.478000000000002,
+    0.592,
+    0.748,
+    4.297,
+    4.3
+   ]
+  },
+  {
+   "nome": "Suite02.criadoL.retratoArte",
+   "mat": "gray",
+   "caixa": [
+    11.395000000000001,
+    11.445,
+    0.63,
+    0.71,
+    4.295,
+    4.297
+   ]
   }
  ],
  "_nomes": "Depois da troca: o quarto de 3,21 m (sudeste, funções buildSuite1/buildBath1 e objetos 'Suite01.*'/'Banho01.*') é a SUÍTE MASTER (cama azul) com o BANHO MASTER; o de 3,78 m (nordeste, buildMaster/buildMasterBath, objetos 'SuiteMaster.*'/'BanhoMaster.*') é a SUÍTE 02 (cama menta) com o BANHO 02. Os nomes dos objetos seguem o index.html; as legendas do vídeo seguem as fotos.",
@@ -1771,5 +1798,6 @@
  "_office_estrutura": "Foto 77: as prateleiras do office pendem de uma estrutura de barras pretas presa ao teto, perto das duas pontas.",
  "_cortineiro": "Office: o voil do index.html termina 4 cm abaixo do teto e deixava entrar uma lâmina de sol; cortineiro fecha o vão (nas fotos a cortina sai de um rasgo no forro).",
  "_nicho_master": "Caio (28/11): o nicho iluminado fica na parede azul do fundo do box (oeste), não na lateral.",
- "_nicho_suite02": "Caio (28/11, imagem marcada): a tábua vertical de madeira que fechava a ponta sul do armário não existe; o nicho cinza é aberto desse lado."
+ "_nicho_suite02": "Caio (28/11, imagem marcada): a tábua vertical de madeira que fechava a ponta sul do armário não existe; o nicho cinza é aberto desse lado.",
+ "_cama_suite02": "CORREÇÃO de 28/11: eu tinha lido a elevação da cabeceira espelhada. Ela é vista do norte (esquerda = janela): 0,50 | cama 1,80 | 1,47 a partir da PAREDE DA JANELA. A cama fica em x 9,40–11,20, com 1,47 m livres até a parede do armário (foto 40: chão livre entre a gaveta do nicho e a cama)."
 }

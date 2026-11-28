@@ -385,3 +385,10 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Caio marcou na folha: a tábua vertical de madeira na ponta sul do armário não existe. Removidas `Suite02.armario.lateral`, `nichoLadoS`, `teto` e `base`: o nicho é só o painel cinza de fundo, a gaveta suspensa, o espelho redondo e o pufe, aberto para o lado da cama.
 - Com isso a foto 40 passou a ser reproduzível: câmera (8,15; 3,90), rumo 55°, 11 mm, 1,20 m → `comparacao/suite_02_b.jpg` (gaveta com castiçais em primeiro plano, porta do banho, TV, ar-condicionado, prateleiras, cortina). A nota de "não alinhada" em cameras_foto.json deixa de valer.
 - RunPod: Caio confirmou em 28/11 que o pod do teste foi desligado.
+
+## 28/11 — suíte 02: ERRO MEU CORRIGIDO na posição da cama
+- Na rodada anterior li a elevação da cabeceira espelhada e levei a cama para o lado do armário (x 8,44–10,24). O desenho é visto do norte (a esquerda é a janela): **0,50 da parede da janela | cama 1,80 | 1,47 até a parede do armário**. A planta do mesmo desenho confirma (cama a ~1,13 m da parede oeste). Cama de volta a **x 9,40–11,20**.
+- Sinal que deveria ter me alertado: a foto 40 só fechou depois disso (chão livre entre a gaveta do nicho e a cama; criado-mudo oeste em primeiro plano à direita). O Caio apontou que a gaveta atravessava a quina da cama.
+- Refeitos: criados-mudos suspensos (oeste x 8,94–9,39; leste x 11,21–11,69) com porta-retratos de moldura de madeira; pendentes mais grossos e mais baixos sobre eles; panorama centrado em x ≈ 10,4; TV de volta à posição do desenho; fronhas cinza maiores (0,80 × 0,58); vaso de planta sobre a prateleira branca.
+- Plano `suite_02` do vídeo refeito outra vez: (8,45; 3,90; 50°) → (8,70; 3,35; 85°), da porta. Folgas à mão ≥ 0,42 m.
+- Câmeras: foto 40 → (8,10; 3,75; 62°; 12 mm) em `suite_02_b.jpg`; foto 38 → (10,10; 2,20; 185°; 20 mm) em `suite_02.jpg`.

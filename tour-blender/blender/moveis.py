@@ -290,7 +290,7 @@ def cama(nome, x0, x1, z_cab, z_pe, cores, col, ztop=0.58):
     for k, sx in enumerate((-1, 1)):
         cx = (x0 + x1) / 2 + sx * w * 0.24
         _travesseiro(f"{nome}.trav_a{k}", cx, yh + 0.05, ztop - 0.02, 0.72, 0.5, 0.2, 72, M("linen", "#f1f0ec"), col)
-        _travesseiro(f"{nome}.trav_b{k}", cx - sx * 0.02, yh + 0.2, ztop - 0.02, 0.68, 0.48, 0.18, 66, M(cores["fronha"], "#f1f0ec"), col)
+        _travesseiro(f"{nome}.trav_b{k}", cx - sx * 0.02, yh + 0.2, ztop - 0.02, cores.get("fronha_larg", 0.68), cores.get("fronha_alt", 0.48), 0.18, 66, M(cores["fronha"], "#f1f0ec"), col)
         _travesseiro(f"{nome}.almofada{k}", (x0 + x1) / 2 + sx * w * 0.17, yh + 0.36, ztop - 0.02, 0.45, 0.45, 0.17, 62, M(cores["almofada"], "#2f58a0"), col,
                      giro=sx * 0.12)
 

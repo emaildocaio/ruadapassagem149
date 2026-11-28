@@ -197,16 +197,17 @@
   "modelo": "planta_vaso_pequena",
   "substitui": [],
   "caixa": [
-   9.238,
-   9.667,
-   1.84,
-   2.269
+   11.02,
+   11.3,
+   1.93,
+   2.15
   ],
-  "piso": 1.926,
+  "piso": 2.0,
   "ajuste": "altura",
-  "altura": 0.392,
+  "altura": 0.26,
   "_origem": "buildMaster",
-  "assentar": true
+  "assentar": true,
+  "_nota": "suíte 02: sobre a prateleira branca junto da cortina (foto 40)"
  },
  {
   "nome": "vaso_planta_7",
