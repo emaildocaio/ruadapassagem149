@@ -106,9 +106,24 @@ def quadro_base(f):
     return cache[g]
 
 
+def cartela(img, alfa):
+    """Assinatura do fechamento: endereço centrado na parte de baixo, entrando aos poucos."""
+    f1, f2 = fonte(int(round(58 * k))), fonte(int(round(30 * k)), "Medium")
+    camada = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(camada)
+    for texto, f, y in (("Rua da Passagem 149", f1, H - int(170 * k)), ("Botafogo · Rio de Janeiro · 94 m²", f2, H - int(96 * k))):
+        l = d.textlength(texto, font=f)
+        d.text(((W - l) / 2 + 2 * k, y + 2 * k), texto, font=f, fill=(0, 0, 0, int(150 * alfa)))
+        d.text(((W - l) / 2, y), texto, font=f, fill=(255, 255, 255, int(255 * alfa)))
+    img.alpha_composite(camada)
+
+
 def compor(f, com_planta=True):
-    q = trilha[f]
     img = quadro_base(f).copy()
+    if f >= NT:                                        # fechamento: vista aérea, sem planta nem legenda de ambiente
+        cartela(img, max(0.0, min(1.0, (f - NT - MOVER) / (0.8 * FPS))))
+        return img.convert("RGB")
+    q = trilha[f]
     ini = next(i for i, t in enumerate(trilha) if t["plano"] == q["plano"])
     legenda(img, LEGENDA.get(q["plano"], ""), min(1.0, (f - ini) / (0.5 * FPS)))
     if com_planta:
@@ -120,10 +135,15 @@ def compor(f, com_planta=True):
 
 
 os.makedirs(os.path.join(RAIZ, a.saida), exist_ok=True)
-N = min(len(trilha), feitos[-1] + int(shots["parada_s"] * FPS) + 1)
+NT = len(trilha)                                       # quadros do passeio; o fechamento vem depois
+MOVER = int(round(cena["roteiro"]["CLOSE"]["move"] * FPS))
+if feitos[-1] >= NT:
+    N = NT + int(round(shots["fechamento"]["duracao_s"] * FPS))
+else:
+    N = min(NT, feitos[-1] + int(shots["parada_s"] * FPS) + 1)
 
 # conferência do marcador: 5 quadros espalhados, com a planta ampliada ao lado e os números do CSV
-amostras = [int(N * t) for t in (0.04, 0.27, 0.5, 0.73, 0.95)]
+amostras = [int(min(N, NT) * t) for t in (0.04, 0.27, 0.5, 0.73, 0.95)]
 tiras = []
 for f in amostras:
     q = trilha[f]

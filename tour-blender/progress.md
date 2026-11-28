@@ -464,3 +464,12 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - `blender/render_fechamento.py`: vista aérea sem os tetos, recuando até a posição `aerea` do index.html.
 - Marcador conferido em 5 quadros do plano de entrada: posição e direção do cone batem com o CSV.
 - Pendência visível na planta: os contornos dos móveis são os do index.html (cama da suíte 02 e armários não refletem as correções); o rótulo "SUÍTE 02" fica sobre a parede do banho.
+
+### Etapa 3 — prévia montada (28/11)
+- Render da prévia: 552 quadros do passeio (1 a cada 3, 960×540, 12 amostras) em 5.707 s = 10,3 s por quadro, em 4 CPUs sem placa de vídeo. Fechamento aéreo: 45 quadros em 238 s (exposição −1,5).
+- `overlay/make_overlay.py` passou a tratar o fechamento: sem planta nem legenda, com a assinatura "Rua da Passagem 149 · Botafogo · Rio de Janeiro · 94 m²" entrando quando a câmera para. A versão limpa não leva nenhum letreiro.
+- Planta do canto: camas redesenhadas nas posições corrigidas (suíte 02 em x 9,40–11,20; master em x 9,14–11,10) e rótulos "SUÍTE 02" e "SUÍTE MASTER" movidos para dentro dos quartos (o primeiro ficava sobre a parede do banho).
+- ffprobe dos dois arquivos: H.264, yuv420p, 960×540, 30 fps, 2.777 quadros, 92,6 s (`previa-com-planta.mp4` 9,8 MB; `previa-limpo.mp4` 10,3 MB).
+- Estimativa para o final nesta máquina: 2.633 quadros distintos em 1920×1080 com amostras de produção seria da ordem de dias — o final vai para a RunPod (etapa 4), com permissão prévia.
+- Observado na folha de contato: no Banho 02 a bancada ocupa o primeiro plano (câmera muito junto dela). A ajustar se o Caio pedir.
+- Aguardando aprovação do Caio para a etapa 4.
