@@ -26,6 +26,7 @@ ap.add_argument("--quadros", default="render/previa")
 ap.add_argument("--saida", default="render/previa")
 ap.add_argument("--res", default="960x540")
 ap.add_argument("--prefixo", default="previa")
+ap.add_argument("--crf", default="18")
 ap.add_argument("--so-conferencia", action="store_true")
 a = ap.parse_args()
 W, H = map(int, a.res.split("x"))
@@ -168,7 +169,7 @@ if a.so_conferencia:
 for nome, com in ((f"{a.prefixo}-com-planta.mp4", True), (f"{a.prefixo}-limpo.mp4", False)):
     dest = os.path.join(RAIZ, a.saida, nome)
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                          "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-preset", "medium", "-movflags", "+faststart", dest], stdin=subprocess.PIPE)
+                          "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", a.crf, "-preset", "medium", "-movflags", "+faststart", dest], stdin=subprocess.PIPE)
     for f in range(N):
         im = compor(f, com) if com else quadro_base(f).convert("RGB")
         p.stdin.write(np.asarray(im, dtype=np.uint8).tobytes())

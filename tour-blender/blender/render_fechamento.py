@@ -16,6 +16,9 @@ ap.add_argument("--res", default="960x540")
 ap.add_argument("--saida", default="render/previa")
 ap.add_argument("--exposicao", type=float, default=-1.0)
 ap.add_argument("--so", type=int, default=None, help="renderiza só este quadro do fechamento (teste)")
+ap.add_argument("--limiar", type=float, default=0.1)
+ap.add_argument("--gpu", action="store_true", help="usa a placa de vídeo (OptiX/CUDA)")
+ap.add_argument("--qualidade", type=int, default=92, help="qualidade do JPEG")
 a = ap.parse_args(argv)
 
 cena = json.load(open(os.path.join(RAIZ, "data/cena.json"), encoding="utf-8"))
@@ -37,10 +40,14 @@ for o in bpy.data.objects:                             # tira os tetos e o que p
 W, H = map(int, a.res.split("x"))
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, H, 100
 sc.render.image_settings.file_format = "JPEG"
-sc.render.image_settings.quality = 92
+sc.render.image_settings.quality = a.qualidade
+if a.gpu:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import placa
+    print("[gpu] dispositivo:", placa.ativar(sc), flush=True)
 sc.render.use_persistent_data = True
 sc.cycles.samples = a.amostras
-sc.cycles.adaptive_threshold = 0.1
+sc.cycles.adaptive_threshold = a.limiar
 sc.cycles.use_denoising = True
 sc.view_settings.exposure = a.exposicao
 sc.view_settings.use_white_balance = True
