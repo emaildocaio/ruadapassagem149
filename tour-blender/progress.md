@@ -484,3 +484,12 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
   - C (384 amostras, ruído 0,02): 12,0 s por quadro → 5,8 h (7,0 h com margem)
 - A olho, em recortes a 100%: o nível A deixa manchas no vidro do forno e na cerâmica do banho; B e C são quase iguais. Recomendação: B.
 - Ponto de aprovação: aguardando o Caio escolher o nível e autorizar o render final.
+
+### Etapa 5 — render final concluído (01/12)
+- Nível B aprovado pelo Caio (192 amostras, limite de ruído 0,03, OptiX, NVIDIA L40, Blender 5.2.5 LTS, 1920×1080, JPEG 97).
+- Início 18:04 UTC, fim 22:04 UTC: 1.608 quadros do passeio em 13.922 s (8,7 s por quadro em média; a medição dava 6,0 — o ComfyUI do Caio gerou imagens na mesma placa entre 18:05 e 20:15) e 133 quadros do fechamento em 387 s. Total de 1.741 quadros distintos.
+- Montagem na própria máquina: `tour-com-planta.mp4` (44,7 MB) e `tour-limpo.mp4` (47,3 MB).
+- ffprobe dos dois: H.264, yuv420p, 1920×1080, 30 fps, 2.777 quadros, 92,57 s.
+- Cópias baixadas para esta sessão com sha256 idêntico ao da máquina; folha de contato de 16 quadros e um quadro inteiro abertos e conferidos (planta, marcador, legenda e assinatura presentes).
+- Na máquina: `/workspace/final/quadros_1080p.zip` com os 1.741 quadros (zip testado).
+- Máquina: criada e paga pelo Caio; não encerrei nem alterei nada dela fora de `/workspace/final`, `/workspace/medir`, `/workspace/tour_cena`, `/workspace/rp` e o Blender. Cabe ao Caio baixar e encerrar.
