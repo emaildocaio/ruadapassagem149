@@ -473,3 +473,14 @@ Depois da aprovação: etapa 3 (prévia com minimapa e legendas, `overlay/make_o
 - Estimativa para o final nesta máquina: 2.633 quadros distintos em 1920×1080 com amostras de produção seria da ordem de dias — o final vai para a RunPod (etapa 4), com permissão prévia.
 - Observado na folha de contato: no Banho 02 a bancada ocupa o primeiro plano (câmera muito junto dela). A ajustar se o Caio pedir.
 - Aguardando aprovação do Caio para a etapa 4.
+
+### Etapa 4 — medição na placa de vídeo (01/12)
+- Caio abriu uma máquina na RunPod por conta própria (NVIDIA L40, 48 GB; já tinha ComfyUI rodando nela) e passou o acesso. Nada foi criado por mim.
+- Programas novos: `runpod/gpu.sh medir | final <A|B|C> | montar`, `runpod/medir.py`, `blender/placa.py` (liga OptiX/CUDA); `render_previa.py` e `render_fechamento.py` ganharam `--gpu` e `--qualidade`; `make_overlay.py` ganhou `--crf` (padrão 18).
+- A cena aprovada na prévia foi empacotada com as 37 texturas embutidas (185 MB) e enviada **direto para a máquina** pelo Jupyter dela (sha256 conferido na chegada). Não foi publicada no GitHub: esse envio passava dos 55 MB autorizados e foi barrado. Para isso o Caio aprovou liberar na rede desta sessão o endereço do Jupyter da máquina.
+- Medição em 1920×1080, OptiX, Blender 5.2.5, 4 quadros por nível (living, cozinha, suíte 02, banho master), 1.741 quadros distintos no vídeo:
+  - A (96 amostras, ruído 0,05): 3,0 s por quadro → 1,5 h (1,8 h com margem de 20%)
+  - B (192 amostras, ruído 0,03): 6,0 s por quadro → 2,9 h (3,5 h com margem)
+  - C (384 amostras, ruído 0,02): 12,0 s por quadro → 5,8 h (7,0 h com margem)
+- A olho, em recortes a 100%: o nível A deixa manchas no vidro do forno e na cerâmica do banho; B e C são quase iguais. Recomendação: B.
+- Ponto de aprovação: aguardando o Caio escolher o nível e autorizar o render final.
